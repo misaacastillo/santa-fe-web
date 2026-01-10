@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repuestos Santa Fe - Repuestos de Autos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Overlay para menú móvil -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Menú lateral móvil -->
+    <div class="mobile-sidebar" id="mobile-sidebar">
+        <div class="mobile-sidebar-header">
+            <img src="med/1.png" alt="Repuestos Santa Fe Logo" class="mobile-sidebar-logo">
+            <div class="mobile-sidebar-close" id="mobile-sidebar-close">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        
+        <ul class="mobile-nav-links">
+            <li><a href="../index.html"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="nav/repuestos-del-automotor.html"><i class="fas fa-shopping-cart"></i> Tienda</a></li>
+            <li><a href="nav/blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+            <li><a href="nav/ubicacion.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+        </ul>
+        
+        <div class="mobile-sidebar-footer">
+            <div class="mobile-contact">
+                <p><i class="fas fa-map-marker-alt"></i> Av. Rodolfo López 680, Quilmes, Buenos Aires</p>
+                <p><i class="fas fa-phone-alt"></i> +54 9 11 3170-6892</p>
+                <p><i class="fas fa-envelope"></i> repuestos.santafe0@gmail.com</p>
+            </div>
+            
+            <div class="mobile-payment-methods">
+                <p class="payment-title">Medios de pago</p>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fas fa-university"></i>
+                    <i class="fas fa-handshake"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+            
+            <div class="mobile-social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header principal -->
+    <header class="main-header">
+        <div class="container">
+            <!-- Botón de menú móvil (ahora solo visible en móvil) -->
+            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <div class="logo">
+                <a href="index.html">
+                    <img src="med/1.png" alt="Repuestos Santa Fe Logo">
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar repuestos...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            
+            <!-- Icono de búsqueda móvil -->
+            <div class="mobile-search-icon" id="mobile-search-toggle">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <!-- Barra de búsqueda móvil desplegable -->
+            <div class="mobile-search-bar" id="mobile-search-bar">
+                <input type="text" placeholder="Buscar repuestos...">
+                <button><i class="fas fa-search"></i></button>
+                <div class="mobile-search-close" id="mobile-search-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="header-contact">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <p>Llámanos:</p>
+                    <p><strong>+54 9 11 3170-6892</strong></p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navegación principal (solo visible en desktop) -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nav/repuestos-del-automotor.html">Tienda</a></li>
+                <li><a href="nav/ubicacion.html">Contacto</a></li>
+                <li><a href="nav/blog.html">Blog</a></li>
+                <li><a href="nav/acerca-de-nosotros.html">Historia</a></li>
+            </ul>
+            
+            <div class="buy-theme">
+                <a href="nav/accesorios.html">OFERTAS ESPECIALES</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Nueva sección del taller - PANTALLA COMPLETA -->
+    <section class="workshop-section">
+        <div class="workshop-carousel" id="workshop-carousel">
+            <div class="workshop-slide active">
+                <div class="workshop-media">
+                    <video class="workshop-video" autoplay loop muted playsinline preload="auto">
+                        <source src="med/video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="workshop-overlay"></div>
+                <div class="workshop-content">
+                    <h2 class="workshop-title">LA SOLUCIÓN ESTÁ EN NUESTRO TALLER</h2>
+                    <p class="workshop-subtitle">Contamos con mecánicos especializados y las herramientas más avanzadas para resolver cualquier problema de tu vehículo. Desde diagnósticos hasta reparaciones complejas, nuestro equipo está preparado para brindarte el mejor servicio con la calidad que mereces.</p>
+                    <a href="https://wa.me/5491131706892" class="workshop-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        Consultanos Ahora
+                    </a>
+                </div>
+            </div>
+
+            <div class="workshop-slide promo-slide">
+                <div class="workshop-media workshop-image" style="background-image: url('med/fondotarj.jpg');"></div>
+                <div class="workshop-overlay no-dim"></div>
+                <div class="promo-layout">
+                    <div class="workshop-content promo-left">
+                        <h2 class="workshop-title">OFERTAS CON TARJETA</h2>
+                        <p class="workshop-subtitle">Promociones con tarjetas de crédito y planes en cuotas para que equipes tu auto sin preocuparte por el contado.</p>
+                        <a href="https://wa.me/5491131706892" class="workshop-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            Consultanos Ahora
+                        </a>
+                    </div>
+                    <div class="promo-right">
+                        <div class="promo-number">3</div>
+                        <div class="promo-text">CUOTAS SIN INTERÉS</div>
+                        <div class="promo-logos">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workshop-slide">
+                <div class="workshop-media workshop-image" style="background-image: url('med/autolocal.jpg');"></div>
+                <div class="workshop-overlay"></div>
+                <div class="workshop-content">
+                    <h2 class="workshop-title">VISITÁ NUESTRO LOCAL</h2>
+                    <p class="workshop-subtitle">Conocé el salón, probá repuestos y llevate asesoramiento personalizado para encontrar la mejor opción.</p>
+                    <a href="https://wa.me/5491131706892" class="workshop-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        Contactate Ahora
+                    </a>
+                </div>
+            </div>
+
+            <div class="workshop-controls">
+                <button class="workshop-arrow prev" id="workshop-prev" aria-label="Anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="workshop-arrow next" id="workshop-next" aria-label="Siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="workshop-dots" id="workshop-dots" aria-label="Indicadores del carrusel"></div>
+        </div>
+    </section>
+    
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate-element">
+                <div class="hero-badge">¡ESTA SEMANA!</div>
+                <h1>PASTILLAS DE FRENO</h1>
+                <img src="med/pastillas de freno.jpeg" alt="Pastillas de freno" class="hero-image">
+                <p> Pastillas de freno Frasle para Palio Siena, calidad y rendimiento asegurado.</p>
+                <div class="price">
+                    $23.499<sup>99</sup>
+                </div>
+                <a href="https://wa.me/5491131706892" class="btn">Comprar Ahora</a>
+            </div>
+            
+            <!-- Nueva imagen con precio y botón de compra -->
+            <div class="hero-content animate-element" data-delay="300">
+                <div class="hero-badge">¡OFERTA!</div>
+                <h1>DISCOS DE FRENO</h1>
+                <img src="med/discos de freno.jpeg" alt="Discos de freno" class="hero-image">
+                <p> Discos de freno Litton para Palio Siena, hechos para exigencias reales y un frenado seguro.</p>
+                <div class="price">
+                    $49.999<sup>99</sup>
+                </div>
+                <a href="https://wa.me/5491131706892" class="btn">Comprar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marcas - Carrusel -->
+<section class="brands">
+    <div class="container">
+        <div class="brands-carousel" id="brands-carousel">
+            <div class="brands-slide">
+                <img src="log/1.svg" alt="Litton" class="brand-logo">
+                <img src="log/2.png" alt="Valeo" class="brand-logo">
+                <img src="log/3.png" alt="LUK" class="brand-logo">
+                <img src="log/4.png" alt="Bosch" class="brand-logo">
+                <img src="log/5.png" alt="SKF" class="brand-logo">
+                <img src="log/6.png" alt="Mann" class="brand-logo">
+            </div>
+            <div class="brands-slide">
+                <img src="log/7.svg" alt="Gates" class="brand-logo">
+                <img src="log/8.png" alt="Sachs" class="brand-logo">
+                <img src="log/9.png" alt="NGK" class="brand-logo">
+                <img src="log/10.png" alt="Dayco" class="brand-logo">
+                <img src="log/11.png" alt="Delphi" class="brand-logo">
+                <img src="log/12.png" alt="Denso" class="brand-logo">
+            </div>
+            <div class="brands-slide">
+                <img src="log/13.png" alt="Brembo" class="brand-logo">
+                <img src="log/14.png" alt="Mahle" class="brand-logo">
+                <img src="log/15.png" alt="Garrett" class="brand-logo">
+                <img src="log/16.png" alt="Continental" class="brand-logo">
+                <img src="log/17.png" alt="Febi" class="brand-logo">
+                <img src="log/18.png" alt="Hella" class="brand-logo">
+            </div>
+        </div>
+        <div class="carousel-arrow prev" id="prev-arrow"><i class="fas fa-chevron-left"></i></div>
+        <div class="carousel-arrow next" id="next-arrow"><i class="fas fa-chevron-right"></i></div>
+    </div>
+</section>
+    
+    <!-- Categorías destacadas -->
+    <section class="featured-categories">
+        <h1 class="titulo-categorias">  CATEGORIAS  </h1>
+        <div class="container">
+            <div class="categories-grid">
+                <div class="category-card animate-element">
+                    <img src="med/embragues.png" alt="Kit de embrague">
+                    <div class="category-content">
+                        <h2 class="category-title">KIT DE EMBRAGUE</h2>
+                        <p class="category-subtitle">MEGA OFERTA</p>
+                        <a href="#" class="category-btn">Ver Detalles</a>
+                    </div>
+                </div>
+                
+                <div class="category-card animate-element" data-delay="200">
+                    <img src="med/pastillas de freno.jpeg" alt="Pastillas de freno">
+                    <div class="category-content">
+                        <h2 class="category-title">PASTILLAS DE FRENO</h2>
+                        <p class="category-subtitle">PARA CUALQUIER VEHÍCULO</p>
+                        <a href="#" class="category-btn">Ver Detalles</a>
+                    </div>
+                </div>
+                
+                <div class="category-card animate-element" data-delay="400">
+                    <img src="med/bomba de freno.png" alt="Bomba de freno">
+                    <div class="category-content">
+                        <h2 class="category-title">BOMBA DE FRENO</h2>
+                        <p class="category-subtitle">PARA CUALQUIER VEHÍCULO</p>
+                        <a href="#" class="category-btn">Ver Detalles</a>
+                    </div>
+                </div>
+                
+                <div class="category-card animate-element" data-delay="600">
+                    <img src="med/bombin de embrague.png" alt="Bombín de embrague">
+                    <div class="category-content">
+                        <h2 class="category-title">BOMBIN DE EMBRAGUE</h2>
+                        <p class="category-subtitle">PARA CUALQUIER VEHÍCULO</p>
+                        <a href="#" class="category-btn">Ver Detalles</a>
+                    </div>
+                </div>
+                
+                <div class="category-card animate-element" data-delay="800">
+                    <img src="med/bomba de embrague.png" alt="Bomba de embrague">
+                    <div class="category-content">
+                        <h2 class="category-title">BOMBA DE EMBRAGUE</h2>
+                        <p class="category-subtitle">PARA CUALQUIER VEHÍCULO</p>
+                        <a href="#" class="category-btn">Ver Detalles</a>
+                    </div>
+                </div>
+                
+                <div class="category-card animate-element" data-delay="1000">
+                    <img src="med/cilindro de freno.png" alt="Cilindro de freno">
+                    <div class="category-content">
+                        <h2 class="category-title">CILINDRO DE FRENO</h2>
+                        <p class="category-subtitle">PARA CUALQUIER VEHÍCULO</p>
+                        <a href="#" class="category-btn">Ver Detalles</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Botón Ver Más Categorías -->
+<section class="more-categories-section">
+    <div class="container">
+        <div class="more-categories-button-container">
+            <a href="nav/repuestos-del-automotor.html" class="more-categories-btn">
+                Ver Más Categorías
+            </a>
+        </div>
+    </div>
+</section>
+    
+    
+    <!-- Beneficios -->
+    <section class="benefits">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefit-card animate-element">
+                    <div class="benefit-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h3>ENVÍO GRATIS</h3>
+                        <p>En pedidos superiores a $75</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card animate-element" data-delay="150">
+                    <div class="benefit-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h3>DEVOLUCIONES FÁCILES</h3>
+                        <p>30 días para devoluciones</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card animate-element" data-delay="300">
+                    <div class="benefit-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h3>PAGOS SEGUROS</h3>
+                        <p>Tarjetas de crédito disponibles</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card animate-element" data-delay="450">
+                    <div class="benefit-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h3>REGALOS GRATIS</h3>
+                        <p>Obtenga regalos y descuentos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Productos destacados -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title animate-element">PRODUCTOS DESTACADOS</h2>
+            
+            <div class="products-grid">
+                <div class="product-card animate-element">
+                    <div class="product-image">
+                        <img src="med/crique.png" alt="Alternador">
+                        <div class="product-badge">NUEVO</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">CROSSMASTER</div>
+                        <h3 class="product-title">CRIQUE 3 TONELADAS</h3>
+                        <div class="product-price">
+                            <div class="current-price">$399.000</div>
+                            <div class="old-price">$540.000</div>
+                        </div>
+                        <div class="product-actions">
+                            <a href="https://wa.me/5491131706892" class="btn">Comprar Ahora</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate-element" data-delay="150">
+                    <div class="product-image">
+                        <img src="med/aceite.png" alt="Turbo">
+                        <div class="product-badge">OFERTA</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">TOTAL</div>
+                        <h3 class="product-title">ACEITE TOTAL QUARTZ 10W-40</h3>
+                        <div class="product-price">
+                            <div class="current-price">$55.000</div>
+                            <div class="old-price">$65.000</div>
+                        </div>
+                        <div class="product-actions">
+                            <a href="https://wa.me/5491131706892" class="btn">Comprar Ahora</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate-element" data-delay="300">
+                    <div class="product-image">
+                        <img src="med/liqfren.png" alt="Filtro de Aceite">
+                        <div class="product-badge">NUEVO</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">WAGNER</div>
+                        <h3 class="product-title">LIQUIDO DE FRENO DOT 3 1L</h3>
+                        <div class="product-price">
+                            <div class="current-price">$16.000</div>
+                        </div>
+                        <div class="product-actions">
+                            <a href="https://wa.me/5491131706892" class="btn">Comprar Ahora</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Blog -->
+    <section class="blog-section">
+        <div class="container">
+            <h2 class="section-title animate-element">NOTICIAS DEL BLOG</h2>
+            
+            <div class="blog-grid">
+                <div class="blog-card animate-element">
+                    <div class="blog-image">
+                        <img src="med/5.jpeg" alt="Blog 1">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">FEBRERO 8, 2025</div>
+                        <h3 class="blog-title">6 Errores Comunes que Destrozan tu Embrague y No te das cuenta</h3>
+                        <p class="blog-excerpt">El embrague es una de las piezas más importantes (y costosas) de tu vehículo. Su función principal es acoplar y desacoplar el motor de la caja de cambios, permitiendo que cambies de marcha de manera suave y segura. Por eso, su cuidado no solo prolonga su vida útil, sino que también puede ahorrarte mucho dinero en el taller.</p>
+                        <a href="nav/blog.html" class="read-more">Leer más</a>
+                    </div>
+                </div>
+                
+                <div class="blog-card animate-element" data-delay="200">
+                    <div class="blog-image">
+                        <img src="med/6.jpg" alt="Blog 2">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">DICIEMBRE 13, 2024</div>
+                        <h3 class="blog-title">¿Tus frenos hacen ruido? 5 señales de que necesitás cambiar las pastillas YA</h3>
+                        <p class="blog-excerpt">Las pastillas de freno son ese componente que pocos miran… hasta que es demasiado tarde. Son clave para tu seguridad, el rendimiento del auto y el bolsillo. Porque sí: dejar pasar el momento justo para cambiarlas puede terminar rompiendo también los discos, las pinzas o peor, ponerte en riesgo.</p>
+                        <a href="nav/blog.html" class="read-more">Leer más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column footer-brand">
+                        <div class="footer-logo">
+                            <img src="med/1.png" alt="Repuestos Santa Fe Logo">
+                        </div>
+                        <div class="footer-social">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3 class="footer-title">CATEGORÍAS</h3>
+                        <ul class="footer-links">
+                            <li><a href="nav/repuestos-del-automotor.html">Repuestos de Motor</a></li>
+                            <li><a href="nav/repuestos-del-automotor.html">Carrocería</a></li>
+                            <li><a href="nav/repuestos-del-automotor.html">Frenos y Discos</a></li>
+                            <li><a href="nav/repuestos-del-automotor.html">Lubricantes</a></li>
+                            <li><a href="nav/repuestos-del-automotor.html">Accesorios</a></li>
+                            <li><a href="nav/repuestos-del-automotor.html">Ofertas</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3 class="footer-title">INFORMACIÓN</h3>
+                        <ul class="footer-links">
+                            <li><a href="nav/acerca-de-nosotros.html">Sobre Nosotros</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3 class="footer-title">CONTÁCTENOS</h3>
+                        <div class="footer-contact-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Av. Rodolfo López 680, Quilmes, Provincia de Buenos Aires</p>
+                            <p><i class="fas fa-phone-alt"></i> +54 9 11 3170-6892</p>
+                            <p><i class="fas fa-envelope"></i> repuestos.santafe0@gmail.com</p>
+                            <p><i class="fas fa-clock"></i> Lun-Vie: 8:00 - 17:00</p>
+                            <p><i class="fas fa-clock"></i> Sáb: 8:00 - 12:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">© 2025 Repuestos Santa Fe. Todos los derechos reservados.</p>
+                    <div class="payment-methods">
+                        <img src="med/9.png" alt="Visa" class="payment-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="MasterCard" class="payment-icon">
+                        <img src="med/7.png" alt="American Express" class="payment-icon">
+                        <img src="med/8.png" alt="Mercado Pago" class="payment-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/217/217445.png" alt="Visa Electron" class="payment-icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Botón flotante de WhatsApp -->
+    <div class="floating-whatsapp">
+        <a href="https://wa.me/5491131706892" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>¿Necesitas ayuda?</span>
+        </a>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

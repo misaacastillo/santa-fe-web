@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Repuestos Santa Fe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="blog-page">
+    <!-- Overlay para menú móvil -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Menú lateral móvil -->
+    <div class="mobile-sidebar" id="mobile-sidebar">
+        <div class="mobile-sidebar-header">
+            <img src="../med/1.png" alt="Repuestos Santa Fe Logo" class="mobile-sidebar-logo">
+            <div class="mobile-sidebar-close" id="mobile-sidebar-close">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        
+        <ul class="mobile-nav-links">
+            <li><a href="../index.html"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="repuestos-del-automotor.html"><i class="fas fa-shopping-cart"></i> Tienda</a></li>
+            <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+            <li><a href="ubicacion.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+        </ul>
+        
+        <div class="mobile-sidebar-footer">
+            <div class="mobile-contact">
+                <p><i class="fas fa-map-marker-alt"></i> Av. Rodolfo López 680, Quilmes, Buenos Aires</p>
+                <p><i class="fas fa-phone-alt"></i> +54 9 11 3170-6892</p>
+                <p><i class="fas fa-envelope"></i> repuestos.santafe0@gmail.com</p>
+            </div>
+            
+            <div class="mobile-payment-methods">
+                <p class="payment-title">Medios de pago</p>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fas fa-university"></i>
+                    <i class="fas fa-handshake"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+            
+            <div class="mobile-social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header principal -->
+    <header class="main-header">
+        <div class="container">
+            <!-- Botón de menú móvil (ahora solo visible en móvil) -->
+            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../med/1.png" alt="Repuestos Santa Fe Logo">
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar repuestos...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            
+            <!-- Icono de búsqueda móvil -->
+            <div class="mobile-search-icon" id="mobile-search-toggle">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <!-- Barra de búsqueda móvil desplegable -->
+            <div class="mobile-search-bar" id="mobile-search-bar">
+                <input type="text" placeholder="Buscar repuestos...">
+                <button><i class="fas fa-search"></i></button>
+                <div class="mobile-search-close" id="mobile-search-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="header-contact">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <p>Llámanos:</p>
+                    <p><strong>+54 9 11 3170-6892</strong></p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navegación principal (solo visible en desktop) -->
+    <nav class="main-nav">
+        <div class="container">
+            
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="repuestos-del-automotor.html">Tienda</a></li>
+                <li><a href="ubicacion.html">Contacto</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="acerca-de-nosotros.html">Historia</a></li>
+            </ul>
+            
+            <div class="buy-theme">
+                <a href="accesorios.html">OFERTAS ESPECIALES</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Cabecera del Blog -->
+    <section class="blog-header">
+        <div class="blog-header-content">
+            <h1>Blog de Repuestos Santa Fe</h1>
+            <p>Consejos, noticias y todo lo que necesitas saber sobre el mundo automotriz</p>
+            
+            <div class="blog-categories">
+                <div class="blog-category active">Todos</div>
+                <div class="blog-category">Mantenimiento</div>
+                <div class="blog-category">Consejos</div>
+                <div class="blog-category">Novedades</div>
+                <div class="blog-category">Tutoriales</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contenido del Blog -->
+    <section class="blog-container">
+        <div class="blog-grid">
+            <!-- Post 1 (del index) -->
+            <div class="blog-post animate-post" style="animation-delay: 0.1s;">
+                <div class="blog-image">
+                    <img src="../med/5.jpeg" alt="Errores que destrozan el embrague">
+                    <div class="blog-date">FEBRERO 8, 2025</div>
+                </div>
+                <div class="blog-content">
+                    <h3 class="blog-title">6 Errores Comunes que Destrozan tu Embrague y No te das cuenta</h3>
+                    <div class="blog-excerpt">
+                        <p>El embrague es una de las piezas más importantes (y costosas) de tu vehículo. Su función principal es acoplar y desacoplar el motor de la caja de cambios, permitiendo que cambies de marcha de manera suave y segura. Por eso, su cuidado no solo prolonga su vida útil, sino que también puede ahorrarte mucho dinero en el taller.</p>
+                    </div>
+                    <div class="blog-full-content">
+                        <p>El embrague es una de las piezas más importantes (y costosas) de tu vehículo. Su función principal es acoplar y desacoplar el motor de la caja de cambios, permitiendo que cambies de marcha de manera suave y segura. Por eso, su cuidado no solo prolonga su vida útil, sino que también puede ahorrarte mucho dinero en el taller.</p>
+                        
+                        <h4>1. Mantener el pie apoyado en el pedal</h4>
+                        <p>Este es quizás el error más común y dañino. Muchos conductores mantienen el pie ligeramente apoyado en el pedal del embrague mientras conducen, lo que provoca un desgaste prematuro del collarín de empuje y del plato de presión. Recuerda: el pedal del embrague solo debe pisarse cuando vas a cambiar de marcha.</p>
+                        
+                        <h4>2. Usar el embrague como freno en pendientes</h4>
+                        <p>Mantener el coche parado en una pendiente jugando con el embrague y el acelerador es extremadamente perjudicial. Esta práctica genera un calor excesivo que desgasta rápidamente el disco. Utiliza siempre el freno de mano para estas situaciones.</p>
+                        
+                        <h4>3. Cambios bruscos de marcha</h4>
+                        <p>Los cambios de marcha deben ser suaves y progresivos. Soltar el embrague de golpe provoca sacudidas en el vehículo y un desgaste prematuro de los componentes. Aprende a encontrar el "punto de fricción" y suelta el pedal gradualmente.</p>
+                        
+                        <h4>4. Conducir con la mano apoyada en la palanca de cambios</h4>
+                        <p>Aunque parezca inofensivo, mantener la mano sobre la palanca ejerce presión sobre las horquillas de la caja de cambios, lo que puede afectar indirectamente al sistema de embrague. Acostúmbrate a conducir con ambas manos en el volante.</p>
+                        
+                        <h4>5. Arrancar en segunda marcha</h4>
+                        <p>Algunos conductores arrancan en segunda marcha para evitar que el coche se "calee". Esta práctica somete al embrague a un esfuerzo excesivo, especialmente en pendientes. Siempre arranca en primera, salvo en condiciones muy específicas como superficies resbaladizas.</p>
+                        
+                        <h4>6. No revisar el nivel de líquido hidráulico</h4>
+                        <p>En los sistemas de embrague hidráulico, es fundamental revisar periódicamente el nivel del líquido. Un nivel bajo puede provocar un funcionamiento defectuoso y un desgaste prematuro. Inclúyelo en tus revisiones rutinarias.</p>
+                        
+                        <p>Siguiendo estos consejos, podrás prolongar significativamente la vida útil de tu embrague, ahorrando dinero y evitando averías inesperadas. Recuerda que un embrague bien cuidado puede durar más de 150.000 kilómetros, mientras que uno maltratado puede fallar antes de los 50.000.</p>
+                    </div>
+                    <div class="read-more">Leer más</div>
+                    
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <img src="../med/2.jpeg" alt="Autor">
+                            <span>Por Carlos Rodríguez</span>
+                        </div>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Mantenimiento</span>
+                            <span class="blog-tag">Consejos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Post 2 (del index) -->
+            <div class="blog-post animate-post" style="animation-delay: 0.2s;">
+                <div class="blog-image">
+                    <img src="../med/6.jpg" alt="Frenos que hacen ruido">
+                    <div class="blog-date">DICIEMBRE 13, 2024</div>
+                </div>
+                <div class="blog-content">
+                    <h3 class="blog-title">¿Tus frenos hacen ruido? 5 señales de que necesitás cambiar las pastillas YA</h3>
+                    <div class="blog-excerpt">
+                        <p>Las pastillas de freno son ese componente que pocos miran… hasta que es demasiado tarde. Son clave para tu seguridad, el rendimiento del auto y el bolsillo. Porque sí: dejar pasar el momento justo para cambiarlas puede terminar rompiendo también los discos, las pinzas o peor, ponerte en riesgo.</p>
+                    </div>
+                    <div class="blog-full-content">
+                        <p>Las pastillas de freno son ese componente que pocos miran… hasta que es demasiado tarde. Son clave para tu seguridad, el rendimiento del auto y el bolsillo. Porque sí: dejar pasar el momento justo para cambiarlas puede terminar rompiendo también los discos, las pinzas o peor, ponerte en riesgo.</p>
+                        
+                        <h4>1. Ruidos agudos al frenar</h4>
+                        <p>Si escuchas un chirrido agudo cuando pisas el freno, no lo ignores. Las pastillas modernas vienen con un indicador metálico que produce este sonido cuando el material de fricción se ha desgastado hasta un nivel crítico. Es la forma que tiene tu auto de decirte: "¡Cámbiame las pastillas ya!"</p>
+                        
+                        <h4>2. Vibraciones en el pedal o el volante</h4>
+                        <p>Cuando sientes que el pedal de freno o el volante vibran al frenar, es probable que las pastillas ya hayan desgastado irregularmente los discos. En este punto, además de cambiar las pastillas, es posible que necesites rectificar o incluso reemplazar los discos.</p>
+                        
+                        <h4>3. Mayor distancia de frenado</h4>
+                        <p>¿Notas que tu auto necesita más distancia para detenerse por completo? Este es un síntoma claro de que las pastillas han perdido su capacidad de fricción. No esperes a tener un susto en la ruta: revisa tus frenos inmediatamente.</p>
+                        
+                        <h4>4. Pedal de freno "esponjoso"</h4>
+                        <p>Si el pedal se hunde más de lo normal o se siente "blando", podría indicar no solo desgaste de pastillas sino también problemas en el sistema hidráulico. Este síntoma requiere atención inmediata, ya que afecta directamente a tu capacidad de frenado.</p>
+                        
+                        <h4>5. Indicador luminoso en el tablero</h4>
+                        <p>Muchos vehículos modernos cuentan con sensores que detectan el desgaste de las pastillas y encienden una luz de advertencia en el tablero. Si ves este indicador, no lo ignores pensando que "todavía aguanta un poco más".</p>
+                        
+                        <h4>¿Cada cuánto cambiar las pastillas?</h4>
+                        <p>Aunque depende del tipo de conducción y del vehículo, generalmente se recomienda revisar las pastillas cada 20.000 km y cambiarlas aproximadamente cada 40.000-60.000 km. Sin embargo, si conduces principalmente en ciudad con frecuentes frenadas, este intervalo puede reducirse significativamente.</p>
+                        
+                        <p>Recuerda: los frenos son el sistema de seguridad más importante de tu vehículo. No escatimes en su mantenimiento ni uses repuestos de dudosa calidad. En Repuestos Santa Fe contamos con las mejores marcas del mercado y asesoramiento técnico para ayudarte a elegir las pastillas ideales para tu auto.</p>
+                    </div>
+                    <div class="read-more">Leer más</div>
+                    
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <img src="../med/4.jpeg" alt="Autor">
+                            <span>Por Laura Martínez</span>
+                        </div>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Seguridad</span>
+                            <span class="blog-tag">Mantenimiento</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Post 3 (nuevo) -->
+            <div class="blog-post animate-post" style="animation-delay: 0.3s;">
+                <div class="blog-image">
+                    <img src="../med/3.jpeg" alt="Aceite para motor">
+                    <div class="blog-date">MARZO 15, 2025</div>
+                </div>
+                <div class="blog-content">
+                    <h3 class="blog-title">Guía definitiva: Cómo elegir el aceite correcto para tu motor</h3>
+                    <div class="blog-excerpt">
+                        <p>El aceite es la sangre de tu motor. Elegir el correcto puede significar la diferencia entre un motor que dura 100.000 km y uno que supera los 300.000 km. Sin embargo, con tantas opciones disponibles en el mercado, ¿cómo saber cuál es el adecuado para tu vehículo?</p>
+                    </div>
+                    <div class="blog-full-content">
+                        <p>El aceite es la sangre de tu motor. Elegir el correcto puede significar la diferencia entre un motor que dura 100.000 km y uno que supera los 300.000 km. Sin embargo, con tantas opciones disponibles en el mercado, ¿cómo saber cuál es el adecuado para tu vehículo?</p>
+                        
+                        <h4>Entendiendo la viscosidad: El número mágico</h4>
+                        <p>La viscosidad se expresa con números como 5W-30 o 10W-40. El primer número (seguido de W) indica la fluidez en frío, mientras que el segundo número indica la viscosidad a temperatura de operación. Un número más bajo significa mayor fluidez.</p>
+                        
+                        <p>Para climas fríos, se recomiendan aceites con un primer número bajo (0W, 5W), mientras que para climas cálidos o motores con muchos kilómetros, un segundo número más alto (40, 50) puede ofrecer mejor protección.</p>
+                        
+                        <h4>Tipos de aceite: Mineral, Semisintético y Sintético</h4>
+                        <p><strong>Mineral:</strong> Derivado directamente del petróleo, es más económico pero ofrece menor protección y requiere cambios más frecuentes (cada 5.000-7.000 km).</p>
+                        
+                        <p><strong>Semisintético:</strong> Una mezcla de aceite mineral y sintético, ofrece un buen equilibrio entre precio y rendimiento. Ideal para motores con más de 100.000 km.</p>
+                        
+                        <p><strong>Sintético:</strong> Fabricado en laboratorio, ofrece la mejor protección, especialmente a temperaturas extremas. Permite intervalos de cambio más largos (hasta 15.000 km) y es ideal para motores de alto rendimiento o turboalimentados.</p>
+                        
+                        <h4>¿Qué recomiendan los fabricantes?</h4>
+                        <p>Siempre consulta el manual del propietario. Los fabricantes especifican el tipo y viscosidad de aceite recomendados para cada modelo. Ignorar estas recomendaciones puede afectar el rendimiento e incluso anular la garantía en vehículos nuevos.</p>
+                        
+                        <h4>Consideraciones especiales</h4>
+                        <p><strong>Motores antiguos:</strong> Generalmente se benefician de aceites con mayor viscosidad (como 15W-40 o 20W-50) para compensar el desgaste y las tolerancias más amplias.</p>
+
+<p><strong>Motores turbo:</strong> Requieren aceites sintéticos de alta calidad que soporten temperaturas elevadas y protejan contra la formación de depósitos.</p>
+
+<p><strong>Vehículos con GNC:</strong> Necesitan aceites específicos que soporten las mayores temperaturas de combustión y protejan contra la oxidación acelerada.</p>
+
+<h4>Frecuencia de cambio</h4>
+<p>Incluso el mejor aceite se degrada con el tiempo. Como regla general:</p>
+<ul>
+    <li>Aceite mineral: Cada 5.000-7.000 km</li>
+    <li>Aceite semisintético: Cada 7.500-10.000 km</li>
+    <li>Aceite sintético: Cada 10.000-15.000 km</li>
+</ul>
+
+<p>Sin embargo, si realizas trayectos cortos, conduces en condiciones severas (polvo, temperaturas extremas) o tu vehículo es antiguo, considera reducir estos intervalos.</p>
+
+<p>En Repuestos Santa Fe contamos con una amplia gama de aceites de las mejores marcas. Nuestros expertos pueden asesorarte sobre el más adecuado para tu vehículo específico.</p>
+                    </div>
+                    <div class="read-more">Leer más</div>
+                    
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <img src="../med/3.jpeg" alt="Autor">
+                            <span>Por Diego Fernández</span>
+                        </div>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Mantenimiento</span>
+                            <span class="blog-tag">Tutoriales</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Post 4 (nuevo) -->
+            <div class="blog-post animate-post" style="animation-delay: 0.4s;">
+                <div class="blog-image">
+                    <img src="../med/4.jpeg" alt="Batería de auto">
+                    <div class="blog-date">ENERO 20, 2025</div>
+                </div>
+                <div class="blog-content">
+                    <h3 class="blog-title">Baterías de auto: Todo lo que necesitas saber para no quedarte a pie</h3>
+                    <div class="blog-excerpt">
+                        <p>La batería es uno de los componentes más importantes de tu vehículo, pero también uno de los más olvidados hasta que falla. En este artículo te explicamos cómo funciona, cuándo cambiarla y cómo mantenerla en óptimas condiciones.</p>
+                    </div>
+                    <div class="blog-full-content">
+                        <p>La batería es uno de los componentes más importantes de tu vehículo, pero también uno de los más olvidados hasta que falla. En este artículo te explicamos cómo funciona, cuándo cambiarla y cómo mantenerla en óptimas condiciones.</p>
+                        
+                        <h4>¿Cómo funciona una batería de auto?</h4>
+                        <p>La batería almacena energía química que se convierte en energía eléctrica para arrancar el motor y alimentar los sistemas eléctricos cuando el motor está apagado. Una vez en marcha, el alternador recarga la batería y proporciona energía a los sistemas eléctricos.</p>
+                        
+                        <h4>Señales de que tu batería está fallando</h4>
+                        <p><strong>1. Arranque lento:</strong> Si el motor tarda más de lo normal en arrancar, es una señal clara de que la batería está perdiendo capacidad.</p>
+                        
+                        <p><strong>2. Luces débiles:</strong> Faros que se atenúan, especialmente al arrancar o cuando usas varios accesorios eléctricos simultáneamente.</p>
+                        
+                        <p><strong>3. Electrónica inestable:</strong> Comportamiento errático del tablero, radio o sistemas de navegación.</p>
+                        
+                        <p><strong>4. Olor a azufre:</strong> Un olor similar a huevos podridos puede indicar que la batería está sulfatada o tiene fugas.</p>
+                        
+                        <p><strong>5. Batería hinchada:</strong> Si la carcasa está deformada, es señal de sobrecarga o exposición a temperaturas extremas.</p>
+                        
+                        <h4>¿Cuándo cambiar la batería?</h4>
+                        <p>La vida útil promedio de una batería es de 3 a 5 años, dependiendo del clima, hábitos de conducción y calidad de la batería. Sin embargo, es recomendable realizar una prueba de carga después de los 3 años, especialmente antes del invierno.</p>
+                        
+                        <h4>Tipos de baterías</h4>
+                        <p><strong>Convencionales (plomo-ácido):</strong> Las más comunes y económicas. Requieren mantenimiento periódico para verificar el nivel de electrolito.</p>
+                        
+                        <p><strong>Libres de mantenimiento:</strong> Selladas y no requieren adición de agua destilada. Son más duraderas y resistentes a la vibración.</p>
+                        
+                        <p><strong>AGM (Absorbent Glass Mat):</strong> Ofrecen mayor potencia, son más resistentes a ciclos de descarga profunda y tienen mejor rendimiento en climas extremos. Ideales para vehículos con sistemas start-stop o muchos accesorios eléctricos.</p>
+                        
+                        <p><strong>EFB (Enhanced Flooded Battery):</strong> Una evolución de las baterías convencionales, diseñadas específicamente para vehículos con sistema start-stop básico.</p>
+                        
+                        <h4>Consejos para prolongar la vida de tu batería</h4>
+                        <p><strong>1. Evita descargas profundas:</strong> No dejes luces o accesorios encendidos con el motor apagado por períodos prolongados.</p>
+                        
+                        <p><strong>2. Mantén limpios los bornes:</strong> La corrosión en los terminales puede impedir una conexión adecuada. Límpialos periódicamente con un cepillo de alambre y aplica grasa específica para bornes.</p>
+                        
+                        <p><strong>3. Asegura una buena sujeción:</strong> Una batería que vibra excesivamente puede dañarse internamente.</p>
+                        
+                        <p><strong>4. Realiza viajes largos ocasionalmente:</strong> Si solo haces trayectos cortos, la batería no se recarga completamente. Intenta hacer un viaje más largo al menos una vez al mes.</p>
+                        
+                        <p><strong>5. Usa un mantenedor de carga:</strong> Si no vas a utilizar el vehículo durante más de dos semanas, considera conectar un mantenedor de carga para evitar la descarga natural.</p>
+                        
+                        <p>En Repuestos Santa Fe ofrecemos una amplia gama de baterías de las mejores marcas, con garantía y servicio de instalación. ¡Consulta por nuestras ofertas especiales!</p>
+                    </div>
+                    <div class="read-more">Leer más</div>
+                    
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <img src="../med/2.jpeg" alt="Autor">
+                            <span>Por Roberto Sánchez</span>
+                        </div>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Electricidad</span>
+                            <span class="blog-tag">Mantenimiento</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Post 5 (nuevo) -->
+            <div class="blog-post animate-post" style="animation-delay: 0.5s;">
+                <div class="blog-image">
+                    <img src="../med/2.jpeg" alt="Neumáticos">
+                    <div class="blog-date">ABRIL 5, 2025</div>
+                </div>
+                <div class="blog-content">
+                    <h3 class="blog-title">Neumáticos: Cómo leer sus secretos y elegir los mejores para tu vehículo</h3>
+                    <div class="blog-excerpt">
+                        <p>Los neumáticos son el único punto de contacto entre tu vehículo y la carretera. De ellos depende tu seguridad, el consumo de combustible y el confort de marcha. Aprender a "leerlos" te ayudará a tomar mejores decisiones y a mantenerlos en óptimas condiciones.</p>
+                    </div>
+                    <div class="blog-full-content">
+                        <p>Los neumáticos son el único punto de contacto entre tu vehículo y la carretera. De ellos depende tu seguridad, el consumo de combustible y el confort de marcha. Aprender a "leerlos" te ayudará a tomar mejores decisiones y a mantenerlos en óptimas condiciones.</p>
+                        
+                        <h4>Descifrando el código de los neumáticos</h4>
+                        <p>En el lateral de cada neumático encontrarás una serie de números y letras que contienen información crucial. Por ejemplo, en un neumático marcado como "205/55 R16 91V":</p>
+                        
+                        <p><strong>205:</strong> Es el ancho del neumático en milímetros.</p>
+                        <p><strong>55:</strong> Es la relación entre la altura y el ancho (perfil) expresada en porcentaje.</p>
+                        <p><strong>R:</strong> Indica que es un neumático radial (el tipo más común).</p>
+                        <p><strong>16:</strong> Es el diámetro de la llanta en pulgadas.</p>
+                        <p><strong>91:</strong> Es el índice de carga (capacidad de peso que puede soportar).</p>
+                        <p><strong>V:</strong> Es el índice de velocidad (velocidad máxima a la que puede circular).</p>
+                        
+                        <h4>Tipos de neumáticos según la temporada</h4>
+                        <p><strong>Neumáticos de verano:</strong> Diseñados para ofrecer buen agarre en asfalto seco y mojado a temperaturas superiores a 7°C. Son los más comunes en Argentina.</p>
+                        
+                        <p><strong>Neumáticos de invierno:</strong> Incorporan compuestos que mantienen la flexibilidad a bajas temperaturas y dibujos específicos para nieve y hielo. Recomendados para zonas como la Patagonia o si viajas frecuentemente a la cordillera en invierno.</p>
+                        
+                        <p><strong>Neumáticos all-season (toda temporada):</strong> Un compromiso entre los dos anteriores, ofrecen un rendimiento aceptable en todas las condiciones, aunque no sobresalen en ninguna.</p>
+                        
+                        <h4>¿Cómo elegir los neumáticos adecuados?</h4>
+                        <p><strong>1. Respeta las especificaciones del fabricante:</strong> El manual del propietario indica las dimensiones y características recomendadas.</p>
+                        
+                        <p><strong>2. Considera tu estilo de conducción:</strong> Si buscas confort, opta por neumáticos con perfil alto. Si prefieres deportividad, los de perfil bajo ofrecen mejor respuesta.</p>
+                        
+                        <p><strong>3. Evalúa las condiciones de uso:</strong> ¿Conduces principalmente en ciudad o en ruta? ¿En asfalto o en caminos de tierra? Existen neumáticos específicos para cada necesidad.</p>
+                        
+                        <p><strong>4. No escatimes en calidad:</strong> Los neumáticos son una inversión en seguridad. Las marcas premium ofrecen mejor agarre, menor distancia de frenado y mayor durabilidad.</p>
+                        
+                        <h4>Mantenimiento básico</h4>
+                        <p><strong>Presión:</strong> Verifica mensualmente la presión en frío. Una presión incorrecta afecta el desgaste, el consumo y la seguridad.</p>
+                        
+                        <p><strong>Rotación:</strong> Rota los neumáticos cada 10.000 km para garantizar un desgaste uniforme.</p>
+                        
+                        <p><strong>Alineación y balanceo:</strong> Realiza estas operaciones al menos una vez al año o si notas vibraciones o desgaste irregular.</p>
+                        
+                        <p><strong>Profundidad del dibujo:</strong> La ley exige un mínimo de 1,6 mm, pero para seguridad óptima en mojado, considera cambiarlos cuando lleguen a 3 mm.</p>
+                        
+                        <h4>¿Cuándo cambiar los neumáticos?</h4>
+                        <p>Además del desgaste del dibujo, debes cambiar tus neumáticos si:</p>
+                        <ul>
+                            <li>Tienen más de 5 años (aunque el dibujo parezca bueno)</li>
+                            <li>Presentan cortes, bultos o deformaciones</li>
+                            <li>Muestran grietas en los laterales (envejecimiento)</li>
+                            <li>Tienen un desgaste irregular que no se corrige con alineación</li>
+                        </ul>
+                        
+                        <p>En Repuestos Santa Fe contamos con las mejores marcas de neumáticos y asesoramiento personalizado para ayudarte a elegir los más adecuados para tu vehículo y necesidades.</p>
+                    </div>
+                    <div class="read-more">Leer más</div>
+                    
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <img src="../med/4.jpeg" alt="Autor">
+                            <span>Por Ana López</span>
+                        </div>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Seguridad</span>
+                            <span class="blog-tag">Consejos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Post 6 (nuevo) -->
+            <div class="blog-post animate-post" style="animation-delay: 0.6s;">
+                <div class="blog-image">
+                    <img src="../med/3.jpeg" alt="Aire acondicionado">
+                    <div class="blog-date">NOVIEMBRE 10, 2024</div>
+                </div>
+                <div class="blog-content">
+                    <h3 class="blog-title">Aire acondicionado: Cómo prepararlo para el verano y evitar sorpresas</h3>
+                    <div class="blog-excerpt">
+                        <p>Con la llegada del calor, el aire acondicionado de tu vehículo pasa de ser un lujo a una necesidad. Sin embargo, muchos conductores descubren que no funciona correctamente justo cuando más lo necesitan. Te explicamos cómo mantenerlo y qué hacer si falla.</p>
+                    </div>
+                    <div class="blog-full-content">
+                        <p>Con la llegada del calor, el aire acondicionado de tu vehículo pasa de ser un lujo a una necesidad. Sin embargo, muchos conductores descubren que no funciona correctamente justo cuando más lo necesitan. Te explicamos cómo mantenerlo y qué hacer si falla.</p>
+                        
+                        <h4>¿Cómo funciona el aire acondicionado del auto?</h4>
+                        <p>El sistema de aire acondicionado funciona mediante la circulación de un gas refrigerante (actualmente R134a o R1234yf) que absorbe el calor del interior del vehículo y lo expulsa al exterior. Los componentes principales son:</p>
+                        
+                        <p><strong>Compresor:</strong> El "corazón" del sistema, comprime el gas refrigerante.</p>
+                        <p><strong>Condensador:</strong> Disipa el calor absorbido por el refrigerante.</p>
+                        <p><strong>Válvula de expansión:</strong> Regula el flujo de refrigerante.</p>
+                        <p><strong>Evaporador:</strong> Absorbe el calor del aire que circula por el habitáculo.</p>
+                        <p><strong>Filtro de habitáculo:</strong> Retiene partículas, polen y contaminantes.</p>
+                        
+                        <h4>Mantenimiento preventivo</h4>
+                        <p><strong>1. Usa el aire acondicionado todo el año:</strong> Activarlo al menos 10 minutos semanales, incluso en invierno, mantiene lubricado el compresor y previene fugas en las juntas.</p>
+                        
+                        <p><strong>2. Cambia el filtro de habitáculo:</strong> Se recomienda reemplazarlo cada 15.000 km o una vez al año. Un filtro obstruido reduce el flujo de aire y puede provocar malos olores.</p>
+                        
+                        <p><strong>3. Desinfecta el sistema:</strong> Cada dos años, realiza una limpieza profesional del evaporador para eliminar hongos y bacterias que causan mal olor.</p>
+                        
+                        <p><strong>4. Revisa el nivel de refrigerante:</strong> A diferencia del aceite o el refrigerante del motor, el gas del aire acondicionado no se consume. Si el nivel baja, indica una fuga que debe ser reparada.</p>
+                        
+                        <h4>Problemas comunes y soluciones</h4>
+                        <p><strong>El aire no enfría lo suficiente:</strong></p>
+                        <ul>
+                            <li>Nivel bajo de refrigerante (requiere recarga y detección de fugas)</li>
+                            <li>Filtro de habitáculo obstruido (requiere reemplazo)</li>
+                            <li>Condensador sucio (requiere limpieza)</li>
+                            <li>Compresor defectuoso (requiere reparación o reemplazo)</li>
+                        </ul>
+                        
+                        <p><strong>Sale aire con mal olor:</strong></p>
+                        <ul>
+                            <li>Acumulación de hongos y bacterias en el evaporador (requiere desinfección)</li>
+                            <li>Filtro de habitáculo saturado (requiere reemplazo)</li>
+                        </ul>
+                        
+                        <p><strong>Ruidos anormales:</strong></p>
+                        <ul>
+                            <li>Compresor desgastado o con falta de lubricante</li>
+                            <li>Correa de accesorios floja o desgastada</li>
+                            <li>Ventilador del condensador defectuoso</li>
+                        </ul>
+                        
+                        <h4>Consejos para un uso eficiente</h4>
+                        <p><strong>1. Ventila antes de encender el aire:</strong> Abre las ventanillas durante unos minutos para expulsar el aire caliente acumulado.</p>
+                        
+                        <p><strong>2. No uses temperatura demasiado baja:</strong> La diferencia ideal entre el exterior y el interior no debería superar los 8°C para evitar choques térmicos.</p>
+                        
+                        <p><strong>3. Dirige el flujo de aire correctamente:</strong> Hacia arriba para refrigerar rápidamente y hacia abajo para calentar.</p>
+                        
+                        <p><strong>4. Usa la recirculación con moderación:</strong> Es útil para enfriar rápidamente, pero puede aumentar los niveles de CO2 en viajes largos.</p>
+                        
+                        <p>En Repuestos Santa Fe ofrecemos todos los componentes para tu sistema de aire acondicionado, desde filtros de habitáculo hasta compresores, así como servicio de diagnóstico, recarga y reparación. ¡Prepárate para el verano con tiempo y evita sorpresas!</p>
+                    </div>
+                    <div class="read-more">Leer más</div>
+                    
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <img src="../med/3.jpeg" alt="Autor">
+                            <span>Por Martín Torres</span>
+                        </div>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Mantenimiento</span>
+                            <span class="blog-tag">Consejos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Paginación -->
+        <div class="blog-pagination">
+            <div class="pagination-item active">1</div>
+            <div class="pagination-item">2</div>
+            <div class="pagination-item">3</div>
+            <div class="pagination-item"><i class="fas fa-ellipsis-h"></i></div>
+            <div class="pagination-item"><i class="fas fa-chevron-right"></i></div>
+        </div>
+    </section>
+    
+    <!-- Botón volver arriba -->
+    <div class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column footer-brand">
+                        <div class="footer-logo">
+                            <img src="../med/1.png" alt="Repuestos Santa Fe Logo">
+                        </div>
+                        <div class="footer-social">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3 class="footer-title">CATEGORÍAS</h3>
+                        <ul class="footer-links">
+                            <li><a href="repuestos-del-automotor.html">Repuestos de Motor</a></li>
+                            <li><a href="repuestos-del-automotor.html">Carrocería</a></li>
+                            <li><a href="repuestos-del-automotor.html">Frenos y Discos</a></li>
+                            <li><a href="repuestos-del-automotor.html">Lubricantes</a></li>
+                            <li><a href="repuestos-del-automotor.html">Accesorios</a></li>
+                            <li><a href="repuestos-del-automotor.html">Ofertas</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3 class="footer-title">INFORMACIÓN</h3>
+                        <ul class="footer-links">
+                            <li><a href="acerca-de-nosotros.html">Sobre Nosotros</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3 class="footer-title">CONTÁCTENOS</h3>
+                        <div class="footer-contact-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Av. Rodolfo López 680, Quilmes, Provincia de Buenos Aires</p>
+                            <p><i class="fas fa-phone-alt"></i> +54 9 11 3170-6892</p>
+                            <p><i class="fas fa-envelope"></i> repuestos.santafe0@gmail.com</p>
+                            <p><i class="fas fa-clock"></i> Lun-Vie: 8:00 - 17:00</p>
+                            <p><i class="fas fa-clock"></i> Sáb: 8:00 - 12:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">© 2025 Repuestos Santa Fe. Todos los derechos reservados.</p>
+                    <div class="payment-methods">
+                        <img src="../med/9.png" alt="Visa" class="payment-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="MasterCard" class="payment-icon">
+                        <img src="../med/7.png" alt="American Express" class="payment-icon">
+                        <img src="../med/8.png" alt="Mercado Pago" class="payment-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/217/217445.png" alt="Visa Electron" class="payment-icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="floating-whatsapp">
+        <a href="https://wa.me/5491131706892" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>¿Necesitas ayuda?</span>
+        </a>
+    </div>
+    
+    <script src="../script.js"></script>
+</body>
+</html>

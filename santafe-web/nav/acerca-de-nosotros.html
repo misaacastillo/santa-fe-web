@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de Nosotros - Repuestos Santa Fe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .history-box p { color: #fff !important; opacity: 1 !important; }
+        #history-text, #history-text * { color: #fff !important; opacity: 1 !important; mix-blend-mode: normal !important; filter: none !important; }
+    </style>
+</head>
+<body>
+    <!-- Overlay para menú móvil -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Menú lateral móvil -->
+    <div class="mobile-sidebar" id="mobile-sidebar">
+        <div class="mobile-sidebar-header">
+            <img src="../med/1.png" alt="Repuestos Santa Fe Logo" class="mobile-sidebar-logo">
+            <div class="mobile-sidebar-close" id="mobile-sidebar-close">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        
+        <ul class="mobile-nav-links">
+            <li><a href="../index.html"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="repuestos-del-automotor.html"><i class="fas fa-shopping-cart"></i> Tienda</a></li>
+            <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+            <li><a href="ubicacion.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+        </ul>
+        
+        <div class="mobile-sidebar-footer">
+            <div class="mobile-contact">
+                <p><i class="fas fa-map-marker-alt"></i> Av. Rodolfo López 680, Quilmes, Buenos Aires</p>
+                <p><i class="fas fa-phone-alt"></i> +54 9 11 3170-6892</p>
+                <p><i class="fas fa-envelope"></i> repuestos.santafe0@gmail.com</p>
+            </div>
+            
+            <div class="mobile-payment-methods">
+                <p class="payment-title">Medios de pago</p>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fas fa-university"></i>
+                    <i class="fas fa-handshake"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+            
+            <div class="mobile-social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header principal -->
+    <header class="main-header">
+        <div class="container">
+            <!-- Botón de menú móvil (ahora solo visible en móvil) -->
+            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../med/1.png" alt="Repuestos Santa Fe Logo">
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar repuestos...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            
+            <!-- Icono de búsqueda móvil -->
+            <div class="mobile-search-icon" id="mobile-search-toggle">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <!-- Barra de búsqueda móvil desplegable -->
+            <div class="mobile-search-bar" id="mobile-search-bar">
+                <input type="text" placeholder="Buscar repuestos...">
+                <button><i class="fas fa-search"></i></button>
+                <div class="mobile-search-close" id="mobile-search-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="header-contact">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <p>Llámanos:</p>
+                    <p><strong>+54 9 11 3170-6892</strong></p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navegación principal (solo visible en desktop) -->
+    <nav class="main-nav">
+        <div class="container">
+            
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="repuestos-del-automotor.html">Tienda</a></li>
+                <li><a href="ubicacion.html">Contacto</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="acerca-de-nosotros.html" class="active">Historia</a></li>
+            </ul>
+            
+            <div class="buy-theme">
+                <a href="#">OFERTAS ESPECIALES</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Sección de historia con imagen a la izquierda y texto a la derecha -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">NUESTRA HISTORIA</h2>
+            
+                <div class="about-hero-content">
+                <div class="about-hero-image">
+                    <img src="../med/frentelocal.JPG" alt="Frente del local Repuestos Santa Fe">
+                </div>
+                
+                <div id="history-text" class="about-hero-text history-box force-white" style="color: #fff !important; mix-blend-mode: normal !important; filter: none !important; opacity: 1 !important;">
+                    <p style="color: #fff !important; mix-blend-mode: normal !important; filter: none !important; opacity: 1 !important;">
+                        Repuestos Santa Fe nació en 1985 como un pequeño negocio familiar con una gran visión: ofrecer repuestos de calidad a precios justos. Lo que comenzó como un modesto local en el barrio de Santa Fe, se ha convertido hoy en una empresa líder en el mercado de repuestos automotrices.
+                    </p>
+                    <p style="color: #fff !important; mix-blend-mode: normal !important; filter: none !important; opacity: 1 !important;">
+                        A lo largo de más de 35 años, hemos crecido gracias a la confianza de nuestros clientes y a nuestro compromiso inquebrantable con la calidad y el servicio. Hoy contamos con un amplio catálogo de productos originales y alternativos de las mejores marcas del mercado.
+                    </p>
+                    <p style="color: #fff !important; mix-blend-mode: normal !important; filter: none !important; opacity: 1 !important;">
+                        Nuestra filosofía siempre ha sido clara: proporcionar soluciones confiables para cada necesidad automotriz, respaldadas por un servicio al cliente excepcional y conocimiento técnico especializado.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección destacando al fundador -->
+    <section class="founder-section">
+        <div class="container">
+            <div class="founder-content">
+                <div class="founder-image">
+                    <img src="../med/founders.jpg" alt="Juan Pérez - Fundador">
+                    <div class="founder-badge">
+                        <i class="fas fa-star"></i>
+                        <span>FUNDADOR</span>
+                    </div>
+                </div>
+                
+                <div class="founder-info">
+                    <h2 class="founder-name">Juan Pérez</h2>
+                    <p class="founder-title">Fundador y Visionario</p>
+                    
+                    <div class="founder-quote">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>
+                            "Cuando fundé Repuestos Santa Fe en 1985, mi sueño era crear un lugar donde los mecánicos y entusiastas pudieran encontrar exactamente lo que necesitaban, con la calidad que merecían y el asesoramiento técnico adecuado."
+                        </p>
+                    </div>
+                    
+                    <p class="founder-bio">
+                        Con más de 45 años de experiencia en el sector automotriz, Juan comenzó su carrera como mecánico a los 16 años. Su pasión por los automóviles y su visión de negocio lo llevaron a fundar Repuestos Santa Fe, transformando un pequeño local en una empresa reconocida en todo el país.
+                    </p>
+                    
+                    <p class="founder-bio">
+                        Bajo su liderazgo, la empresa ha mantenido sus valores fundamentales: honestidad, calidad y servicio excepcional. Hoy, aunque semi-retirado, Juan sigue siendo el corazón y alma de Repuestos Santa Fe, inspirando a las nuevas generaciones con su ética de trabajo y conocimiento técnico.
+                    </p>
+                    
+                    <div class="founder-achievements">
+                        <div class="achievement">
+                            <i class="fas fa-medal"></i>
+                            <span>Premio al Emprendedor del Año 1995</span>
+                        </div>
+                        <div class="achievement">
+                            <i class="fas fa-trophy"></i>
+                            <span>Reconocimiento Cámara de Comercio 2005</span>
+                        </div>
+                        <div class="achievement">
+                            <i class="fas fa-award"></i>
+                            <span>Trayectoria Empresarial 2015</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Historia con línea de tiempo -->
+    <!-- Sección del equipo --> 
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title">NUESTRO EQUIPO</h2>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="../med/2.jpeg" alt="Javier Antonio Castillo">
+                    </div>
+                    <h3 class="team-name">Javier Antonio Castillo</h3>
+                    <p class="team-position">DIRECTOR GENERAL</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="../med/3.jpeg" alt="Yasmín Castillo">
+                    </div>
+                    <h3 class="team-name">Yasmín Castillo</h3>
+                    <p class="team-position">DIRECTOR ADMINISTRATIVO Y FINANCIERO</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="../med/4.jpeg" alt="Misael Castillo">
+                    </div>
+                    <h3 class="team-name">Misael Castillo</h3>
+                    <p class="team-position">CHIEF STRATEGY OFFICER Y COMMUNITY MANAGER</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="../med/5.jpeg" alt="Lautaro Rollo">
+                    </div>
+                    <h3 class="team-name">Lautaro Rollo</h3>
+                    <p class="team-position">ASISTENTE COMERCIAL Y LOGÍSTICA</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="../med/6.jpg" alt="Juan Pablo Figueroa">
+                    </div>
+                    <h3 class="team-name">Juan Pablo Figueroa</h3>
+                    <p class="team-position">ENCARGADO DE VENTAS</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="../med/3.jpeg" alt="Silvio Marcelo Lastretti">
+                    </div>
+                    <h3 class="team-name">Silvio Marcelo Lastretti</h3>
+                    <p class="team-position">ENCARGADO DE TALLER</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Beneficios -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">¿POR QUÉ ELEGIRNOS?</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h3>EXPERIENCIA</h3>
+                        <p>Más de 35 años en el mercado</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h3>CALIDAD GARANTIZADA</h3>
+                        <p>Repuestos originales y alternativos certificados</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h3>ASESORAMIENTO TÉCNICO</h3>
+                        <p>Equipo de expertos a tu disposición</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="benefit-content">
+                        <h3>PASIÓN POR LOS AUTOS</h3>
+                        <p>Entendemos y compartimos tu pasión</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer --> 
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column footer-brand">
+                        <div class="footer-logo">
+                            <img src="../med/1.png" alt="Repuestos Santa Fe Logo">
+                        </div>
+                        <div class="footer-social">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+        <div class="footer-column">
+            <h3 class="footer-title">CATEGORÍAS</h3>
+            <ul class="footer-links">
+                <li><a href="repuestos-del-automotor.html">Repuestos de Motor</a></li>
+                <li><a href="repuestos-del-automotor.html">Carrocería</a></li>
+                <li><a href="repuestos-del-automotor.html">Frenos y Discos</a></li>
+                <li><a href="repuestos-del-automotor.html">Lubricantes</a></li>
+                <li><a href="repuestos-del-automotor.html">Accesorios</a></li>
+                <li><a href="repuestos-del-automotor.html">Ofertas</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-column">
+            <h3 class="footer-title">INFORMACIÓN</h3>
+            <ul class="footer-links">
+                <li><a href="acerca-de-nosotros.html">Sobre Nosotros</a></li>
+            </ul>
+        </div>
+                    
+                    <div class="footer-column">
+                        <h3 class="footer-title">CONTÁCTENOS</h3>
+                        <div class="footer-contact-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Av. Rodolfo López 680, Quilmes, Provincia de Buenos Aires</p>
+                            <p><i class="fas fa-phone-alt"></i> +54 9 11 3170-6892</p>
+                            <p><i class="fas fa-envelope"></i> repuestos.santafe0@gmail.com</p>
+                            <p><i class="fas fa-clock"></i> Lun-Vie: 8:00 - 17:00</p>
+                            <p><i class="fas fa-clock"></i> Sáb: 8:00 - 12:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">© 2025 Repuestos Santa Fe. Todos los derechos reservados.</p>
+                    <div class="payment-methods">
+                        <img src="../med/9.png" alt="Visa" class="payment-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="MasterCard" class="payment-icon">
+                        <img src="../med/7.png" alt="American Express" class="payment-icon">
+                        <img src="../med/8.png" alt="Mercado Pago" class="payment-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/217/217445.png" alt="Visa Electron" class="payment-icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="floating-wrench">
+        <i class="fas fa-phone-alt"></i>
+        <span>¿Necesitas ayuda?</span>
+    </div>
+    
+    <script src="../script.js"></script>
+</body>
+</html>
