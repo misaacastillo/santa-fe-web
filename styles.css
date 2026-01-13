@@ -1029,19 +1029,6 @@ a {
   background-color: rgba(0, 0, 0, 0.3);
 }
 
-.buy-theme {
-  margin-left: auto;
-  background-color: #000;
-  color: white;
-  padding: 15px 20px;
-  font-weight: bold;
-  transition: background-color 0.3s;
-}
-
-.buy-theme:hover {
-  background-color: #333;
-}
-
 /* Menú móvil */
 .mobile-menu-toggle {
   display: none;
@@ -2173,7 +2160,6 @@ a {
   .header-contact,
   .nav-links,
   .departments,
-  .buy-theme,
   .main-nav {
     display: none;
   }
