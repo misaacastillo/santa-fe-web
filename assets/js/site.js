@@ -21,9 +21,7 @@
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     ins.forEach(function (el) { io.observe(el); });
-    var panels = d.querySelectorAll('.panel');
-    panels.forEach(function (p) { io.observe(p); });
-  } else { ins.forEach(function (el) { el.classList.add('in'); }); }
+      } else { ins.forEach(function (el) { el.classList.add('in'); }); }
 
   // Abierto / cerrado (hora de Buenos Aires)
   d.querySelectorAll('[data-status]').forEach(function (el) {
@@ -34,18 +32,44 @@
       var close = null;
       if (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(wd) > -1) close = 17 * 60; else if (wd === 'Sat') close = 12 * 60;
       if (close && t >= 8 * 60 && t < close) { el.textContent = 'Abierto ahora · cierra a las ' + (close / 60) + ' h'; el.classList.add('is-open'); }
-      else { el.textContent = 'Cerrado ahora · escribinos y te respondemos al abrir'; }
+      else { el.textContent = 'Cerrado ahora · escribinos y te respondemos al abrir'; el.classList.add('is-closed'); }
     } catch (e) {}
   });
 
-  // Índice de rubros con vista previa
-  var plate = d.querySelector('.plate');
-  d.querySelectorAll('.index a').forEach(function (a) {
-    function on() {
-      d.querySelectorAll('.index a').forEach(function (x) { x.classList.toggle('is-on', x === a); });
-      if (plate) plate.querySelectorAll('img').forEach(function (im) { im.classList.toggle('is-on', im.dataset.k === a.dataset.k); });
+  // Barra superior: se oscurece al bajar
+  var top = d.querySelector('.top');
+  if (top) { var onS = function () { top.classList.toggle('is-scrolled', window.scrollY > 24); }; onS(); window.addEventListener('scroll', onS, { passive: true }); }
+
+  // Piezas en 3D: se inclinan con el mouse (solo con puntero fino)
+  if (!reduce && window.matchMedia('(pointer:fine)').matches) {
+    d.querySelectorAll('.hero__art[data-tilt]').forEach(function (el) {
+      var zone = el.closest('.hero') || el, raf = 0;
+      zone.addEventListener('pointermove', function (e) {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          var r = zone.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          el.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg');
+        });
+      });
+      zone.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
+  }
+
+  // Catálogo en pestañas (sin JavaScript se ven todos los rubros)
+  d.querySelectorAll('.catalogo').forEach(function (sec) {
+    var tl = sec.querySelector('.tabs'); if (!tl) return;
+    var tabs = tl.querySelectorAll('[role="tab"]'), panels = sec.querySelectorAll('.cat');
+    tl.hidden = false; sec.classList.add('has-tabs');
+    function pick(t, focus) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+      panels.forEach(function (p) { p.hidden = p.id !== t.getAttribute('aria-controls'); if (!p.hidden) p.querySelectorAll('[data-in]').forEach(function (n) { n.classList.add('in'); }); });
+      if (focus) t.focus();
     }
-    a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) { var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } });
+    });
+    pick(tabs[0]);
   });
 
   // Ticket de pedido → WhatsApp
@@ -75,6 +99,13 @@
     render();
   });
 
+  // Videos: se cargan y reproducen solo cuando aparecen en pantalla
+  var vids = d.querySelectorAll('video[data-src]');
+  if ('IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } } else if (v.src) v.pause(); }); }, { rootMargin: '200px' });
+    vids.forEach(function (v) { vo.observe(v); });
+  } else vids.forEach(function (v) { v.src = v.dataset.src; });
+
   // Seguimiento de clics de contacto
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('data-send')) return;
@@ -90,16 +121,4 @@
     new IntersectionObserver(function (es) { var show = !es[0].isIntersecting; dock && dock.classList.toggle('is-on', show); fl && fl.classList.toggle('is-on', show); }).observe(hero);
   }
 
-  // Disco 3D: se carga cuando la página ya terminó, nunca antes del contenido
-  var cv = d.querySelector('.hero__canvas');
-  if (cv) {
-    var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
-    var go = function () {
-      if (slow) return;
-      try { var t = d.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) return; } catch (e) { return; }
-      import('/assets/js/disc3d.js').then(function (m) { m.mountDisc(cv, { still: reduce }); }).catch(function () {});
-    };
-    var later = function () { ('requestIdleCallback' in window) ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200); };
-    if (d.readyState === 'complete') later(); else window.addEventListener('load', later);
-  }
 })();
