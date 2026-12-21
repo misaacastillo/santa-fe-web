@@ -1,0 +1,314 @@
+// Contenido de la web. Todo lo que hay que tocar para cambiar textos está acá.
+export const site = {
+  name: 'Repuestos Santa Fe',
+  url: 'https://santaferepuestos.com',
+  lema: 'Expertos en lo que hacemos',
+  phoneDisplay: '11 3170-6892',
+  phoneIntl: '+5491131706892',
+  wa: '5491131706892',
+  email: 'repuestos.santafe0@gmail.com',
+  street: 'Av. Rodolfo López 680',
+  city: 'Quilmes',
+  region: 'Buenos Aires',
+  postal: 'B1877',
+  geo: { lat: -34.72364, lng: -58.27017 },
+  maps: 'https://www.google.com/maps/search/?api=1&query=Repuestos+Santa+Fe+Av.+Rodolfo+L%C3%B3pez+680+Quilmes',
+  instagram: 'https://www.instagram.com/repuestos_santa_fe/',
+  facebook: 'https://www.facebook.com/santafe.repuestos',
+  hours: [
+    { days: 'Lunes a viernes', open: '08:00', close: '17:00', schema: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] },
+    { days: 'Sábados', open: '08:00', close: '12:00', schema: ['Saturday'] },
+  ],
+  pagos: 'Efectivo, transferencia, Mercado Pago y tarjetas Visa y American Express',
+  zonas: ['Quilmes', 'Quilmes Oeste', 'Bernal', 'San Francisco Solano', 'Ezpeleta', 'Berazategui', 'Florencio Varela', 'Avellaneda'],
+};
+
+export const marcasRepuestos = ['Frasle', 'Fremax', 'Litton', 'Cobreq', 'Mintex', 'Icer', 'Bosch', 'Brembo', 'Wagner', 'LuK', 'Valeo', 'Sachs', 'SKF', 'Gates', 'Dayco', 'NGK', 'Mann', 'Mahle', 'Delphi', 'Denso', 'Hella', 'Febi', 'Continental', 'Total'];
+
+// Rubros: cada uno tiene su página.
+export const rubros = [
+  {
+    slug: 'frenos',
+    nombre: 'Frenos',
+    titulo: 'Repuestos de frenos en Quilmes',
+    seoTitle: 'Repuestos de frenos en Quilmes: pastillas, discos y campanas | Repuestos Santa Fe',
+    desc: 'Pastillas, discos, campanas, bombas y cilindros de freno para tu auto en Quilmes. Frasle, Fremax, Litton, Cobreq y Bosch. Pedí presupuesto por WhatsApp.',
+    bajada: 'Pastillas, discos, campanas, bombas y líquido para que el auto frene como tiene que frenar. Decinos el modelo y te pasamos precio y stock.',
+    foto: 'freno-manos', fotoAlt: 'Mecánico montando un disco de freno con su mordaza', foto2: 'discos-caja-1100', foto2Alt: 'Discos de freno Litton con su caja', foto2Cut: false,
+    marcas: ['Frasle', 'Fremax', 'Litton', 'Cobreq', 'Mintex', 'Icer', 'Bosch', 'Brembo', 'Wagner'],
+    items: [
+      { n: 'Pastillas de freno', d: 'Delanteras y traseras, de compuesto orgánico o semimetálico según el uso del auto.', img: 'pastillas-litton-600', photo: true },
+      { n: 'Discos de freno', d: 'Ventilados y macizos. Se cambian de a pares, siempre con pastillas nuevas.', img: 'discos-caja-600', photo: true },
+      { n: 'Campanas de freno', d: 'Para autos con freno a tambor atrás, con sus cintas y kits de resortes.', img: 'p-campana' },
+      { n: 'Bombas de freno', d: 'Bomba principal para cuando el pedal se hunde o pierde líquido.', img: 'p-bomba-freno' },
+      { n: 'Cilindros de rueda', d: 'Cilindros traseros para freno a tambor, de bronce o aluminio.', img: 'p-cilindro-freno' },
+      { n: 'Líquido de frenos', d: 'DOT 3 y DOT 4. Conviene cambiarlo cada dos años porque absorbe humedad.', img: 'p-liquido-frenos' },
+    ],
+    señales: [
+      'Chillido agudo al frenar: el testigo de las pastillas está tocando el disco.',
+      'Vibración en el pedal o en el volante: discos alabeados o gastados.',
+      'Pedal blando o que se hunde: aire o pérdida en el circuito.',
+      'El auto tira para un lado al frenar: mordaza trabada o pastillas desparejas.',
+    ],
+    faq: [
+      ['¿Cada cuánto se cambian las pastillas?', 'Depende del manejo: en ciudad, con muchas frenadas, duran menos. Como referencia, conviene revisarlas cada 20.000 km y suelen cambiarse entre los 30.000 y los 60.000 km.'],
+      ['¿Tengo que cambiar los discos junto con las pastillas?', 'No siempre. Si el disco está por debajo del espesor mínimo grabado en su borde, o tiene escalón o vibra, sí. Si cambiás discos, poné pastillas nuevas.'],
+      ['¿Qué necesito decirles para cotizar?', 'Marca, modelo, año y motor del auto, y si es adelante o atrás. Si podés, mandanos una foto del repuesto viejo por WhatsApp.'],
+    ],
+  },
+  {
+    slug: 'embragues',
+    nombre: 'Embragues',
+    titulo: 'Embragues en Quilmes',
+    seoTitle: 'Kits de embrague en Quilmes: LuK, Valeo y Sachs | Repuestos Santa Fe',
+    desc: 'Kits de embrague, crapodinas, bombas, bombines, cables y horquillas para tu auto en Quilmes. LuK, Valeo y Sachs. También reparamos discos de embrague.',
+    bajada: 'Kits completos, crapodinas, bombas, bombines, cables y horquillas. Nuevos o reparados: también reparamos discos de embrague.',
+    foto: 'embrague-manos', fotoAlt: 'Manos con guantes sosteniendo un embrague', foto2: 'p-kit-embrague', foto2Alt: 'Kit de embrague con volante, disco, placa y crapodina', foto2Cut: true,
+    marcas: ['LuK', 'Valeo', 'Sachs', 'SKF'],
+    items: [
+      { n: 'Kit de embrague', d: 'Placa, disco y crapodina juntos, para que todo trabaje parejo desde el primer día.', img: 'p-kit-embrague' },
+      { n: 'Crapodinas', d: 'Mecánicas e hidráulicas. Si hace ruido al pisar el pedal, suele ser ella.', img: 'p-crapodina' },
+      { n: 'Bombas de embrague', d: 'Para embragues hidráulicos: si el pedal no vuelve o queda a fondo.', img: 'p-bomba-embrague' },
+      { n: 'Bombines de embrague', d: 'El cilindro esclavo, en la caja. Se cambia junto con la bomba si pierde.', img: 'p-bombin' },
+      { n: 'Cables de embrague', d: 'Para autos con accionamiento a cable. Un cable duro desgasta todo lo demás.', img: 'p-cable-embrague' },
+      { n: 'Horquillas', d: 'La palanca que empuja la crapodina. Se revisa siempre que se abre la caja.', img: 'p-horquilla' },
+    ],
+    señales: [
+      'El auto acelera pero no avanza igual: el embrague patina.',
+      'Cuesta meter los cambios o rascan: no desacopla del todo.',
+      'Ruido al pisar el pedal: crapodina gastada.',
+      'El pedal quedó duro, blando o no vuelve: cable, bomba o bombín.',
+    ],
+    faq: [
+      ['¿Conviene cambiar el kit completo?', 'Sí. Placa, disco y crapodina se gastan juntos y la mano de obra es la misma. Cambiar solo el disco suele salir más caro a la larga.'],
+      ['¿Reparan discos de embrague?', 'Sí, reparamos discos de embrague. Consultanos por WhatsApp con la marca y modelo del auto y te decimos si conviene repararlo o cambiarlo.'],
+      ['¿Qué datos necesitan?', 'Marca, modelo, año y motor. Si el auto tiene volante bimasa o caja automatizada, avisanos.'],
+    ],
+  },
+  {
+    slug: 'suspension-y-tren-delantero',
+    nombre: 'Suspensión',
+    titulo: 'Suspensión y tren delantero en Quilmes',
+    seoTitle: 'Amortiguadores, espirales y tren delantero en Quilmes | Repuestos Santa Fe',
+    desc: 'Amortiguadores, espirales, bieletas, semiejes, crucetas y rulemanes de rueda en Quilmes. Sachs y SKF. Pedí presupuesto por WhatsApp con tu modelo.',
+    bajada: 'Amortiguadores, espirales, bieletas, semiejes y rulemanes para que el auto vuelva a ir derecho y sin golpes.',
+    foto: 'deposito-800', fotoAlt: 'Estanterías del depósito con cajas de repuestos', foto2: 'p-amortiguador', foto2Alt: 'Amortiguador Sachs con su caja', foto2Cut: true,
+    marcas: ['Sachs', 'SKF', 'Febi', 'Continental'],
+    items: [
+      { n: 'Amortiguadores', d: 'Delanteros y traseros, a gas o hidráulicos. Se cambian de a pares por eje.', img: 'p-amortiguador' },
+      { n: 'Espirales', d: 'Originales y reforzados, para cuando el auto quedó bajo o golpea.', img: 'p-espirales' },
+      { n: 'Bieletas', d: 'La barra que une la estabilizadora: el clásico ruido al pasar lomos de burro.', img: 'p-bieleta' },
+      { n: 'Semiejes y homocinéticas', d: 'Si hace “tac tac” al doblar con el volante girado, revisá la homocinética.', img: 'p-semieje' },
+      { n: 'Crucetas', d: 'Para cardanes de utilitarios y camionetas con tracción trasera.', img: 'p-cruceta' },
+      { n: 'Rulemanes de rueda', d: 'Un zumbido que sube con la velocidad suele ser un ruleman de rueda.', img: null },
+    ],
+    señales: [
+      'El auto rebota o se hunde al frenar: amortiguadores cansados.',
+      'Golpes secos en el tren delantero al pasar pozos: bieletas, bujes o rótulas.',
+      'Zumbido que aumenta con la velocidad: ruleman de rueda.',
+      'Gasta las cubiertas de un solo lado: tren delantero desalineado o con juego.',
+    ],
+    faq: [
+      ['¿Hay que cambiar los amortiguadores de a dos?', 'Sí, siempre por eje: los dos delanteros o los dos traseros. Uno nuevo y uno viejo hacen que el auto trabaje desparejo.'],
+      ['¿Cada cuánto se cambian?', 'Como referencia, entre 60.000 y 80.000 km, antes si andás mucho por calles rotas o con carga.'],
+      ['¿Qué datos necesitan?', 'Marca, modelo, año y si es adelante o atrás. Para semiejes, el motor y si tiene ABS.'],
+    ],
+  },
+  {
+    slug: 'motor-y-mantenimiento',
+    nombre: 'Mantenimiento',
+    titulo: 'Repuestos de mantenimiento en Quilmes',
+    seoTitle: 'Distribución, bujías, filtros y aceite en Quilmes | Repuestos Santa Fe',
+    desc: 'Kits de distribución, bujías, cables, filtros, aceite, bombas de agua y fluidos para el service de tu auto en Quilmes. Gates, Dayco, NGK, Mann y Total.',
+    bajada: 'Distribución, bujías y cables, filtros, aceite y fluidos: todo lo del service en un solo lugar.',
+    foto: 'local-utilitario-800', fotoAlt: 'Utilitario de Repuestos Santa Fe frente al local', foto2: 'p-aceite', foto2Alt: 'Bidón de aceite de motor Total Quartz 10W-40', foto2Cut: true,
+    marcas: ['Gates', 'Dayco', 'SKF', 'NGK', 'Bosch', 'Mann', 'Mahle', 'Total'],
+    items: [
+      { n: 'Kits de distribución', d: 'Correa, tensor y rodillos. Si se corta la correa, el motor se rompe: no se estira.', img: null },
+      { n: 'Aceite de motor', d: 'Mineral, semisintético y sintético, en la viscosidad que pide tu motor.', img: 'p-aceite' },
+      { n: 'Bujías y cables', d: 'Para autos nafteros y a GNC. Un tirón al acelerar puede ser encendido.', img: null },
+      { n: 'Filtros', d: 'De aceite, aire, combustible y habitáculo para el service completo.', img: null },
+      { n: 'Bombas de agua', d: 'Se cambian junto con la distribución cuando la mueve la misma correa.', img: null },
+      { n: 'Herramientas', d: 'Criques y lo necesario para trabajar seguro debajo del auto.', img: 'p-crique' },
+    ],
+    señales: [
+      'Se cumplió el kilometraje de la distribución que indica el fabricante.',
+      'Tirones o falla al acelerar: bujías o cables de encendido.',
+      'Pierde agua o calienta: bomba de agua o mangueras.',
+      'Pasaron 10.000 km o un año desde el último cambio de aceite.',
+    ],
+    faq: [
+      ['¿Cada cuánto cambio la distribución?', 'Lo indica el fabricante de cada motor, en general entre 40.000 y 60.000 km o cada 4 años. Decinos el motor y te decimos qué kit lleva.'],
+      ['¿Qué aceite le pongo?', 'El que pide el manual de tu auto. Si no lo tenés, pasanos marca, modelo, año y motor y te recomendamos uno.'],
+      ['¿Tienen bujías para GNC?', 'Sí. Decinos el motor y si el auto tiene equipo de GNC.'],
+    ],
+  },
+];
+
+// Modelos con página propia. Contenido revisable por el mostrador.
+export const modelos = [
+  {
+    slug: 'peugeot-206', marca: 'Peugeot', modelo: '206',
+    motores: 'Nafta 1.4 y 1.6, diésel 1.9 y 2.0 HDi según versión',
+    intro: 'El 206 es de los autos más vistos en las calles de Quilmes y sigue andando muchísimo. Tenemos lo que más se le gasta: frenos, embrague, tren trasero y suspensión.',
+    tipico: [
+      ['Tren trasero', 'Los rulemanes de los brazos del eje trasero se gastan y la rueda se inclina hacia adentro. Si ves las ruedas de atrás “en V”, es eso.', 'suspension-y-tren-delantero'],
+      ['Embrague', 'Kit de embrague y cable: un cable duro hace que el pedal pese y gasta la crapodina.', 'embragues'],
+      ['Frenos delanteros', 'Pastillas y discos delanteros, y campanas atrás en las versiones con tambor.', 'frenos'],
+      ['Tren delantero', 'Bieletas y bujes de parrilla: el ruido metálico al pasar lomos de burro.', 'suspension-y-tren-delantero'],
+    ],
+    dato: 'Para no equivocarnos, pasanos el año y el motor: el 206 tuvo varias versiones y algunos repuestos cambian según el motor.',
+  },
+  {
+    slug: 'peugeot-207', marca: 'Peugeot', modelo: '207 Compact',
+    motores: 'Nafta 1.4 y 1.6, diésel según versión',
+    intro: 'El 207 Compact comparte buena parte de la mecánica con el 206, así que muchos repuestos de frenos, tren trasero y suspensión los tenemos para los dos.',
+    tipico: [
+      ['Frenos', 'Pastillas y discos delanteros, campanas y cilindros atrás.', 'frenos'],
+      ['Tren trasero', 'Rulemanes de brazo del eje trasero, igual que en el 206.', 'suspension-y-tren-delantero'],
+      ['Embrague', 'Kits completos y cables para las versiones con accionamiento a cable.', 'embragues'],
+      ['Distribución', 'Kit de distribución y bomba de agua en el service grande.', 'motor-y-mantenimiento'],
+    ],
+    dato: 'Decinos si es 207 Compact (sedán o hatch) y el motor. Con eso te confirmamos el repuesto exacto.',
+  },
+  {
+    slug: 'peugeot-208', marca: 'Peugeot', modelo: '208',
+    motores: 'Nafta 1.2, 1.5, 1.6 y 1.6 THP según año y versión',
+    intro: 'Para el 208, tanto la primera generación como la actual, trabajamos frenos, embragues, suspensión y todo el service.',
+    tipico: [
+      ['Pastillas y discos', 'Delanteros con más desgaste en uso urbano.', 'frenos'],
+      ['Embrague', 'Kits completos; algunas versiones con accionamiento hidráulico.', 'embragues'],
+      ['Amortiguadores', 'Delanteros y traseros, de a pares por eje.', 'suspension-y-tren-delantero'],
+      ['Service', 'Filtros, aceite y bujías.', 'motor-y-mantenimiento'],
+    ],
+    dato: 'El 208 cambió de generación en 2020: pasanos el año y el motor para darte el repuesto correcto.',
+  },
+  {
+    slug: 'volkswagen-gol', marca: 'Volkswagen', modelo: 'Gol y Gol Trend',
+    motores: 'Nafta 1.4 y 1.6, diésel 1.9 en los modelos más viejos',
+    intro: 'Del Gol clásico al Gol Trend, es uno de los autos que más pasan por el mostrador. Tenemos embragues, frenos, distribución y tren delantero.',
+    tipico: [
+      ['Embrague', 'Kit completo, crapodina y cable. El cable es una pieza que conviene cambiar con el kit.', 'embragues'],
+      ['Distribución', 'Kit de correa y tensor, y bomba de agua cuando corresponde.', 'motor-y-mantenimiento'],
+      ['Frenos', 'Pastillas y discos adelante, campanas y cilindros atrás.', 'frenos'],
+      ['Tren delantero', 'Bieletas, rótulas y semiejes.', 'suspension-y-tren-delantero'],
+    ],
+    dato: 'Gol, Gol Power o Gol Trend llevan repuestos distintos en varias piezas: decinos cuál es y el año.',
+  },
+  {
+    slug: 'fiat-palio-siena', marca: 'Fiat', modelo: 'Palio y Siena',
+    motores: 'Nafta 1.3, 1.4 Fire y 1.6, diésel 1.7 según versión',
+    intro: 'Palio, Siena y Palio Weekend comparten casi todo. Tenemos pastillas, discos, embragues y suspensión para las distintas versiones.',
+    tipico: [
+      ['Frenos', 'Pastillas Frasle y discos Litton para Palio y Siena, entre otras marcas.', 'frenos'],
+      ['Embrague', 'Kits completos y cables de embrague.', 'embragues'],
+      ['Suspensión', 'Amortiguadores y espirales, también para la Weekend con carga.', 'suspension-y-tren-delantero'],
+      ['Service', 'Distribución, filtros y aceite para motores Fire y 1.6.', 'motor-y-mantenimiento'],
+    ],
+    dato: 'Decinos si es Palio, Siena o Weekend, el año y el motor.',
+  },
+  {
+    slug: 'chevrolet-corsa-classic', marca: 'Chevrolet', modelo: 'Corsa y Classic',
+    motores: 'Nafta 1.4 y 1.6, diésel 1.7 según versión',
+    intro: 'Corsa, Corsa Classic y Classic siguen siendo autos de trabajo y de familia en la zona. Tenemos lo que más se les gasta.',
+    tipico: [
+      ['Embrague', 'Kit completo y cable de embrague.', 'embragues'],
+      ['Distribución', 'Correa, tensor y bomba de agua.', 'motor-y-mantenimiento'],
+      ['Tren delantero', 'Bieletas, rótulas, bujes y semiejes.', 'suspension-y-tren-delantero'],
+      ['Frenos', 'Pastillas, discos, campanas y cilindros de rueda.', 'frenos'],
+    ],
+    dato: 'Pasanos el año y si es Corsa, Corsa Classic o Classic: algunas piezas cambian entre versiones.',
+  },
+  {
+    slug: 'renault-clio-kangoo', marca: 'Renault', modelo: 'Clio y Kangoo',
+    motores: 'Nafta 1.2 y 1.6, diésel 1.5 dCi y 1.9 según versión',
+    intro: 'Clio para el día a día y Kangoo para el trabajo: los dos comparten mucha mecánica. Tenemos frenos, embrague y suspensión.',
+    tipico: [
+      ['Frenos', 'Pastillas y discos adelante, campanas atrás.', 'frenos'],
+      ['Embrague', 'Kits y crapodinas; la Kangoo con carga los gasta más rápido.', 'embragues'],
+      ['Suspensión', 'Amortiguadores y espirales, reforzados para la Kangoo.', 'suspension-y-tren-delantero'],
+      ['Distribución', 'Kits de distribución para nafta y diésel.', 'motor-y-mantenimiento'],
+    ],
+    dato: 'Decinos modelo, año y motor. En la Kangoo, también si es de carga o de pasajeros.',
+  },
+  {
+    slug: 'ford-fiesta-ka', marca: 'Ford', modelo: 'Fiesta y Ka',
+    motores: 'Nafta 1.0, 1.5 y 1.6, diésel 1.4 según versión',
+    intro: 'Para Fiesta y Ka, de las distintas generaciones, tenemos frenos, embragues, suspensión y repuestos de service.',
+    tipico: [
+      ['Frenos', 'Pastillas, discos y campanas.', 'frenos'],
+      ['Embrague', 'Kits completos y accionamiento.', 'embragues'],
+      ['Tren delantero', 'Bieletas, semiejes y amortiguadores.', 'suspension-y-tren-delantero'],
+      ['Service', 'Distribución, bujías y filtros.', 'motor-y-mantenimiento'],
+    ],
+    dato: 'El Fiesta y el Ka tuvieron muchas generaciones: el año y el motor son clave para darte el repuesto justo.',
+  },
+];
+
+// Otros modelos que se atienden sin página propia (se listan como texto en /repuestos/).
+export const otrosModelos = [
+  'Peugeot 306, 307, 308, 408 y Partner', 'Citroën C3, C4, Berlingo', 'Volkswagen Fox, Suran, Voyage, Saveiro, Polo, Amarok',
+  'Fiat Uno, Duna, Strada, Fiorino, Cronos, Argo', 'Chevrolet Onix, Prisma, Agile, Celta, Meriva, S10', 'Renault 9, 12, 19, Logan, Sandero, Duster',
+  'Ford Focus, EcoSport, Escort, Ranger', 'Toyota Corolla, Etios, Hilux', 'Nissan, Honda, Suzuki y otros',
+];
+
+export const faqGeneral = [
+  ['¿Cómo pido un presupuesto?', 'Por WhatsApp al 11 3170-6892. Decinos marca, modelo, año y motor del auto y qué repuesto buscás. Si podés, mandá una foto del repuesto viejo. Te respondemos con precio y stock.'],
+  ['¿Hacen envíos?', 'Sí, enviamos a todo el país. En Quilmes y alrededores también podés pasar a retirar por el local.'],
+  ['¿Trabajan con talleres?', 'Sí. Atendemos talleres mecánicos de la zona, muchos con cuenta corriente. Escribinos y lo charlamos.'],
+  ['¿Cómo puedo pagar?', 'Efectivo, transferencia, Mercado Pago y tarjetas Visa y American Express.'],
+  ['¿Tienen repuestos reparados?', 'Sí, además de repuestos nuevos trabajamos repuestos reparados. Por ejemplo, reparamos discos de embrague.'],
+  ['¿Y si no tienen el repuesto?', 'Te avisamos por WhatsApp si lo podemos conseguir y en cuánto tiempo, así no perdés el viaje.'],
+  ['¿Cuál es el horario?', 'Lunes a viernes de 8 a 17 y sábados de 8 a 12, en Av. Rodolfo López 680, Quilmes.'],
+];
+
+export const guias = [
+  {
+    slug: 'senales-cambiar-pastillas-de-freno',
+    titulo: 'Cinco señales de que tenés que cambiar las pastillas',
+    seoTitle: '5 señales de que tenés que cambiar las pastillas de freno | Repuestos Santa Fe',
+    desc: 'Chillido, vibración, pedal blando: cómo darte cuenta de que las pastillas de freno están gastadas y cada cuánto revisarlas.',
+    fecha: '2024-12-13', rubro: 'frenos', foto: 'pastillas-litton-1100',
+    intro: 'Las pastillas de freno son de esas piezas que nadie mira hasta que es tarde. Dejarlas pasar no solo es peligroso: termina rompiendo también los discos y las mordazas, y la cuenta sale mucho más cara.',
+    partes: [
+      ['Chillido agudo al frenar', 'Muchas pastillas traen un testigo metálico que chilla cuando el material de fricción llegó al mínimo. Es el auto avisándote que hay que cambiarlas.'],
+      ['Vibración en el pedal o el volante', 'Si vibra al frenar, lo más probable es que los discos estén alabeados o gastados de forma despareja. En ese caso, además de pastillas, hay que cambiar o rectificar los discos.'],
+      ['El auto tarda más en frenar', 'Si necesitás más distancia para frenar, las pastillas perdieron capacidad. No esperes a un susto en la ruta.'],
+      ['Pedal blando o que se hunde', 'Puede ser desgaste, pero también aire o una pérdida en el circuito hidráulico. Hay que revisarlo enseguida.'],
+      ['Luz de frenos en el tablero', 'Muchos autos tienen un sensor de desgaste que enciende una luz. Si se prendió, no es para dentro de un mes.'],
+    ],
+    cierre: 'Como referencia, revisalas cada 20.000 km. En ciudad, con muchas frenadas, duran menos. Si querés, pasanos el modelo y te decimos qué pastillas lleva.',
+  },
+  {
+    slug: 'errores-que-gastan-el-embrague',
+    titulo: 'Seis errores que gastan el embrague',
+    seoTitle: '6 errores comunes que gastan el embrague | Repuestos Santa Fe',
+    desc: 'Pie apoyado en el pedal, sostener el auto en subida con el embrague y otros hábitos que acortan la vida del embrague.',
+    fecha: '2025-02-08', rubro: 'embragues', foto: 'embrague-manos-736',
+    intro: 'El embrague es de los arreglos más caros del auto. Con algunos hábitos simples puede durar más de 150.000 km; con malos hábitos, puede no llegar a 50.000.',
+    partes: [
+      ['Manejar con el pie apoyado en el pedal', 'Aunque sea apenas apoyado, el pedal empuja la crapodina y el disco patina un poco todo el tiempo. El pie va al costado, no arriba del pedal.'],
+      ['Sostener el auto en subida con el embrague', 'Jugar con embrague y acelerador para no irse para atrás recalienta el disco. Para eso está el freno de mano.'],
+      ['Soltar el pedal de golpe', 'Los cambios bruscos castigan el disco y la caja. Buscá el punto de embrague y soltá de forma progresiva.'],
+      ['Llevar la mano en la palanca', 'La mano apoyada empuja las horquillas de la caja y las gasta. Las dos manos en el volante.'],
+      ['Arrancar en segunda', 'Hace patinar el disco mucho más que en primera, sobre todo en subida o con carga.'],
+      ['No revisar el líquido del embrague hidráulico', 'En los embragues hidráulicos, un nivel bajo o una pérdida hacen que no desacople bien. Revisalo en cada service.'],
+    ],
+    cierre: 'Si el auto ya patina o cuesta meter los cambios, mandanos el modelo por WhatsApp y te cotizamos el kit completo.',
+  },
+  {
+    slug: 'como-elegir-el-aceite-del-motor',
+    titulo: 'Cómo elegir el aceite del motor',
+    seoTitle: 'Cómo elegir el aceite correcto para tu motor | Repuestos Santa Fe',
+    desc: 'Qué significa 10W-40, diferencias entre aceite mineral, semisintético y sintético, y cada cuánto cambiarlo.',
+    fecha: '2025-03-15', rubro: 'motor-y-mantenimiento', foto: 'deposito-1600',
+    intro: 'El aceite es lo que cuida al motor por dentro. Elegir bien es simple si sabés leer dos números y qué tipo te pide tu auto.',
+    partes: [
+      ['Qué quiere decir 10W-40', 'El primer número, con la W, indica qué tan fluido es en frío: más bajo, mejor arranque. El segundo, la viscosidad con el motor caliente: más alto, más protección en motores gastados o con calor.'],
+      ['Mineral, semisintético o sintético', 'El mineral es el más económico y se cambia más seguido, cada 5.000 a 7.000 km. El semisintético es el equilibrio, cada 7.500 a 10.000 km. El sintético protege mejor y aguanta hasta 10.000 a 15.000 km.'],
+      ['Lo que manda es el manual', 'El fabricante dice qué tipo y qué viscosidad usar. Seguirlo cuida el motor y, en autos nuevos, la garantía.'],
+      ['Casos especiales', 'Motores con muchos kilómetros suelen andar mejor con más viscosidad, como 15W-40 o 20W-50. Los turbo piden sintético de calidad. Con GNC, conviene un aceite preparado para más temperatura.'],
+    ],
+    cierre: 'Si hacés trayectos cortos o andás en tierra, acortá los intervalos. Decinos marca, modelo y motor y te recomendamos el aceite y los filtros.',
+  },
+];
