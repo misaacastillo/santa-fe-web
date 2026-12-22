@@ -6,7 +6,7 @@ import { site, rubros, modelos, otrosModelos, faqGeneral, guias, marcasRepuestos
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TODAY = '2026-12-21';
-const V = '20261221e';
+const V = '20261222a';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (text) => `https://wa.me/${site.wa}?text=${encodeURIComponent(text)}`;
 const waMsg = (busco, auto) => `Hola Repuestos Santa Fe, les escribo desde la web.\nBusco: ${busco || '(repuesto)'}\nAuto: ${auto || '(marca, modelo, año y motor)'}\n¿Tienen stock y qué precio tiene?`;
@@ -42,7 +42,7 @@ const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="c
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 // Fotos grandes: [ancho grande, ancho chico, alto/ancho]
 const BIG = {
-  'h-llanta': [1920, 960, 1280 / 1920], 'h-stock': [1920, 960, 1080 / 1920], 'h-envios': [1920, 960, 1080 / 1920],
+  'h-llanta': [1920, 960, 1280 / 1920], 'h-local': [1920, 960, 1080 / 1920], 'b-estanterias': [1920, 960, 1080 / 1920], 'h-stock': [1920, 960, 1080 / 1920], 'h-envios': [1920, 960, 1080 / 1920],
   'b-frenos': [1757, 900, 970 / 1757], 'b-embragues': [1080, 800, 600 / 1080], 'b-suspension': [1920, 960, 1285 / 1920],
   'b-service': [1920, 960, 1282 / 1920], 'b-deposito': [1600, 800, 900 / 1600],
 };
@@ -227,7 +227,7 @@ const modelCard = (m, i) => `<li data-in style="--i:${i % 4}"><a class="mcard" h
 
 // ---------- Carrusel de la portada ----------
 const SLIDES = [
-  { key: 'quilmes', pic: 'h-llanta', alt: 'Rueda con disco de freno ventilado', t: 'Repuestos<br>en Quilmes', d: 'Frenos, embragues, suspensión y service para tu auto. Decinos qué auto tenés y te pasamos precio y stock por WhatsApp.', cta: 'Pedir precio por WhatsApp', msg: '', h1: true },
+  { key: 'quilmes', pic: 'h-local', alt: 'Pasillo de Repuestos Santa Fe con cajoneras y estanterías llenas de repuestos', t: 'Repuestos<br>en Quilmes', d: 'Frenos, embragues, suspensión y service para tu auto. Decinos qué auto tenés y te pasamos precio y stock por WhatsApp.', cta: 'Pedir precio por WhatsApp', msg: '', h1: true },
   { key: 'cuotas', pic: 'h-stock', alt: 'Estanterías con cajas de repuestos', t: '3 y 6 cuotas<br>sin interés', d: 'Con tarjetas de crédito bancarias, en repuestos y reparaciones. Consultá las promociones vigentes.', cta: 'Consultar las cuotas', msg: 'Quiero consultar por las cuotas sin interés.' },
   { key: 'taller', video: true, alt: 'Volante de motor en el rectificado de nuestro taller', t: 'Repará y pagá<br>la mitad', d: 'Traé tu embrague, tu volante o tus discos a nuestro taller: reparados cuestan hasta la mitad que uno nuevo.', cta: 'Cotizar mi reparación', msg: 'Quiero consultar por una reparación en el taller.' },
   { key: 'envios', pic: 'h-envios', alt: 'Utilitario de reparto de Repuestos Santa Fe', t: 'Envíos a<br>todo el país', d: 'Retirás en el local de Quilmes o te lo mandamos. Talleres con cuenta corriente.', cta: 'Consultar un envío', msg: 'Quiero consultar por un envío.' },
@@ -463,7 +463,7 @@ function modelosHub() {
     path, graph: [crumbsLd(crumbs)],
   }) + header('mod') + `
 <main>
-${pageHero({ h1: 'Repuestos por modelo', lead: 'Elegí tu auto y mirá lo que más se le gasta. Si tu modelo no está en la lista, escribinos igual: trabajamos casi todas las marcas que andan en Argentina.', ban: 'b-deposito', crumbs, waText: waMsg('', '') })}
+${pageHero({ h1: 'Repuestos por modelo', lead: 'Elegí tu auto y mirá lo que más se le gasta. Si tu modelo no está en la lista, escribinos igual: trabajamos casi todas las marcas que andan en Argentina.', ban: 'b-estanterias', crumbs, waText: waMsg('', '') })}
 <section class="section" aria-labelledby="lista-t">
 <div class="wrap">
 <div class="sec-head"><h2 id="lista-t" class="dsp" data-in>Modelos</h2></div>
