@@ -13,6 +13,7 @@
     var open = root.classList.toggle('nav-open');
     mb.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  var sc = d.querySelector('.scrim'); if (sc) sc.addEventListener('click', function () { root.classList.remove('nav-open'); if (mb) mb.setAttribute('aria-expanded', 'false'); });
   d.querySelectorAll('.top nav a').forEach(function (a) { a.addEventListener('click', function () { root.classList.remove('nav-open'); if (mb) mb.setAttribute('aria-expanded', 'false'); }); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('nav-open')) { root.classList.remove('nav-open'); mb && mb.focus(); } });
 
@@ -23,37 +24,46 @@
     ins.forEach(function (el) { io.observe(el); });
       } else { ins.forEach(function (el) { el.classList.add('in'); }); }
 
-  // Abierto / cerrado (hora de Buenos Aires)
-  d.querySelectorAll('[data-status]').forEach(function (el) {
-    try {
-      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
-      var g = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
-      var wd = g('weekday'), h = parseInt(g('hour'), 10) % 24, m = parseInt(g('minute'), 10), t = h * 60 + m;
-      var close = null;
-      if (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(wd) > -1) close = 17 * 60; else if (wd === 'Sat') close = 12 * 60;
-      if (close && t >= 8 * 60 && t < close) { el.textContent = 'Abierto ahora · cierra a las ' + (close / 60) + ' h'; el.classList.add('is-open'); }
-      else { el.textContent = 'Cerrado ahora · escribinos y te respondemos al abrir'; el.classList.add('is-closed'); }
-    } catch (e) {}
-  });
-
-  // Barra superior: se oscurece al bajar
-  var top = d.querySelector('.top');
-  if (top) { var onS = function () { top.classList.toggle('is-scrolled', window.scrollY > 24); }; onS(); window.addEventListener('scroll', onS, { passive: true }); }
-
-  // Piezas en 3D: se inclinan con el mouse (solo con puntero fino)
-  if (!reduce && window.matchMedia('(pointer:fine)').matches) {
-    d.querySelectorAll('.hero__art[data-tilt]').forEach(function (el) {
-      var zone = el.closest('.hero') || el, raf = 0;
-      zone.addEventListener('pointermove', function (e) {
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () {
-          var r = zone.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-          el.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg');
-        });
+  // Carrusel de portada: pasa solo, se pausa con el mouse, el foco o el botón
+  d.querySelectorAll('[data-carousel]').forEach(function (hero) {
+    var slides = hero.querySelectorAll('.slide'), dots = hero.querySelectorAll('.dot'), pb = hero.querySelector('[data-pause]');
+    var n = slides.length, cur = 0, timer = 0, DUR = 6500, paused = reduce, hold = false, mob = window.matchMedia('(max-width:760px)');
+    hero.style.setProperty('--dur', DUR + 'ms');
+    function vid(s, on) {
+      var v = s.querySelector('video'); if (!v) return;
+      if (on) {
+        var src = mob.matches ? v.dataset.srcM : v.dataset.srcD;
+        if (v.getAttribute('src') !== src) { v.poster = mob.matches ? v.dataset.posterM : v.poster; v.src = src; }
+        if (!reduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      } else if (v.src) v.pause();
+    }
+    function go(i, user) {
+      i = (i + n) % n;
+      slides.forEach(function (s, k) {
+        var on = k === i; s.classList.toggle('is-on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        s.querySelectorAll('a,button').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+        vid(s, on);
       });
-      zone.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
-    });
-  }
+      dots.forEach(function (dt, k) { dt.classList.remove('is-on'); dt.removeAttribute('aria-current'); void dt.offsetWidth; if (k === i) { dt.classList.add('is-on'); dt.setAttribute('aria-current', 'true'); } });
+      cur = i; schedule();
+    }
+    function schedule() { clearTimeout(timer); if (!paused && !hold) timer = setTimeout(function () { go(cur + 1); }, DUR); }
+    function setHold(h) { hold = h; hero.classList.toggle('is-paused', paused || hold); schedule(); }
+    dots.forEach(function (dt, k) { dt.addEventListener('click', function () { go(k, true); }); });
+    var pv = hero.querySelector('[data-prev]'), nx = hero.querySelector('[data-next]');
+    pv && pv.addEventListener('click', function () { go(cur - 1, true); });
+    nx && nx.addEventListener('click', function () { go(cur + 1, true); });
+    if (pb) pb.addEventListener('click', function () { paused = !paused; pb.setAttribute('aria-label', paused ? 'Reanudar el carrusel' : 'Pausar el carrusel'); hero.classList.toggle('is-paused', paused || hold); schedule(); });
+    if (window.matchMedia('(pointer:fine)').matches) { hero.addEventListener('mouseenter', function () { setHold(true); }); hero.addEventListener('mouseleave', function () { setHold(false); }); }
+    hero.addEventListener('focusin', function () { setHold(true); }); hero.addEventListener('focusout', function () { setHold(false); });
+    // deslizar con el dedo
+    var x0 = null;
+    hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), true); x0 = null; });
+    d.addEventListener('visibilitychange', function () { setHold(d.hidden); });
+    hero.classList.toggle('is-paused', paused);
+    go(0);
+  });
 
   // Catálogo en pestañas (sin JavaScript se ven todos los rubros)
   d.querySelectorAll('.catalogo').forEach(function (sec) {
@@ -99,6 +109,20 @@
     render();
   });
 
+  // Buscador rápido: arma el mensaje con el repuesto y el auto
+  d.querySelectorAll('[data-finder]').forEach(function (form) {
+    var go = form.querySelector('[data-fsend]');
+    function msg() {
+      var rep = (form.elements.rep.value || '').trim(), auto = (form.elements.auto.value || '').trim();
+      return ['Hola Repuestos Santa Fe, les escribo desde la web.', 'Busco: ' + (rep || '(repuesto)'), 'Auto: ' + (auto || '(marca, modelo, año y motor)'), '¿Tienen stock y qué precio tiene?'].join('\n');
+    }
+    function upd() { go.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg()); }
+    form.addEventListener('input', upd);
+    go.addEventListener('click', function () { upd(); track('whatsapp_click', { place: 'buscador', repuesto: form.elements.rep.value || '' }); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); upd(); track('whatsapp_click', { place: 'buscador' }); window.open(go.href, '_blank', 'noopener'); });
+    upd();
+  });
+
   // Videos: se cargan y reproducen solo cuando aparecen en pantalla
   var vids = d.querySelectorAll('video[data-src]');
   if ('IntersectionObserver' in window) {
@@ -108,17 +132,11 @@
 
   // Seguimiento de clics de contacto
   d.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('data-send')) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('data-send') || a.hasAttribute('data-fsend')) return;
     var h = a.getAttribute('href');
     if (h.indexOf('wa.me') > -1) track('whatsapp_click', { place: a.dataset.place || 'link' });
     else if (h.indexOf('tel:') === 0) track('phone_click', { place: a.dataset.place || 'link' });
     else if (h.indexOf('google.com/maps') > -1) track('maps_click', {});
   });
-
-  // Barra fija del celular y botón flotante: aparecen después de la portada
-  var dock = d.querySelector('.dock'), fl = d.querySelector('.wa-float'), hero = d.querySelector('.hero');
-  if (hero && (dock || fl) && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { var show = !es[0].isIntersecting; dock && dock.classList.toggle('is-on', show); fl && fl.classList.toggle('is-on', show); }).observe(hero);
-  }
 
 })();
