@@ -190,7 +190,7 @@ export const modelosMas = [
     intro: 'La Daily tiene chasis de camión y trabajo de camión. Es de las que más conviene reparar: el embrague nuevo es caro y el tuyo suele tener arreglo.',
     tipico: [['Embrague', 'Reparamos disco y placa, o te pasamos precio del kit.', E], ['Distribución', 'Depende del motor: el 3.0 va por cadena. Decinos cuál tenés y te confirmamos.', M], ['Frenos', 'Pastillas y discos, según la carga.', F], ['Crucetas', 'Las del cardan, con golpe al arrancar cargada.', S]],
     dato: 'Los números del modelo (35, 49, 55, 70…), motor y año.', sin: DIESEL },
-  { slug: 'chery-tiggo-qq', marca: 'Chery', modelo: 'Tiggo y QQ', motores: 'Tiggo: nafta, de 1.5 a 2.0 según versión. QQ: nafta 1.0 y 1.1',
+  { slug: 'chery-tiggo-qq', marca: 'Chery', modelo: 'Tiggo y QQ', seoTitle: 'Repuestos Chery en Quilmes: Tiggo y QQ | Repuestos Santa Fe', motores: 'Tiggo: nafta, de 1.5 a 2.0 según versión. QQ: nafta 1.0 y 1.1',
     intro: 'Hay muchas Tiggo distintas con el mismo nombre y el número de atrás lo cambia todo. No siempre hay stock, pero lo buscamos y te avisamos.',
     tipico: [['Frenos', 'Pastillas y discos; en el QQ, campanas atrás.', F], ['Embrague', 'Kit para las manuales. Si no se consigue, vemos de reparar el tuyo.', E], ['Suspensión', 'Bieletas, extremos y amortiguadores.', S], ['Service', 'Filtros, bujías y correas.', M]],
     dato: 'Modelo completo (Tiggo, 2, 3, 4, 5…), año, motor y foto de la pieza.' },

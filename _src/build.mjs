@@ -19,7 +19,7 @@ const PAGINA_DE = { 'Pastillas de freno': 'pastillas-de-freno', 'Kit de embrague
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TODAY = '2026-12-24';
-const V = '20261224l';
+const V = '20261224n';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (text) => `https://wa.me/${site.wa}?text=${encodeURIComponent(text)}`;
 const waMsg = (busco, auto) => `Hola Repuestos Santa Fe, les escribo desde la web.\nBusco: ${busco || '(repuesto)'}\nAuto: ${auto || '(marca, modelo, año y motor)'}\n¿Tienen stock y qué precio tiene?`;
@@ -61,11 +61,11 @@ const H = (tag, t, { id = '', cls = '', anim = true } = {}) => `<${tag}${id ? ` 
 
 // Repuestos reales sin fondo: [ancho, alto]. Cada uno tiene su estela en v-<clave>-g.webp
 const FOTO = { disco: [585, 412], pastilla: [680, 268], 'pastilla-dorso': [680, 264], placa: [680, 851], 'disco-emb': [680, 535], crapodina: [560, 465], 'amort-1': [680, 454], 'amort-2': [680, 522], liquido: [520, 883], aceite: [287, 414],
-  'opt-song': [680, 295], 'opt-jolion': [680, 377], 'opt-tiggo4': [680, 302], 'opt-dolphin': [680, 351], 'opt-coolray': [560, 265], 'opt-x70': [560, 250], 'faro-mini': [680, 200], 'tira-mini': [760, 118], tuercas: [520, 477], 'past-bj30': [600, 237], 'past-bj30-d': [600, 233] };
+  'opt-song': [680, 295], 'opt-jolion': [680, 377], 'opt-tiggo4': [680, 302], 'opt-dolphin': [680, 351], 'opt-coolray': [560, 265], 'opt-x70': [560, 250], 'faro-mini': [680, 200], 'tira-mini': [760, 118], tuercas: [520, 477], 'past-bj30': [600, 237], 'past-bj30-d': [600, 233], bujia: [560, 301], bieleta: [560, 521], led: [480, 793] };
 // Composiciones: [foto, ancho %, centro x %, centro y %, giro, de dónde viene (dx, dy), espejo]
 const ESCENA = {
   mix: [['disco', 50, 27, 31, 10, -1, -.7], ['placa', 40, 71, 33, -10, 1, -.7], ['pastilla', 50, 31, 74, -12, -1, .5], ['crapodina', 30, 68, 77, 8, 1, .5]],
-  cuotas: [['placa', 38, 27, 33, 12, -1, -.7], ['disco', 52, 68, 28, -8, 1, -.7], ['amort-1', 56, 34, 72, -6, -1, .5], ['pastilla', 46, 72, 73, 12, 1, .5, 1]],
+  cuotas: [['placa', 38, 27, 30, 12, -1, -.7], ['disco', 48, 70, 26, -8, 1, -.7], ['bieleta', 38, 50, 73, 4, 0, 1], ['led', 26, 20, 77, -10, -1, .5], ['bujia', 38, 81, 72, 2, 1, .5]],
   embragues: [['placa', 45, 30, 38, 12, -1, -.7], ['disco-emb', 51, 68, 40, -10, 1, -.7], ['crapodina', 34, 50, 79, -6, 0, 1]],
   frenos: [['disco', 52, 29, 34, 8, -1, -.7], ['disco', 52, 70, 37, -8, 1, -.7, 1], ['pastilla', 44, 28, 77, -10, -1, .5], ['pastilla-dorso', 44, 71, 79, 10, 1, .5, 1]],
   'suspension-y-tren-delantero': [['amort-1', 66, 36, 40, 28, -1, -.7], ['amort-2', 66, 66, 42, -28, 1, -.7, 1], ['disco', 36, 50, 82, -4, 0, 1]],
@@ -235,7 +235,7 @@ ${barra(BARRA_PAGOS, 'Medios de pago')}
 <div class="foot__brand"><img src="/assets/img/logo-rojo-negro.webp" width="884" height="158" alt="Repuestos Santa Fe" loading="lazy"><p>Casa de repuestos para autos en Quilmes desde hace más de 50 años. ${site.lema}.</p><div class="social"><a href="${site.instagram}" rel="noopener" target="_blank">Instagram</a><a href="${site.facebook}" rel="noopener" target="_blank">Facebook</a><a href="${site.maps}" rel="noopener" target="_blank">Google Maps</a></div></div>
 <div><h2>Repuestos</h2><ul>${todos.map((r) => `<li><a href="/${r.slug}/">${r.nombre === 'Suspensión' ? 'Suspensión y tren delantero' : r.nombre === 'Mantenimiento' ? 'Motor y mantenimiento' : r.nombre}</a></li>`).join('')}<li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 <div><h2>Lo más buscado</h2><ul>${paginas.map((p) => `<li><a href="/${p.slug}/">${p.nombre}</a></li>`).join('')}</ul></div>
-<div><h2>Por marca</h2><ul>${marcasAuto.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}${marcasChinas.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}<li><a href="/${chinos.slug}/">Repuestos autos chinos</a></li><li><a href="/repuestos/">Todos los modelos</a></li></ul></div>
+<div><h2>Por marca</h2><ul>${marcasAuto.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}${marcasChinas.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}<li><a href="/repuestos/chery-tiggo-qq/">Repuestos Chery</a></li><li><a href="/${chinos.slug}/">Repuestos autos chinos</a></li><li><a href="/repuestos/">Todos los modelos</a></li></ul></div>
 <div><h2>Guías</h2><ul>${guias.map((g) => `<li><a href="/guias/${g.slug}/">${g.titulo}</a></li>`).join('')}</ul></div>
 <div><h2>Contacto</h2><address>${site.street}<br>${site.city}, ${site.region}<br><a href="tel:${site.phoneIntl}" data-place="footer">${site.phoneDisplay}</a><br><a href="mailto:${site.email}">${site.email}</a><br>Lun a vie 8 a 17 · Sáb 8 a 12</address></div>
 </div>
@@ -314,6 +314,7 @@ function carousel() {
 ${SLIDES.map((s, i) => `<article class="slide${s.diagonal ? ' slide--diag' : ''}${i === 0 ? ' is-on' : ''}" aria-roledescription="diapositiva" aria-label="${i + 1} de ${SLIDES.length}"${i ? ' aria-hidden="true"' : ''} data-key="${s.key}">
 <div class="wrap slide__in">
 <div class="slide__txt">
+${s.etiqueta ? `<p class="slide__tag">${s.etiqueta}</p>` : ''}
 ${H(s.h1 ? 'h1' : 'h2', s.titulo, { anim: false })}
 ${s.precio ? `<p class="slide__precio dsp">${s.precio}</p>` : ''}
 <p class="slide__d">${s.texto}${s.nota || s.hasta ? `<small>${[s.nota, s.hasta ? `Válido hasta el ${fecha(s.hasta)}.` : ''].filter(Boolean).join(' ')}</small>` : ''}</p>
@@ -494,6 +495,7 @@ ${H('h2', 'Marcas|que *trabajamos*', { id: 'mar-t' })}
 <ul class="mgrid">${POPULARES.map(modelCard).join('')}${todosLosModelos}</ul>
 </div>
 </section>
+${guiasDe(r.slug)}
 ${localStrip()}
 ${faqBlock(r.faq, `Preguntas|sobre *${min(r)}*`)}
 </main>
@@ -521,7 +523,7 @@ function modeloPage(m) {
   const otros = [...new Set([...modelos.filter((x) => x.marca === m.marca), ...POPULARES])].filter((x) => x.slug !== m.slug).slice(0, 8);
   const pedidos = pedidosModelo.map(([t, rs, l]) => [t, rs, l.filter((x) => !(m.sin || SIN[m.slug] || []).includes(x))]);
   const html = head({
-    title: `Repuestos para ${nombre} en Quilmes | Repuestos Santa Fe`,
+    title: m.seoTitle || `Repuestos para ${nombre} en Quilmes | Repuestos Santa Fe`,
     desc: `Repuestos para ${nombre} en Quilmes: frenos, embrague, suspensión y service. Pedí presupuesto por WhatsApp. ${m.motores}.`,
     path, graph: [crumbsLd(crumbs), faqLd(faq)],
   }) + header('mod') + `
@@ -657,7 +659,7 @@ ${pageHero({ h1: 'Repuestos|para autos *chinos*', lead: c.lead, ban: 'chinos', c
 <section class="section section--alt" aria-labelledby="mch-t">
 <div class="wrap">
 <div class="sec-head">${H('h2', 'Elegí|tu *marca*', { id: 'mch-t' })}<p class="lead" data-in style="--i:1">Tocá tu modelo y se abre WhatsApp con el pedido empezado. Si no está en la lista, escribinos igual.</p></div>
-<div class="plist plist--m">${c.marcas.map(([x, l], i) => `<div class="plist__g" data-in style="--i:${i % 4}"><h3>${marcasChinas.some((b) => b.marca === x) ? `<a href="/repuestos/${x.toLowerCase()}/">Repuestos ${esc(x)}</a>` : `Repuestos ${esc(x)}`}</h3><ul>${l.map((m) => `<li><a href="${wa(waMsg('', auto(x, m)))}" data-place="chinos" target="_blank" rel="noopener">${m}${ARROW}</a></li>`).join('')}</ul></div>`).join('')}<div class="plist__g" data-in style="--i:1"><h3>Otras marcas</h3><p class="note plist__n">${c.otras.join(', ')}. También a pedido.</p></div></div>
+<div class="plist plist--m">${c.marcas.map(([x, l], i) => `<div class="plist__g" data-in style="--i:${i % 4}"><h3>${marcasChinas.some((b) => b.marca === x) ? `<a href="/repuestos/${x.toLowerCase()}/">Repuestos ${esc(x)}</a>` : x === 'Chery' ? '<a href="/repuestos/chery-tiggo-qq/">Repuestos Chery</a>' : `Repuestos ${esc(x)}`}</h3><ul>${l.map((m) => `<li><a href="${wa(waMsg('', auto(x, m)))}" data-place="chinos" target="_blank" rel="noopener">${m}${ARROW}</a></li>`).join('')}</ul></div>`).join('')}<div class="plist__g" data-in style="--i:1"><h3>Otras marcas</h3><p class="note plist__n">${c.otras.join(', ')}. También a pedido.</p></div></div>
 </div>
 </section>
 <section class="section" aria-labelledby="pid-t">
@@ -769,6 +771,7 @@ ${pageHero({ h1: g.h1, lead: g.intro, ban: g.rubro, crumbs, waText: waMsg('', ''
 <article class="article">
 <figure class="article__photo"><img src="/assets/img/${g.foto}.webp" alt="" width="1100" height="620" loading="lazy"></figure>
 <p class="note">Publicado el ${fecha(g.fecha)} por el equipo de Repuestos Santa Fe.</p>
+${g.tabla ? `<table class="tabla"><thead><tr>${g.tabla.cols.map((x) => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${g.tabla.filas.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>` : ''}
 <ol>${g.partes.map(([t, d]) => `<li data-in><h2>${t}</h2><p>${d}</p></li>`).join('')}</ol>
 <div class="article__end"><p class="lead"><strong>${g.cierre}</strong></p>
 <a class="btn" href="${wa(waMsg('', ''))}" data-place="guia" target="_blank" rel="noopener">${ICON_WA} Consultar por WhatsApp</a></div>
@@ -778,19 +781,23 @@ ${pageHero({ h1: g.h1, lead: g.intro, ban: g.rubro, crumbs, waText: waMsg('', ''
 <section class="section section--alt" aria-labelledby="mas-guias-t">
 <div class="wrap">
 <div class="sec-head">${H('h2', 'Más|*guías*', { id: 'mas-guias-t' })}</div>
-<ul class="guide-list">${guias.filter((x) => x.slug !== g.slug).map(guideCard).join('')}</ul>
+<ul class="guide-list">${[...guias.filter((x) => x.rubro === g.rubro), ...guias.filter((x) => x.rubro !== g.rubro)].filter((x) => x.slug !== g.slug).slice(0, 3).map(guideCard).join('')}</ul>
+<p class="guide-more"><a class="lnk" href="/guias/">Ver todas las guías</a></p>
 </div>
 </section>
 </main>
 ` + footer();
   out(`guias/${g.slug}/index.html`, html);
 }
+// Guías que se muestran en cada rubro (las que no tienen, no llevan la sección)
+const GUIAS_RUBRO = { frenos: ['senales-cambiar-pastillas-de-freno', 'ruidos-y-vibraciones-del-auto', 'que-revisar-antes-de-viajar'], embragues: ['embrague-patina-sintomas', 'errores-que-gastan-el-embrague', 'cada-cuanto-se-cambia'], 'suspension-y-tren-delantero': ['ruidos-y-vibraciones-del-auto', 'que-revisar-antes-de-la-vtv', 'cada-cuanto-se-cambia'], 'motor-y-mantenimiento': ['cada-cuanto-se-cambia', 'como-elegir-el-aceite-del-motor', 'que-revisar-antes-de-viajar'], 'accesorios-y-vtv': ['que-revisar-antes-de-la-vtv', 'que-revisar-antes-de-viajar', 'ruidos-y-vibraciones-del-auto'], 'fluidos-y-lubricantes': ['como-elegir-el-aceite-del-motor', 'cada-cuanto-se-cambia', 'que-revisar-antes-de-viajar'] };
+const guiasDe = (slug) => GUIAS_RUBRO[slug] ? `<section class="section" aria-labelledby="gui-t"><div class="wrap"><div class="sec-head">${H('h2', 'Guías|para *leer* antes', { id: 'gui-t' })}</div><ul class="guide-list">${GUIAS_RUBRO[slug].map((s, i) => guideCard(guias.find((g) => g.slug === s), i)).join('')}</ul></div></section>` : '';
 const guideCard = (x, i) => `<li data-in style="--i:${i % 3}"><a href="/guias/${x.slug}/"><img src="/assets/img/${x.foto}.webp" alt="" width="600" height="400" loading="lazy"><span class="guide-list__b"><span class="wear__tag">Guía</span><strong>${x.titulo}</strong><span>${x.desc}</span></span></a></li>`;
 
 function guiasHub() {
   const path = '/guias/';
   const crumbs = [['Inicio', '/'], ['Guías', path]];
-  const html = head({ title: 'Guías para cuidar tu auto: frenos, VTV y aceite | Repuestos Santa Fe', desc: 'Consejos simples del mostrador de Repuestos Santa Fe: cuándo cambiar pastillas, cómo cuidar el embrague y qué aceite usar.', path, graph: [crumbsLd(crumbs)] }) + header('guias') + `
+  const html = head({ title: 'Guías para cuidar tu auto: ruidos, frenos, embrague y VTV | Repuestos Santa Fe', desc: 'Consejos simples del mostrador: por qué vibra el auto, cada cuánto se cambia cada repuesto, cómo saber si patina el embrague y qué revisar antes de viajar.', path, graph: [crumbsLd(crumbs)] }) + header('guias') + `
 <main>
 ${pageHero({ h1: 'Guías|para cuidar tu *auto*', lead: 'Lo que explicamos todos los días en el mostrador, por escrito: señales de desgaste, hábitos que rompen piezas y cómo elegir bien.', ban: 'b-frenos', crumbs, waText: waMsg('', '') })}
 <section class="section" aria-labelledby="g-t">

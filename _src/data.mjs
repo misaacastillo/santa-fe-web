@@ -33,12 +33,13 @@ export const site = {
 //   diagonal: en vez de fotos: 'pasillo' (foto del local) o 'taller' (video de la rectificadora) en corte diagonal
 //   logos:   true agrega debajo de las fotos la barra negra con los logos de autos chinos
 //   h1:      true en una sola (la de Quilmes): es el título que lee Google, aunque no sea la primera
+//   etiqueta: opcional, cartelito rojo arriba del título (ej.: 'Novedad')
 //   boton:   opcional; si falta dice "Consultar por WhatsApp"
 //   mensaje: lo que le llega escrito al mostrador
 export const promos = [
-  { key: 'chinos', fotos: 'chinos', logos: true, titulo: 'Ópticas|para autos *chinos*', texto: 'Las traemos a pedido para todas las marcas. También tenemos pastillas de freno. Decinos tu modelo.', mensaje: 'Quiero consultar por un repuesto para un auto chino.' },
+  { key: 'chinos', etiqueta: 'Novedad', fotos: 'chinos', logos: true, titulo: 'Ópticas|para autos *chinos*', texto: 'Las traemos a pedido para todas las marcas. También tenemos pastillas de freno. Decinos tu modelo.', mensaje: 'Quiero consultar por un repuesto para un auto chino.' },
   { key: 'quilmes', h1: true, diagonal: 'pasillo', titulo: 'Repuestos|en *Quilmes*', texto: 'Frenos, embragues, suspensión y service para tu auto. Decinos qué auto tenés y te pasamos precio y stock.' },
-  { key: 'byd', fotos: 'byd', titulo: 'BYD|Dolphin Mini y *Shark*', texto: 'Faros traseros, ópticas y paragolpes para el Dolphin Mini, y tuercas antirrobo para la Shark. Todo a pedido.', mensaje: 'Quiero consultar por un repuesto para BYD.' },
+  { key: 'byd', etiqueta: 'Novedad', fotos: 'byd', titulo: 'BYD|Dolphin Mini y *Shark*', texto: 'Faros traseros, ópticas y paragolpes para el Dolphin Mini, y tuercas antirrobo para la Shark. Todo a pedido.', mensaje: 'Quiero consultar por un repuesto para BYD.' },
   { key: 'cuotas', fotos: 'cuotas', titulo: '3&nbsp;cuotas|*CFT 0 %* con tarjeta', texto: 'En repuestos y reparaciones. Consultá las tarjetas y la vigencia.', nota: 'CFT 0 % · TNA 0 % · TEA 0 %.', mensaje: 'Quiero consultar por las 3 cuotas.' },
   { key: 'taller', diagonal: 'taller', titulo: 'Repará|y pagá *la mitad*', texto: 'Embragues de auto y camión, discos, campanas, cintas y volantes: reparados en nuestro taller cuestan hasta la mitad que uno nuevo.', mensaje: 'Quiero consultar por una reparación en el taller.' },
   { key: 'envios', fotos: 'suspension-y-tren-delantero', titulo: 'Envíos|a todo el *país*', texto: 'Retirás en el local de Quilmes o te lo mandamos. Talleres con cuenta corriente.', mensaje: 'Quiero consultar por un envío.' },
@@ -299,6 +300,89 @@ export const faqGeneral = [
 
 export const guias = [
   {
+    // Las cuatro guías que siguen salen de lo que la gente escribe en Google (autocompletado de Argentina y Trends, 24/12/2026).
+    slug: 'que-revisar-antes-de-viajar',
+    titulo: 'Qué revisar en el auto antes de viajar',
+    h1: 'Qué revisar|antes de *viajar*',
+    seoTitle: 'Qué revisar en el auto antes de viajar | Repuestos Santa Fe',
+    desc: 'Aceite, refrigerante, frenos, cubiertas, luces y qué llevar en el baúl: la lista para revisar el auto antes de salir a la ruta en vacaciones.',
+    fecha: '2026-12-24', rubro: 'fluidos-y-lubricantes', foto: 'g-viaje',
+    intro: 'Hacelo una semana antes, no la noche anterior. Así, si aparece algo, hay tiempo de conseguir el repuesto y de pedir turno en el taller.',
+    partes: [
+      ['Aceite del motor', 'Medilo con el motor frío y el auto en un lugar plano. Tiene que quedar entre las dos marcas de la varilla. Si estás cerca del cambio, hacelo antes de salir.'],
+      ['Refrigerante y mangueras', 'El calor y la ruta son la peor combinación para un motor que ya venía justo. Mirá el nivel en el depósito y que no haya mangueras resecas ni manchas en el piso. Nunca abras la tapa con el motor caliente.'],
+      ['Frenos', 'Con el auto cargado se frena en más metros. Si chilla, vibra o el pedal baja más que antes, revisá pastillas, discos y líquido antes de cargar las valijas.'],
+      ['Cubiertas, también la de auxilio', 'Presión en frío según el manual, que suele pedir más con el auto cargado. Buscá cortes, globos y desgaste de un solo lado. Fijate que estén el crique y la llave de ruedas, y la llave de las tuercas antirrobo si tiene.'],
+      ['Correas', 'Si no sabés cuándo se cambió la de distribución, averigualo antes de hacer cientos de kilómetros. Si se corta, puede romper el motor.'],
+      ['Batería, luces y escobillas', 'Si arranca pesado, hacela medir. Probá todas las luces con alguien mirando desde afuera y cambiá las escobillas si dejan rayas.'],
+      ['Qué llevar', 'Licencia, cédula, comprobante del seguro y VTV al día. La ley de tránsito también pide matafuego y balizas portátiles: fijate el vencimiento del matafuego antes de salir. Sumá una linterna y un par de guantes.'],
+    ],
+    cierre: 'Mandanos el modelo y te pasamos precio de todo lo que te falte en un solo mensaje. Estamos en Quilmes y también enviamos.',
+  },
+  {
+    slug: 'cada-cuanto-se-cambia',
+    titulo: 'Cada cuánto se cambia cada repuesto del auto',
+    h1: 'Cada cuánto|se *cambia*',
+    seoTitle: 'Cada cuánto se cambia la correa, las bujías, el aceite y los frenos',
+    desc: 'Correa de distribución, aceite, filtros, bujías, pastillas, líquido de frenos y amortiguadores: cada cuántos kilómetros se cambian.',
+    fecha: '2026-12-24', rubro: 'motor-y-mantenimiento', foto: 'g-cada-cuanto',
+    intro: 'Son valores de referencia para un auto de uso normal. El que manda es el manual de tu motor: hay diferencias grandes entre uno y otro.',
+    tabla: { cols: ['Repuesto', 'Cada cuánto'], filas: [
+      ['Correa de distribución', '40.000 a 60.000 km o 4 años'],
+      ['Aceite y filtro de aceite', '5.000 a 15.000 km según el aceite, o una vez por año'],
+      ['Bujías comunes', '20.000 a 30.000 km'],
+      ['Pastillas de freno', 'Revisar cada 20.000 km; suelen durar entre 30.000 y 60.000'],
+      ['Líquido de frenos', 'Cada 2 años'],
+      ['Amortiguadores', '60.000 a 80.000 km, de a dos por eje'],
+    ] },
+    partes: [
+      ['Correa de distribución: no la estires', 'No avisa. Si se corta con el motor andando, en muchos autos los pistones golpean las válvulas. Conviene cambiar el kit completo, con tensor y, si la mueve la misma correa, la bomba de agua. Hay motores con cadena o con intervalos más largos: confirmá el tuyo.'],
+      ['Aceite: contá también los meses', 'Un auto que anda poco también necesita el cambio, porque el aceite envejece. En ciudad, con viajes cortos y mucho arranque, conviene acortar el plazo.'],
+      ['Bujías: depende del material', 'Las de platino e iridio duran bastante más que las comunes. Con GNC se gastan antes. Si el auto tironea o le cuesta arrancar, revisalas junto con los cables.'],
+      ['Pastillas y discos', 'No hay un kilometraje fijo: depende de cuánto frenás. Se mira el espesor. Los discos se miden al cambiar las pastillas y, si dan, se rectifican.'],
+      ['Si compraste un usado', 'Cuando no hay comprobante de la distribución, lo prudente es tomarla como vencida. Es lo primero que conviene cambiar.'],
+    ],
+    cierre: 'Pasanos marca, modelo, año, motor y kilómetros, y te decimos qué le toca y cuánto sale.',
+  },
+  {
+    slug: 'ruidos-y-vibraciones-del-auto',
+    titulo: 'Por qué vibra o hace ruido el auto',
+    h1: 'Por qué vibra|o hace *ruido* el auto',
+    seoTitle: 'Por qué vibra el auto al frenar o hace ruido al doblar',
+    desc: 'Vibra al frenar, golpea en los pozos, hace clac al doblar o zumba en la ruta: qué repuesto puede ser cada ruido y qué revisar primero.',
+    fecha: '2026-12-24', rubro: 'suspension-y-tren-delantero', foto: 'g-ruidos',
+    intro: 'El cuándo importa más que el cómo suena. Fijate si aparece al frenar, al doblar, al acelerar o en los pozos: con eso ya se achica mucho la lista.',
+    partes: [
+      ['Vibra al frenar', 'Casi siempre son los discos, gastados en forma despareja. Si se siente en el volante, suelen ser los de adelante. Se miden y, según el espesor, se rectifican o se cambian junto con las pastillas.'],
+      ['Chilla o raspa al frenar', 'Un chillido agudo puede ser el testigo de desgaste de las pastillas. Si raspa como metal con metal, no sigas andando: ya está comiendo el disco.'],
+      ['Clac, clac al doblar', 'Si suena al acelerar con el volante girado, apunta a la homocinética, en la punta del semieje. Muchas veces empezó con un fuelle roto que perdió la grasa.'],
+      ['Golpe seco en los pozos', 'Bieletas, bujes de parrilla, rótulas o amortiguadores. Si además el auto sigue rebotando después de una loma, mirá primero los amortiguadores.'],
+      ['Zumbido que crece con la velocidad', 'Puede ser un ruleman de rueda, sobre todo si cambia al doblar para un lado. También una cubierta con desgaste desparejo, así que conviene descartarla antes.'],
+      ['Vibra el volante en la ruta, sin frenar', 'Empezá por lo barato: balanceo y alineación. Si sigue, se revisan cubiertas, extremos de dirección y homocinéticas.'],
+      ['Vibra parado, con el motor en marcha', 'Puede ser un soporte de motor vencido o una falla de encendido, por bujías, cables o bobina. Si parpadea la luz del motor, no lo exijas y hacelo ver.'],
+    ],
+    cierre: 'Grabá el ruido con el celular y mandalo por WhatsApp con el modelo del auto. No reemplaza al mecánico, pero ayuda a saber qué repuesto cotizar.',
+  },
+  {
+    slug: 'embrague-patina-sintomas',
+    titulo: 'Embrague que patina: síntomas y de qué depende el precio',
+    h1: 'Embrague|que *patina*',
+    seoTitle: 'Embrague patina: síntomas y cuánto sale cambiarlo | Repuestos Santa Fe',
+    desc: 'El motor sube de vueltas y el auto no avanza: cómo saber si patina el embrague, qué se cambia y de qué depende cuánto sale en Argentina.',
+    fecha: '2026-12-24', rubro: 'embragues', foto: 'g-embrague',
+    intro: 'Pisás el acelerador, el motor sube de vueltas y el auto no acompaña. Ese es el síntoma clásico, y se nota antes en las marchas largas.',
+    partes: [
+      ['Patina en cuarta y quinta', 'En las marchas largas el embrague hace más fuerza, por eso empieza ahí. En una subida o con el auto cargado se siente más.'],
+      ['Olor a quemado', 'Es el disco recalentado. Si aparece después de una maniobra larga, dejalo enfriar. Si aparece seguido, ya está gastado.'],
+      ['Pedal duro, muy alto o que vibra', 'El pedal duro suele ser la placa o el cable. Si vibra al arrancar en primera, puede haber aceite en el disco o un volante marcado.'],
+      ['Cuestan los cambios o rasca la marcha atrás', 'Ahí el problema es al revés: no desacopla. Puede ser la crapodina, el cable o el bombín, y a veces se arregla sin cambiar todo el embrague.'],
+      ['Qué se cambia', 'Placa, disco y crapodina, todo junto. La mano de obra es la misma y no conviene bajar la caja dos veces. El volante se revisa y, si está marcado, se rectifica.'],
+      ['De qué depende cuánto sale', 'Del auto, de la marca del kit, de si la crapodina es hidráulica y de si el volante es bimasa, que encarece bastante. A eso se suma la mano de obra del taller, que se paga aparte.'],
+      ['Reparar en vez de comprar nuevo', 'En muchos casos se puede reparar el embrague usado y sale menos que uno nuevo. Lo hacemos en el local, y también para camiones.'],
+    ],
+    cierre: 'Mandanos marca, modelo, año y motor. Te pasamos el precio del kit nuevo y, si se puede, el de repararlo.',
+  },
+  {
     // Datos leídos en vtv.gba.gob.ar el 24/12/2026 (plazos, preguntas frecuentes, chequeo técnico, plantas). Revisar si cambian.
     slug: 'que-revisar-antes-de-la-vtv',
     titulo: 'Qué revisar en el auto antes de la VTV',
@@ -313,6 +397,7 @@ export const guias = [
       ['Escuchá y sentí los frenos', 'Si chilla, vibra o el auto se va para un lado, revisá pastillas, discos y campanas antes de sacar el turno. Probá también que el freno de mano sostenga.'],
       ['Buscá ruidos en suspensión y dirección', 'Golpes en los pozos, volante con juego o cubiertas gastadas de un solo lado apuntan a amortiguadores, bujes, rótulas o extremos.'],
       ['Mirá las cubiertas y el parabrisas', 'Revisá el dibujo, la presión y que no haya cortes. Los vidrios polarizados también se observan, y en el parabrisas son motivo de rechazo.'],
+      ['¿VTV y RTO es lo mismo?', 'Es el mismo tipo de control con dos nombres. VTV se le dice en la Provincia y en la Ciudad de Buenos Aires; RTO, a la revisión nacional y a la de otras provincias. Con un auto radicado en la Provincia, la que te toca es la VTV.'],
       ['Llevá los papeles y el turno', 'Hace falta turno previo. Llevá DNI, cédula y licencia vigente. En Quilmes hay plantas en Bernal (Av. Dardo Rocha 849) y en Solano (Av. 844 N° 1951).'],
       ['Si no pasa, tenés 60 días', 'Arreglás lo que te marcaron y volvés a la misma planta dentro de los 60 días, sin pagar de nuevo. Traenos el papel con las observaciones y te decimos qué repuesto necesitás.'],
     ],
@@ -322,7 +407,7 @@ export const guias = [
     slug: 'senales-cambiar-pastillas-de-freno',
     titulo: 'Cómo saber si las pastillas de freno están gastadas',
     h1: 'Cómo saber|si las *pastillas* están gastadas',
-    seoTitle: 'Cómo saber si las pastillas de freno están gastadas: 5 señales | Repuestos Santa Fe',
+    seoTitle: 'Pastillas de freno gastadas: 6 señales para darte cuenta',
     desc: 'Chillido, vibración, pedal blando: cómo darte cuenta de que las pastillas de freno están gastadas y cada cuánto revisarlas.',
     fecha: '2024-12-13', rubro: 'frenos', foto: 'pastillas-litton-1100',
     intro: 'Las pastillas de freno son de esas piezas que nadie mira hasta que es tarde. Dejarlas pasar no solo es peligroso: termina rompiendo también los discos y las mordazas, y la cuenta sale mucho más cara.',
@@ -331,6 +416,7 @@ export const guias = [
       ['Vibración en el pedal o el volante', 'Si vibra al frenar, lo más probable es que los discos estén alabeados o gastados de forma despareja. En ese caso, además de pastillas, hay que cambiar o rectificar los discos.'],
       ['El auto tarda más en frenar', 'Si necesitás más distancia para frenar, las pastillas perdieron capacidad. No esperes a un susto en la ruta.'],
       ['Pedal blando o que se hunde', 'Puede ser desgaste, pero también aire o una pérdida en el circuito hidráulico. Hay que revisarlo enseguida.'],
+      ['Pastillas cristalizadas', 'Con mucho calor la superficie se endurece y queda brillosa como un vidrio. Frenan menos y chillan aunque todavía tengan material. Lo habitual es cambiarlas y revisar los discos.'],
       ['Luz de frenos en el tablero', 'Muchos autos tienen un sensor de desgaste que enciende una luz. Si se prendió, no es para dentro de un mes.'],
     ],
     cierre: 'Como referencia, revisalas cada 20.000 km. En ciudad, con muchas frenadas, duran menos. Si querés, pasanos el modelo y te decimos qué pastillas lleva.',
@@ -359,7 +445,7 @@ export const guias = [
     h1: 'Cómo elegir|el aceite del *motor*',
     seoTitle: 'Cómo elegir el aceite correcto para tu motor | Repuestos Santa Fe',
     desc: 'Qué significa 10W-40, diferencias entre aceite mineral, semisintético y sintético, y cada cuánto cambiarlo.',
-    fecha: '2025-03-15', rubro: 'motor-y-mantenimiento', foto: 'deposito-1600',
+    fecha: '2025-03-15', rubro: 'motor-y-mantenimiento', foto: 'g-aceite',
     intro: 'El aceite es lo que cuida al motor por dentro. Elegir bien es simple si sabés leer dos números y qué tipo te pide tu auto.',
     partes: [
       ['Qué quiere decir 10W-40', 'El primer número, con la W, indica qué tan fluido es en frío: más bajo, mejor arranque. El segundo, la viscosidad con el motor caliente: más alto, más protección en motores gastados o con calor.'],

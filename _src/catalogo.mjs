@@ -283,7 +283,7 @@ export const paginas = [
       ['Qué cambiar en el mismo trabajo', 'La cazoleta, el tope y el fuelle. Son lo más barato del conjunto, y para cambiarlos después hay que desarmar todo otra vez.'],
       ['Después de colocarlos', 'Alineá el auto. Al desarmar la suspensión se mueve la dirección y, si no se corrige, se comen las cubiertas.'],
     ],
-    faq: [['¿Se pueden cambiar de a uno?', 'No conviene: van de a dos por eje. Uno nuevo y uno viejo hacen que el auto se cargue para un lado.'], ['¿Con amortiguadores gastados paso la VTV?', 'La suspensión es parte del control. Si pierden aceite o no trabajan, te los pueden observar.'], ['¿Tienen reforzados?', 'Para varios utilitarios y pick-ups, sí. Contanos cómo usás el vehículo.']],
+    faq: [['¿De qué depende el precio de los amortiguadores?', 'Del modelo, de si son delanteros o traseros, de la marca y de si sumás cazoletas, topes y espirales. Pasanos el auto y te cotizamos el par.'], ['¿Se pueden cambiar de a uno?', 'No conviene: van de a dos por eje. Uno nuevo y uno viejo hacen que el auto se cargue para un lado.'], ['¿Con amortiguadores gastados paso la VTV?', 'La suspensión es parte del control. Si pierden aceite o no trabajan, te los pueden observar.'], ['¿Tienen reforzados?', 'Para varios utilitarios y pick-ups, sí. Contanos cómo usás el vehículo.']],
   },
   {
     slug: 'kit-de-distribucion', nombre: 'Kit de distribución', rubro: 'motor-y-mantenimiento', pide: 'Kit de distribución',
