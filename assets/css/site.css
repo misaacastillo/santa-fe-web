@@ -179,6 +179,7 @@ h3.dsp{font-size:clamp(24px,2.4vw,34px)}
 /* Pedido (formulario → WhatsApp) */
 .pedido,.finder__box{--ink:#fff;--paper:#0b0b0b;--alt:#151515;--alt2:#1f1f1f;--s3:#2a2a2a;--mute:#b6babe;--soft:#959a9f;--redt:#ff6262;color:var(--ink)}
 .pedido{background:var(--alt)}
+.pedido+.disco{margin-top:0}
 .pedido .t2 b,.finder__t .t2 b{color:#f0403c}
 .order{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:start}
 .order__intro .lead{margin-top:24px}

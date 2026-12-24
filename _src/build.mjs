@@ -17,7 +17,7 @@ const PAGINA_DE = { 'Pastillas de freno': 'pastillas-de-freno', 'Kit de embrague
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TODAY = '2026-12-24';
-const V = '20261224h';
+const V = '20261224i';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (text) => `https://wa.me/${site.wa}?text=${encodeURIComponent(text)}`;
 const waMsg = (busco, auto) => `Hola Repuestos Santa Fe, les escribo desde la web.\nBusco: ${busco || '(repuesto)'}\nAuto: ${auto || '(marca, modelo, año y motor)'}\n¿Tienen stock y qué precio tiene?`;
@@ -376,8 +376,6 @@ ${finder()}
 </div>
 </section>
 
-${rectificado()}
-
 <section class="section rubros" id="rubros" aria-labelledby="rubros-t">
 <div class="wrap">
 <div class="sec-head">${H('h2', 'Repuestos|que *vendemos*', { id: 'rubros-t' })}<p class="lead" data-in style="--i:1">Repuestos nuevos y reparados de las marcas que usan los talleres.</p></div>
@@ -389,6 +387,8 @@ ${barraMarcas()}
 </section>
 
 ${ticket()}
+
+${rectificado()}
 
 <section class="section catalogo" id="catalogo" aria-labelledby="cat-t">
 <div class="wrap">
