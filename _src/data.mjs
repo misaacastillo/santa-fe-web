@@ -23,6 +23,22 @@ export const site = {
   zonas: ['Quilmes', 'Quilmes Oeste', 'Bernal', 'San Francisco Solano', 'Ezpeleta', 'Berazategui', 'Florencio Varela', 'Avellaneda'],
 };
 
+// ---------- PROMOS DEL CARRUSEL DE LA PORTADA ----------
+// Cada bloque { } es una diapositiva y siempre sale con su botón de WhatsApp. El orden de acá es el orden en la web.
+//   titulo:  'Palabra grande|línea fina con la *clave* en rojo'
+//   precio:  opcional, por ejemplo '$ 89.900'
+//   nota:    opcional, letra chica (CFT, condiciones, stock)
+//   hasta:   opcional, 'AAAA-MM-DD'. Muestra la fecha y la promo no sale más al regenerar la web después de ese día
+//   fotos:   mix, cuotas, embragues, frenos, suspension-y-tren-delantero o motor-y-mantenimiento
+//   boton:   opcional; si falta dice "Consultar por WhatsApp"
+//   mensaje: lo que le llega escrito al mostrador
+export const promos = [
+  { key: 'quilmes', fotos: 'mix', titulo: 'Repuestos|en *Quilmes*', texto: 'Frenos, embragues, suspensión y service para tu auto. Decinos qué auto tenés y te pasamos precio y stock.' },
+  { key: 'cuotas', fotos: 'cuotas', titulo: '3&nbsp;cuotas|*CFT 0 %* con tarjeta', texto: 'En repuestos y reparaciones. Consultá las tarjetas y la vigencia.', nota: 'CFT 0 % · TNA 0 % · TEA 0 %.', mensaje: 'Quiero consultar por las 3 cuotas.' },
+  { key: 'taller', fotos: 'embragues', titulo: 'Repará|y pagá *la mitad*', texto: 'Traé tu embrague, tu volante o tus discos a nuestro taller: reparados cuestan hasta la mitad que uno nuevo.', mensaje: 'Quiero consultar por una reparación en el taller.' },
+  { key: 'envios', fotos: 'suspension-y-tren-delantero', titulo: 'Envíos|a todo el *país*', texto: 'Retirás en el local de Quilmes o te lo mandamos. Talleres con cuenta corriente.', mensaje: 'Quiero consultar por un envío.' },
+];
+
 export const marcasRepuestos = ['Frasle', 'Fremax', 'Litton', 'Cobreq', 'Mintex', 'Icer', 'Bosch', 'Brembo', 'Wagner', 'LuK', 'Valeo', 'Sachs', 'SKF', 'Gates', 'Dayco', 'NGK', 'Mann', 'Mahle', 'Delphi', 'Denso', 'Hella', 'Febi', 'Continental', 'Total'];
 
 // Rubros: cada uno tiene su página.
@@ -266,6 +282,7 @@ export const guias = [
   {
     slug: 'senales-cambiar-pastillas-de-freno',
     titulo: 'Cinco señales de que tenés que cambiar las pastillas',
+    h1: 'Cinco señales|de que tenés que cambiar las *pastillas*',
     seoTitle: '5 señales de que tenés que cambiar las pastillas de freno | Repuestos Santa Fe',
     desc: 'Chillido, vibración, pedal blando: cómo darte cuenta de que las pastillas de freno están gastadas y cada cuánto revisarlas.',
     fecha: '2024-12-13', rubro: 'frenos', foto: 'pastillas-litton-1100',
@@ -282,6 +299,7 @@ export const guias = [
   {
     slug: 'errores-que-gastan-el-embrague',
     titulo: 'Seis errores que gastan el embrague',
+    h1: 'Seis errores|que gastan el *embrague*',
     seoTitle: '6 errores comunes que gastan el embrague | Repuestos Santa Fe',
     desc: 'Pie apoyado en el pedal, sostener el auto en subida con el embrague y otros hábitos que acortan la vida del embrague.',
     fecha: '2025-02-08', rubro: 'embragues', foto: 'embrague-manos-736',
@@ -299,6 +317,7 @@ export const guias = [
   {
     slug: 'como-elegir-el-aceite-del-motor',
     titulo: 'Cómo elegir el aceite del motor',
+    h1: 'Cómo elegir|el aceite del *motor*',
     seoTitle: 'Cómo elegir el aceite correcto para tu motor | Repuestos Santa Fe',
     desc: 'Qué significa 10W-40, diferencias entre aceite mineral, semisintético y sintético, y cada cuánto cambiarlo.',
     fecha: '2025-03-15', rubro: 'motor-y-mantenimiento', foto: 'deposito-1600',
