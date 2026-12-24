@@ -96,6 +96,7 @@ h3.dsp{font-size:clamp(24px,2.4vw,34px)}
 .hero{position:relative;background:#fff;overflow:hidden}
 .hero__slides{position:relative;height:clamp(600px,calc(100svh - var(--top)),840px)}
 .slide{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .35s linear,visibility 0s .35s}
+.js .slide:not(.is-on):not(.is-near){content-visibility:hidden}
 .slide.is-on{visibility:visible;opacity:1;transition:opacity .35s linear,visibility 0s;z-index:1}
 .slide__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(24px,3vw,56px);align-items:center;height:100%;padding-bottom:128px}
 .slide__txt{display:flex;flex-direction:column;align-items:flex-start}
@@ -623,6 +624,8 @@ h3.dsp{font-size:clamp(24px,2.4vw,34px)}
 .barra--ch li{padding:0 clamp(18px,1.9vw,28px)}
 .barra--ch img{height:calc(var(--a) * .82);width:calc(var(--a) * var(--p) * .82)}
 .plist__n{margin-top:14px}
+.plist h3 small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--mute)}
+.plist h3 a{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
 .brands a{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
 @media (max-width:760px){
   .slide__pic{gap:10px;min-height:0;justify-content:space-between}

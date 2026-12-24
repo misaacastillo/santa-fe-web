@@ -85,6 +85,11 @@
       var src = mob.matches ? v.dataset.srcM : v.dataset.srcD;
       if (v.getAttribute('src') !== src) { if (mob.matches) v.poster = v.dataset.posterM; v.preload = 'auto'; v.src = src; }
     }
+    // Las fotos de cada diapositiva se bajan recién cuando le toca ser la próxima, o todas si alguien toca el carrusel
+    var todas = false;
+    function cerca(j) { slides.forEach(function (s, k) { s.classList.toggle('is-near', todas || k === j || k === cur); }); }
+    function abrir() { if (!todas) { todas = true; cerca(cur); } }
+    ['touchstart', 'pointermove', 'focusin'].forEach(function (ev) { hero.addEventListener(ev, abrir, { passive: true, once: true }); });
     function vid(s, on) {
       var v = s.querySelector('video'); if (!v) return;
       if (on) {
@@ -95,13 +100,13 @@
     function go(i, user) {
       i = (i + n) % n;
       slides.forEach(function (s, k) {
-        var on = k === i; s.classList.toggle('is-on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        var on = k === i; s.classList.toggle('is-on', on); if (on) s.classList.add('is-near'); s.setAttribute('aria-hidden', on ? 'false' : 'true');
         s.querySelectorAll('a,button').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
         vid(s, on);
       });
       dots.forEach(function (dt, k) { dt.classList.remove('is-on'); dt.removeAttribute('aria-current'); void dt.offsetWidth; if (k === i) { dt.classList.add('is-on'); dt.setAttribute('aria-current', 'true'); } });
       cur = i; hero.classList.toggle('on-diag', slides[i].classList.contains('slide--diag')); schedule();
-      clearTimeout(warm); warm = setTimeout(function () { load(slides[(i + 1) % n].querySelector('video')); }, 1500); // el próximo video ya queda listo
+      clearTimeout(warm); warm = setTimeout(function () { cerca((i + 1) % n); load(slides[(i + 1) % n].querySelector('video')); }, 1500); // el próximo video ya queda listo
     }
     function schedule() { clearTimeout(timer); if (!paused && !hold) timer = setTimeout(function () { go(cur + 1); }, DUR); }
     function setHold(h) { hold = h; hero.classList.toggle('is-paused', paused || hold); schedule(); }

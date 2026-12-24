@@ -38,7 +38,7 @@ export const site = {
 export const promos = [
   { key: 'chinos', fotos: 'chinos', logos: true, titulo: 'Ópticas|para autos *chinos*', texto: 'Las traemos a pedido para todas las marcas. También tenemos pastillas de freno. Decinos tu modelo.', mensaje: 'Quiero consultar por un repuesto para un auto chino.' },
   { key: 'quilmes', h1: true, diagonal: 'pasillo', titulo: 'Repuestos|en *Quilmes*', texto: 'Frenos, embragues, suspensión y service para tu auto. Decinos qué auto tenés y te pasamos precio y stock.' },
-  { key: 'byd', fotos: 'byd', titulo: 'BYD|Dolphin Mini y *Shark*', texto: 'Faros traseros para el Dolphin Mini y tuercas antirrobo para la Shark, a pedido.', mensaje: 'Quiero consultar por un repuesto para BYD.' },
+  { key: 'byd', fotos: 'byd', titulo: 'BYD|Dolphin Mini y *Shark*', texto: 'Faros traseros, ópticas y paragolpes para el Dolphin Mini, y tuercas antirrobo para la Shark. Todo a pedido.', mensaje: 'Quiero consultar por un repuesto para BYD.' },
   { key: 'cuotas', fotos: 'cuotas', titulo: '3&nbsp;cuotas|*CFT 0 %* con tarjeta', texto: 'En repuestos y reparaciones. Consultá las tarjetas y la vigencia.', nota: 'CFT 0 % · TNA 0 % · TEA 0 %.', mensaje: 'Quiero consultar por las 3 cuotas.' },
   { key: 'taller', diagonal: 'taller', titulo: 'Repará|y pagá *la mitad*', texto: 'Embragues de auto y camión, discos, campanas, cintas y volantes: reparados en nuestro taller cuestan hasta la mitad que uno nuevo.', mensaje: 'Quiero consultar por una reparación en el taller.' },
   { key: 'envios', fotos: 'suspension-y-tren-delantero', titulo: 'Envíos|a todo el *país*', texto: 'Retirás en el local de Quilmes o te lo mandamos. Talleres con cuenta corriente.', mensaje: 'Quiero consultar por un envío.' },

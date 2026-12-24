@@ -6,7 +6,7 @@ import { site, rubros as rubrosBase, modelos as modelosBase, otrosModelos, faqGe
 import { masItems, rubrosNuevos, modelosNuevos, paginas, pedidosModelo } from './catalogo.mjs';
 import { modelosMas } from './modelos-mas.mjs';
 import { marcasAuto } from './marcas.mjs';
-import { chinos } from './chinos.mjs';
+import { chinos, marcasChinas } from './chinos.mjs';
 
 // `rubros` son los 4 de las tarjetas de la portada; `todos` suma los que viven en el catálogo.
 const rubros = rubrosBase.map((r) => ({ ...r, items: [...r.items.filter((i) => i.n !== 'Herramientas'), ...(masItems[r.slug] || [])] }));
@@ -19,7 +19,7 @@ const PAGINA_DE = { 'Pastillas de freno': 'pastillas-de-freno', 'Kit de embrague
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TODAY = '2026-12-24';
-const V = '20261224k';
+const V = '20261224l';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (text) => `https://wa.me/${site.wa}?text=${encodeURIComponent(text)}`;
 const waMsg = (busco, auto) => `Hola Repuestos Santa Fe, les escribo desde la web.\nBusco: ${busco || '(repuesto)'}\nAuto: ${auto || '(marca, modelo, año y motor)'}\n¿Tienen stock y qué precio tiene?`;
@@ -235,7 +235,7 @@ ${barra(BARRA_PAGOS, 'Medios de pago')}
 <div class="foot__brand"><img src="/assets/img/logo-rojo-negro.webp" width="884" height="158" alt="Repuestos Santa Fe" loading="lazy"><p>Casa de repuestos para autos en Quilmes desde hace más de 50 años. ${site.lema}.</p><div class="social"><a href="${site.instagram}" rel="noopener" target="_blank">Instagram</a><a href="${site.facebook}" rel="noopener" target="_blank">Facebook</a><a href="${site.maps}" rel="noopener" target="_blank">Google Maps</a></div></div>
 <div><h2>Repuestos</h2><ul>${todos.map((r) => `<li><a href="/${r.slug}/">${r.nombre === 'Suspensión' ? 'Suspensión y tren delantero' : r.nombre === 'Mantenimiento' ? 'Motor y mantenimiento' : r.nombre}</a></li>`).join('')}<li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 <div><h2>Lo más buscado</h2><ul>${paginas.map((p) => `<li><a href="/${p.slug}/">${p.nombre}</a></li>`).join('')}</ul></div>
-<div><h2>Por marca</h2><ul>${marcasAuto.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}<li><a href="/${chinos.slug}/">Repuestos autos chinos</a></li><li><a href="/repuestos/">Todos los modelos</a></li></ul></div>
+<div><h2>Por marca</h2><ul>${marcasAuto.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}${marcasChinas.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}<li><a href="/${chinos.slug}/">Repuestos autos chinos</a></li><li><a href="/repuestos/">Todos los modelos</a></li></ul></div>
 <div><h2>Guías</h2><ul>${guias.map((g) => `<li><a href="/guias/${g.slug}/">${g.titulo}</a></li>`).join('')}</ul></div>
 <div><h2>Contacto</h2><address>${site.street}<br>${site.city}, ${site.region}<br><a href="tel:${site.phoneIntl}" data-place="footer">${site.phoneDisplay}</a><br><a href="mailto:${site.email}">${site.email}</a><br>Lun a vie 8 a 17 · Sáb 8 a 12</address></div>
 </div>
@@ -657,7 +657,7 @@ ${pageHero({ h1: 'Repuestos|para autos *chinos*', lead: c.lead, ban: 'chinos', c
 <section class="section section--alt" aria-labelledby="mch-t">
 <div class="wrap">
 <div class="sec-head">${H('h2', 'Elegí|tu *marca*', { id: 'mch-t' })}<p class="lead" data-in style="--i:1">Tocá tu modelo y se abre WhatsApp con el pedido empezado. Si no está en la lista, escribinos igual.</p></div>
-<div class="plist plist--m">${c.marcas.map(([x, l], i) => `<div class="plist__g" data-in style="--i:${i % 4}"><h3>Repuestos ${esc(x)}</h3><ul>${l.map((m) => `<li><a href="${wa(waMsg('', auto(x, m)))}" data-place="chinos" target="_blank" rel="noopener">${m}${ARROW}</a></li>`).join('')}</ul></div>`).join('')}<div class="plist__g" data-in style="--i:1"><h3>Otras marcas</h3><p class="note plist__n">${c.otras.join(', ')}. También a pedido.</p></div></div>
+<div class="plist plist--m">${c.marcas.map(([x, l], i) => `<div class="plist__g" data-in style="--i:${i % 4}"><h3>${marcasChinas.some((b) => b.marca === x) ? `<a href="/repuestos/${x.toLowerCase()}/">Repuestos ${esc(x)}</a>` : `Repuestos ${esc(x)}`}</h3><ul>${l.map((m) => `<li><a href="${wa(waMsg('', auto(x, m)))}" data-place="chinos" target="_blank" rel="noopener">${m}${ARROW}</a></li>`).join('')}</ul></div>`).join('')}<div class="plist__g" data-in style="--i:1"><h3>Otras marcas</h3><p class="note plist__n">${c.otras.join(', ')}. También a pedido.</p></div></div>
 </div>
 </section>
 <section class="section" aria-labelledby="pid-t">
@@ -672,6 +672,41 @@ ${faqBlock(c.faq, 'Preguntas|*frecuentes*')}
 </main>
 ` + footer();
   out(`${c.slug}/index.html`, html);
+}
+
+// Marca china con lista de piezas propia (ej.: /repuestos/byd/)
+function marcaChinaPage(b) {
+  const path = `/repuestos/${b.slug}/`;
+  const crumbs = [['Inicio', '/'], ['Repuestos por modelo', '/repuestos/'], ['Autos chinos', `/${chinos.slug}/`], [b.marca, path]];
+  const srv = { '@type': 'Service', name: `Repuestos ${b.marca} en Quilmes`, serviceType: `Venta de repuestos ${b.marca}`, provider: { '@id': STORE_ID }, areaServed: site.zonas.map((z) => ({ '@type': 'City', name: z })), url: `${site.url}${path}` };
+  const pide = (x, m) => { const [p, solo] = x.split(' para '); return wa(waMsg(p, `${b.marca} ${solo || m}`)); };
+  const html = head({ title: b.seoTitle, desc: b.desc, path, graph: [crumbsLd(crumbs), faqLd(b.faq), srv] }) + header('mod') + `
+<main>
+${pageHero({ h1: `Repuestos|*${b.marca}* en Quilmes`, lead: b.lead, ban: b.ban, crumbs, waText: waMsg('', b.marca) })}
+<section class="section section--alt" aria-labelledby="pzm-t">
+<div class="wrap">
+<div class="sec-head">${H('h2', `Piezas|para tu *${b.marca}*`, { id: 'pzm-t' })}<p class="lead" data-in style="--i:1">Tocá la pieza y se abre WhatsApp con el pedido escrito. Todo es a pedido: te pasamos precio y demora.</p></div>
+<div class="plist plist--m">${b.modelos.map(([m, d, l], i) => `<div class="plist__g" data-in style="--i:${i}"><h3>${m}<small>${d}</small></h3><ul>${l.map((x) => `<li><a href="${pide(x, m)}" data-place="chinos" target="_blank" rel="noopener">${x}${ARROW}</a></li>`).join('')}</ul></div>`).join('')}</div>
+</div>
+</section>
+<section class="section" aria-labelledby="pid-t">
+<div class="wrap">
+<div class="sec-head">${H('h2', 'Antes|de *pedir*', { id: 'pid-t' })}</div>
+<div class="saber">${b.bloques.map(([t, d], i) => `<div data-in style="--i:${i % 2}"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+</div>
+</section>
+${ticket({ marca: b.marca, antes: ['Óptica delantera', 'Faro trasero', 'Paragolpe', 'Amortiguadores', 'Tuercas antirrobo'], title: `Presupuesto|para tu *${b.marca}*` })}
+<section class="section" aria-labelledby="och-t">
+<div class="wrap split">
+${H('h2', 'Otras|marcas *chinas*', { id: 'och-t' })}
+<ul class="brands" data-in>${chinos.marcas.filter(([x]) => x !== b.marca).map(([x]) => `<li>${esc(x)}</li>`).join('')}<li><a href="/${chinos.slug}/">Ver autos chinos</a></li></ul>
+</div>
+</section>
+${localStrip()}
+${faqBlock(b.faq, `Preguntas|sobre *${b.marca}*`)}
+</main>
+` + footer();
+  out(`repuestos/${b.slug}/index.html`, html);
 }
 
 // ---------- Repuestos y servicios con página propia ----------
@@ -812,6 +847,7 @@ catalogoPage();
 modelosHub();
 marcasAuto.forEach(marcaPage);
 chinosPage(chinos);
+marcasChinas.forEach(marcaChinaPage);
 modelos.forEach(modeloPage);
 guiasHub();
 guias.forEach(guiaPage);
