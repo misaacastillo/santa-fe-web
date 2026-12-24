@@ -614,3 +614,20 @@ h3.dsp{font-size:clamp(24px,2.4vw,34px)}
 .mlist h3 a:hover{color:#c92323}
 .mlist h3 a:hover svg{transform:translateX(4px)}
 .mbrand h3 a{border-bottom:3px solid var(--red)}
+
+/* ---------- Autos chinos ---------- */
+.slide__pic{display:flex;flex-direction:column;gap:26px;min-width:0;height:100%;justify-content:center}
+.slide__pic .stage{max-width:min(100%,calc((100svh - var(--top) - 290px) / .86))}
+.slide__pic .barra{margin-top:0}
+.barra--ch{min-height:76px;border-radius:26px}
+.barra--ch li{padding:0 clamp(18px,1.9vw,28px)}
+.barra--ch img{height:calc(var(--a) * .82);width:calc(var(--a) * var(--p) * .82)}
+.plist__n{margin-top:14px}
+.brands a{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:760px){
+  .slide__pic{gap:10px;min-height:0;justify-content:space-between}
+  .slide__pic .stage{flex:1 1 0;min-height:0;height:auto;max-height:none;max-width:100%}
+  .slide__pic .barra{flex:none;min-height:52px;border-radius:18px;margin-bottom:6px}
+  .barra--ch img{height:calc(var(--a) * .6);width:calc(var(--a) * var(--p) * .6)}
+  .hero .dot{width:25px}
+}

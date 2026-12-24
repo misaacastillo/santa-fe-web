@@ -6,6 +6,7 @@ import { site, rubros as rubrosBase, modelos as modelosBase, otrosModelos, faqGe
 import { masItems, rubrosNuevos, modelosNuevos, paginas, pedidosModelo } from './catalogo.mjs';
 import { modelosMas } from './modelos-mas.mjs';
 import { marcasAuto } from './marcas.mjs';
+import { chinos } from './chinos.mjs';
 
 // `rubros` son los 4 de las tarjetas de la portada; `todos` suma los que viven en el catálogo.
 const rubros = rubrosBase.map((r) => ({ ...r, items: [...r.items.filter((i) => i.n !== 'Herramientas'), ...(masItems[r.slug] || [])] }));
@@ -18,7 +19,7 @@ const PAGINA_DE = { 'Pastillas de freno': 'pastillas-de-freno', 'Kit de embrague
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TODAY = '2026-12-24';
-const V = '20261224j';
+const V = '20261224k';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (text) => `https://wa.me/${site.wa}?text=${encodeURIComponent(text)}`;
 const waMsg = (busco, auto) => `Hola Repuestos Santa Fe, les escribo desde la web.\nBusco: ${busco || '(repuesto)'}\nAuto: ${auto || '(marca, modelo, año y motor)'}\n¿Tienen stock y qué precio tiene?`;
@@ -59,7 +60,8 @@ const largo = (t) => Math.max(...t.split('|')[0].replace(/&nbsp;/g, '_').split('
 const H = (tag, t, { id = '', cls = '', anim = true } = {}) => `<${tag}${id ? ` id="${id}"` : ''} class="dsp tt${cls ? ` ${cls}` : ''}"${anim ? ' data-in' : ''} style="--n:${largo(t)}">${tit(t)}</${tag}>`;
 
 // Repuestos reales sin fondo: [ancho, alto]. Cada uno tiene su estela en v-<clave>-g.webp
-const FOTO = { disco: [585, 412], pastilla: [680, 268], 'pastilla-dorso': [680, 264], placa: [680, 851], 'disco-emb': [680, 535], crapodina: [560, 465], 'amort-1': [680, 454], 'amort-2': [680, 522], liquido: [520, 883], aceite: [287, 414] };
+const FOTO = { disco: [585, 412], pastilla: [680, 268], 'pastilla-dorso': [680, 264], placa: [680, 851], 'disco-emb': [680, 535], crapodina: [560, 465], 'amort-1': [680, 454], 'amort-2': [680, 522], liquido: [520, 883], aceite: [287, 414],
+  'opt-song': [680, 295], 'opt-jolion': [680, 377], 'opt-tiggo4': [680, 302], 'opt-dolphin': [680, 351], 'opt-coolray': [560, 265], 'opt-x70': [560, 250], 'faro-mini': [680, 200], 'tira-mini': [760, 118], tuercas: [520, 477], 'past-bj30': [600, 237], 'past-bj30-d': [600, 233] };
 // Composiciones: [foto, ancho %, centro x %, centro y %, giro, de dónde viene (dx, dy), espejo]
 const ESCENA = {
   mix: [['disco', 50, 27, 31, 10, -1, -.7], ['placa', 40, 71, 33, -10, 1, -.7], ['pastilla', 50, 31, 74, -12, -1, .5], ['crapodina', 30, 68, 77, 8, 1, .5]],
@@ -69,6 +71,8 @@ const ESCENA = {
   'suspension-y-tren-delantero': [['amort-1', 66, 36, 40, 28, -1, -.7], ['amort-2', 66, 66, 42, -28, 1, -.7, 1], ['disco', 36, 50, 82, -4, 0, 1]],
   'motor-y-mantenimiento': [['aceite', 44, 34, 46, -8, -1, -.6], ['liquido', 31, 70, 56, 10, 1, -.4]],
   pastillas: [['pastilla', 70, 42, 32, -8, -1, -.7], ['pastilla-dorso', 70, 58, 70, 8, 1, .5, 1]],
+  chinos: [['opt-song', 54, 27, 26, 14, -1, -.7], ['opt-jolion', 52, 71, 27, -14, 1, -.7, 1], ['opt-tiggo4', 55, 29, 70, -8, -1, .5], ['opt-dolphin', 54, 72, 70, 14, 1, .5, 1]],
+  byd: [['faro-mini', 66, 36, 24, -10, -1, -.7], ['tira-mini', 88, 52, 50, 5, 1, -.3], ['tuercas', 38, 62, 76, 0, 1, .5]],
   amortiguadores: [['amort-1', 82, 38, 48, 26, -1, -.7], ['amort-2', 82, 64, 50, -26, 1, -.7, 1]],
 };
 // Foto sola para el encabezado: 'corte' = foto con la diagonal de la marca, 'suelta' = producto sobre blanco
@@ -103,8 +107,11 @@ const cardPic = (slug) => (MINI[slug] ? escena(MINI[slug], { cls: 'stage--mini' 
 const barra = (items, label, cls = '') => `<ul class="barra${cls ? ` ${cls}` : ''}" aria-label="${label}" data-in>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 // [archivo, ancho, alto, nombre]. El tamaño sale de la proporción: todos ocupan la misma superficie, así ninguno se ve más chico.
 const LOGOS = [['m-frasle.webp', 300, 123, 'Fras-le', 1], ['m-cobreq.webp', 600, 116, 'Cobreq', 1], ['m-litton.webp', 460, 76, 'Litton'], ['m-fremax.webp', 165, 26, 'Fremax'], ['m-luk.svg', 184, 120, 'LuK'], ['m-sachs.svg', 152, 100, 'Sachs'], ['m-skf.svg', 120, 29, 'SKF'], ['m-bosch.svg', 433, 97, 'Bosch']];
-const logo = ([f, w, h, n, tinte], alt) => { const p = w / h, a = Math.min(50, Math.sqrt(5000 / p)); return `<li><img${tinte ? '' : ' class="cr"'} src="/assets/img/${f}" width="${Math.round(a * p)}" height="${Math.round(a)}" style="--a:${a.toFixed(1)}px;--p:${p.toFixed(3)}" alt="${alt ? n : ''}" loading="lazy"></li>`; };
+const logo = ([f, w, h, n, tinte], alt) => { const p = w / h, a = Math.min(50, Math.sqrt(5000 / p)); return `<li><img${tinte ? '' : ' class="cr"'} src="/assets/img/${f}" width="${Math.round(a * p)}" height="${Math.round(a)}" style="--a:${a.toFixed(1)}px;--p:${p.toFixed(3)}" alt="${alt ? esc(n) : ''}" loading="lazy"></li>`; };
 const barraMarcas = () => `<div class="barra barra--pasa" data-in><ul aria-label="Algunas de las marcas que trabajamos">${LOGOS.map((l) => logo(l, true)).join('')}</ul><ul aria-hidden="true">${LOGOS.map((l) => logo(l, false)).join('')}</ul></div>`;
+// Logos de autos chinos, todos en blanco sobre la barra negra
+const LOGOS_CH = [['m-byd.svg', 400, 100, 'BYD'], ['m-baic.svg', 1000, 196, 'BAIC'], ['m-chery.svg', 500, 192, 'Chery'], ['m-mg.webp', 220, 219, 'MG'], ['m-geely.svg', 151, 25, 'Geely'], ['m-haval.svg', 1889, 231, 'Haval'], ['m-jetour.webp', 520, 50, 'Jetour'], ['m-gwm.svg', 500, 92, 'GWM'], ['m-forthing.webp', 620, 36, 'Forthing'], ['m-lynk.webp', 420, 59, 'Lynk & Co']];
+const barraChinos = (cls = '') => `<div class="barra barra--pasa barra--ch${cls}" data-in><ul aria-label="Marcas de autos chinos que trabajamos a pedido">${LOGOS_CH.map((l) => logo([...l, 1], true)).join('')}</ul><ul aria-hidden="true">${LOGOS_CH.map((l) => logo([...l, 1], false)).join('')}</ul></div>`;
 const BARRA_PAGOS = ['<img src="/assets/img/pago-visa.svg" width="120" height="39" alt="Visa" loading="lazy">', '<img class="alto cr" src="/assets/img/pago-mastercard.svg" width="80" height="60" alt="Mastercard" loading="lazy">', '<span class="mp"><img class="cr" src="/assets/img/pago-mercadopago.svg" width="120" height="84" alt="" loading="lazy">Mercado Pago</span>', '<img class="cr nx" src="/assets/img/pago-naranjax.svg" width="200" height="60" alt="Naranja X" loading="lazy">'];
 
 function head({ title, desc, path, image = '/assets/img/og.jpg', graph = [], preloadHero = null, type = 'website' }) {
@@ -161,13 +168,13 @@ ${l('/#local', 'El local', 'local')}
 </header>`;
 }
 
-const marcasTicket = ['Volkswagen', 'Chevrolet', 'Fiat', 'Renault', 'Peugeot', 'Ford', 'Toyota', 'Citroën', 'Honda', 'Nissan', 'Jeep', 'Hyundai', 'Kia', 'Chery', 'Suzuki', 'Mitsubishi', 'Mercedes-Benz', 'Iveco', 'Audi', 'BMW', 'BYD', 'Dodge', 'RAM', 'Seat', 'Alfa Romeo'];
+const marcasTicket = ['Volkswagen', 'Chevrolet', 'Fiat', 'Renault', 'Peugeot', 'Ford', 'Toyota', 'Citroën', 'Honda', 'Nissan', 'Jeep', 'Hyundai', 'Kia', 'Chery', 'Suzuki', 'Mitsubishi', 'Mercedes-Benz', 'Iveco', 'Audi', 'BMW', 'BYD', 'Dodge', 'RAM', 'Seat', 'Alfa Romeo', 'BAIC', 'GWM / Haval', 'Geely', 'Jetour', 'Lynk & Co', 'Forthing', 'MG'];
 // Sugerencias para el casillero "Modelo": todos los de las páginas más los que se atienden sin página propia.
-const sueltos = [...new Set([...modelos.flatMap((m) => m.modelo.split(/ y | e |, /).map((x) => x.replace(/ Compact$/, ''))), ...otrosModelos.flatMap(([, l]) => l)])].sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
+const sueltos = [...new Set([...modelos.flatMap((m) => m.modelo.split(/ y | e |, /).map((x) => x.replace(/ Compact$/, ''))), ...otrosModelos.flatMap(([, l]) => l), ...chinos.marcas.flatMap(([x, l]) => (x === 'Lynk & Co' ? l.map((y) => `Lynk & Co ${y}`) : l))])].sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
 const chipsTicket = ['Pastillas de freno', 'Discos de freno', 'Kit de embrague', 'Amortiguadores', 'Kit de distribución', 'Tren delantero', 'Aceite y filtros'];
 
-function ticket({ id = 'pedido', marca = '', modelo = '', reps = [], title = 'Armá|tu *pedido*', lead = 'Elegí el repuesto, contanos qué auto tenés y mandalo por WhatsApp. Te respondemos con precio y stock.' } = {}) {
-  const chips = [...new Set([...reps, ...chipsTicket])].slice(0, 8);
+function ticket({ id = 'pedido', marca = '', modelo = '', reps = [], antes = [], title = 'Armá|tu *pedido*', lead = 'Elegí el repuesto, contanos qué auto tenés y mandalo por WhatsApp. Te respondemos con precio y stock.' } = {}) {
+  const chips = [...new Set([...reps, ...antes, ...chipsTicket])].slice(0, 8);
   const auto = [marca, modelo].filter(Boolean).join(' ');
   return `<section class="pedido section" id="${id}" aria-labelledby="${id}-t">
 <div class="wrap">
@@ -228,7 +235,7 @@ ${barra(BARRA_PAGOS, 'Medios de pago')}
 <div class="foot__brand"><img src="/assets/img/logo-rojo-negro.webp" width="884" height="158" alt="Repuestos Santa Fe" loading="lazy"><p>Casa de repuestos para autos en Quilmes desde hace más de 50 años. ${site.lema}.</p><div class="social"><a href="${site.instagram}" rel="noopener" target="_blank">Instagram</a><a href="${site.facebook}" rel="noopener" target="_blank">Facebook</a><a href="${site.maps}" rel="noopener" target="_blank">Google Maps</a></div></div>
 <div><h2>Repuestos</h2><ul>${todos.map((r) => `<li><a href="/${r.slug}/">${r.nombre === 'Suspensión' ? 'Suspensión y tren delantero' : r.nombre === 'Mantenimiento' ? 'Motor y mantenimiento' : r.nombre}</a></li>`).join('')}<li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 <div><h2>Lo más buscado</h2><ul>${paginas.map((p) => `<li><a href="/${p.slug}/">${p.nombre}</a></li>`).join('')}</ul></div>
-<div><h2>Por marca</h2><ul>${marcasAuto.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}<li><a href="/repuestos/">Todos los modelos</a></li></ul></div>
+<div><h2>Por marca</h2><ul>${marcasAuto.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}<li><a href="/${chinos.slug}/">Repuestos autos chinos</a></li><li><a href="/repuestos/">Todos los modelos</a></li></ul></div>
 <div><h2>Guías</h2><ul>${guias.map((g) => `<li><a href="/guias/${g.slug}/">${g.titulo}</a></li>`).join('')}</ul></div>
 <div><h2>Contacto</h2><address>${site.street}<br>${site.city}, ${site.region}<br><a href="tel:${site.phoneIntl}" data-place="footer">${site.phoneDisplay}</a><br><a href="mailto:${site.email}">${site.email}</a><br>Lun a vie 8 a 17 · Sáb 8 a 12</address></div>
 </div>
@@ -307,12 +314,12 @@ function carousel() {
 ${SLIDES.map((s, i) => `<article class="slide${s.diagonal ? ' slide--diag' : ''}${i === 0 ? ' is-on' : ''}" aria-roledescription="diapositiva" aria-label="${i + 1} de ${SLIDES.length}"${i ? ' aria-hidden="true"' : ''} data-key="${s.key}">
 <div class="wrap slide__in">
 <div class="slide__txt">
-${H(i === 0 ? 'h1' : 'h2', s.titulo, { anim: false })}
+${H(s.h1 ? 'h1' : 'h2', s.titulo, { anim: false })}
 ${s.precio ? `<p class="slide__precio dsp">${s.precio}</p>` : ''}
 <p class="slide__d">${s.texto}${s.nota || s.hasta ? `<small>${[s.nota, s.hasta ? `Válido hasta el ${fecha(s.hasta)}.` : ''].filter(Boolean).join(' ')}</small>` : ''}</p>
 <a class="btn btn--lg" href="${wa(waMsg('', '').replace('Busco: (repuesto)', s.mensaje ? `Consulta: ${s.mensaje}` : 'Busco: (repuesto)'))}" data-place="slide-${s.key}" target="_blank" rel="noopener"${i ? ' tabindex="-1"' : ''}>${ICON_WA} ${s.boton || 'Consultar por WhatsApp'}</a>
 </div>
-${s.diagonal ? diagonal(s.diagonal, i === 0) : escena(ESCENA[s.fotos] || ESCENA.mix, { eager: i === 0 })}
+${s.diagonal ? diagonal(s.diagonal, i === 0) : s.logos ? `<div class="slide__pic">${escena(ESCENA[s.fotos], { eager: i === 0 })}${barraChinos()}</div>` : escena(ESCENA[s.fotos] || ESCENA.mix, { eager: i === 0 })}
 </div>
 </article>`).join('\n')}
 </div>
@@ -573,7 +580,7 @@ ${marcasModelos.map((x) => `<div class="mbrand" id="${ancla(x)}"><h3 class="dsp"
 <section class="section section--alt" aria-labelledby="mas-t">
 <div class="wrap split">
 ${H('h2', 'También|*atendemos*', { id: 'mas-t' })}
-<ul class="brands" data-in>${otrosModelos.map(([marca, l]) => `<li>${marca} ${l.join(', ')}</li>`).join('')}</ul>
+<ul class="brands" data-in>${otrosModelos.map(([marca, l]) => `<li>${marca} ${l.join(', ')}</li>`).join('')}<li><a href="/${chinos.slug}/">Autos chinos: ${chinos.marcas.map(([x]) => esc(x)).join(', ')}</a></li></ul>
 </div>
 </section>
 ${ticket()}
@@ -629,6 +636,42 @@ ${faqBlock(faq)}
 </main>
 ` + footer();
   out(`repuestos/${b.slug}/index.html`, html);
+}
+
+// ---------- Autos chinos ----------
+function chinosPage(c) {
+  const path = `/${c.slug}/`;
+  const crumbs = [['Inicio', '/'], ['Repuestos por modelo', '/repuestos/'], ['Autos chinos', path]];
+  const srv = { '@type': 'Service', name: 'Repuestos para autos chinos en Quilmes', serviceType: 'Venta de repuestos para autos chinos', provider: { '@id': STORE_ID }, areaServed: site.zonas.map((z) => ({ '@type': 'City', name: z })), url: `${site.url}${path}` };
+  const auto = (x, m) => (m.startsWith(x) ? m : `${x} ${m}`);
+  const html = head({ title: c.seoTitle, desc: c.desc, path, graph: [crumbsLd(crumbs), faqLd(c.faq), srv] }) + header('mod') + `
+<main>
+${pageHero({ h1: 'Repuestos|para autos *chinos*', lead: c.lead, ban: 'chinos', crumbs, waText: waMsg('', '') })}
+<div class="wrap">${barraChinos(' barra--sola')}</div>
+<section class="section" aria-labelledby="pz-t">
+<div class="wrap">
+<div class="sec-head">${H('h2', 'Qué te|*conseguimos*', { id: 'pz-t' })}</div>
+<ul class="wear">${c.piezas.map(([t, d, w, esc2], i) => `<li class="wear__item" data-in style="--i:${i}"><span class="wear__pic">${escena(esc2, { cls: 'stage--mini' })}</span><h3>${t}</h3><p>${d}</p><a href="${wa(waMsg(w, ''))}" data-place="chinos" target="_blank" rel="noopener">Consultar por WhatsApp ${ARROW}</a></li>`).join('')}</ul>
+</div>
+</section>
+<section class="section section--alt" aria-labelledby="mch-t">
+<div class="wrap">
+<div class="sec-head">${H('h2', 'Elegí|tu *marca*', { id: 'mch-t' })}<p class="lead" data-in style="--i:1">Tocá tu modelo y se abre WhatsApp con el pedido empezado. Si no está en la lista, escribinos igual.</p></div>
+<div class="plist plist--m">${c.marcas.map(([x, l], i) => `<div class="plist__g" data-in style="--i:${i % 4}"><h3>Repuestos ${esc(x)}</h3><ul>${l.map((m) => `<li><a href="${wa(waMsg('', auto(x, m)))}" data-place="chinos" target="_blank" rel="noopener">${m}${ARROW}</a></li>`).join('')}</ul></div>`).join('')}<div class="plist__g" data-in style="--i:1"><h3>Otras marcas</h3><p class="note plist__n">${c.otras.join(', ')}. También a pedido.</p></div></div>
+</div>
+</section>
+<section class="section" aria-labelledby="pid-t">
+<div class="wrap">
+<div class="sec-head">${H('h2', 'Antes|de *pedir*', { id: 'pid-t' })}</div>
+<div class="saber">${c.bloques.map(([t, d], i) => `<div data-in style="--i:${i % 2}"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+</div>
+</section>
+${ticket({ antes: ['Ópticas', 'Faros traseros', 'Pastillas de freno', 'Tuercas antirrobo'], title: 'Encargá|tu *repuesto*' })}
+${localStrip()}
+${faqBlock(c.faq, 'Preguntas|*frecuentes*')}
+</main>
+` + footer();
+  out(`${c.slug}/index.html`, html);
 }
 
 // ---------- Repuestos y servicios con página propia ----------
@@ -768,6 +811,7 @@ paginas.forEach(repuestoPage);
 catalogoPage();
 modelosHub();
 marcasAuto.forEach(marcaPage);
+chinosPage(chinos);
 modelos.forEach(modeloPage);
 guiasHub();
 guias.forEach(guiaPage);
