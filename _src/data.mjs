@@ -32,6 +32,7 @@ export const site = {
 //   fotos:   mix, cuotas, embragues, frenos, suspension-y-tren-delantero o motor-y-mantenimiento
 //   diagonal: en vez de fotos: 'pasillo' (foto del local) o 'taller' (video de la rectificadora) en corte diagonal
 //   logos:   true agrega debajo de las fotos la barra negra con los logos de autos chinos
+//   pagos:   true agrega debajo de las fotos la barra negra con Visa, Mastercard, Mercado Pago y Naranja X
 //   h1:      true en una sola (la de Quilmes): es el título que lee Google, aunque no sea la primera
 //   etiqueta: opcional, cartelito rojo arriba del título (ej.: 'Novedad')
 //   boton:   opcional; si falta dice "Consultar por WhatsApp"
@@ -39,10 +40,10 @@ export const site = {
 export const promos = [
   { key: 'chinos', etiqueta: 'Novedad', fotos: 'chinos', logos: true, titulo: 'Ópticas|para autos *chinos*', texto: 'Las traemos a pedido para todas las marcas. También tenemos pastillas de freno. Decinos tu modelo.', mensaje: 'Quiero consultar por un repuesto para un auto chino.' },
   { key: 'quilmes', h1: true, diagonal: 'pasillo', titulo: 'Repuestos|en *Quilmes*', texto: 'Frenos, embragues, suspensión y service para tu auto. Decinos qué auto tenés y te pasamos precio y stock.' },
-  { key: 'byd', etiqueta: 'Novedad', fotos: 'byd', titulo: 'BYD|Dolphin Mini y *Shark*', texto: 'Faros traseros, ópticas y paragolpes para el Dolphin Mini, y tuercas antirrobo para la Shark. Todo a pedido.', mensaje: 'Quiero consultar por un repuesto para BYD.' },
-  { key: 'cuotas', fotos: 'cuotas', titulo: '3&nbsp;cuotas|*CFT 0 %* con tarjeta', texto: 'En repuestos y reparaciones. Consultá las tarjetas y la vigencia.', nota: 'CFT 0 % · TNA 0 % · TEA 0 %.', mensaje: 'Quiero consultar por las 3 cuotas.' },
+  { key: 'byd', etiqueta: 'Novedad', pagos: true, fotos: 'byd', titulo: 'BYD|Dolphin Mini y *Shark*', texto: 'Faros traseros, ópticas y paragolpes para el Dolphin Mini, y tuercas antirrobo para la Shark. Todo a pedido.', mensaje: 'Quiero consultar por un repuesto para BYD.' },
+  { key: 'cuotas', pagos: true, fotos: 'cuotas', titulo: '3&nbsp;cuotas|*CFT 0 %* con tarjeta', texto: 'En repuestos y reparaciones. Consultá las tarjetas y la vigencia.', nota: 'CFT 0 % · TNA 0 % · TEA 0 %.', mensaje: 'Quiero consultar por las 3 cuotas.' },
   { key: 'taller', diagonal: 'taller', titulo: 'Repará|y pagá *la mitad*', texto: 'Embragues de auto y camión, discos, campanas, cintas y volantes: reparados en nuestro taller cuestan hasta la mitad que uno nuevo.', mensaje: 'Quiero consultar por una reparación en el taller.' },
-  { key: 'envios', fotos: 'suspension-y-tren-delantero', titulo: 'Envíos|a todo el *país*', texto: 'Retirás en el local de Quilmes o te lo mandamos. Talleres con cuenta corriente.', mensaje: 'Quiero consultar por un envío.' },
+  { key: 'envios', pagos: true, fotos: 'suspension-y-tren-delantero', titulo: 'Envíos|a todo el *país*', texto: 'Retirás en el local de Quilmes o te lo mandamos. Talleres con cuenta corriente.', mensaje: 'Quiero consultar por un envío.' },
 ];
 
 export const marcasRepuestos = ['Frasle', 'Fremax', 'Litton', 'Cobreq', 'Mintex', 'Icer', 'Bosch', 'Brembo', 'Wagner', 'LuK', 'Valeo', 'Sachs', 'SKF', 'Gates', 'Dayco', 'NGK', 'Mann', 'Mahle', 'Delphi', 'Denso', 'Hella', 'Febi', 'Continental', 'Total'];
