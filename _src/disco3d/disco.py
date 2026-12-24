@@ -1,11 +1,12 @@
-# Disco de freno rectificándose. Uso: blender -b --python disco.py -- <cuadros a:b | a,b> <vista d|m> <muestras> <salida>
+# Disco limpio girando en la rectificadora: bucle perfecto de 6 s a 24 cuadros.
+# Uso: blender -b --python disco.py -- <cuadros a:b | a,b> <muestras> <salida>
 import bpy, bmesh, math, sys, os, json
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 a=sys.argv[sys.argv.index('--')+1:]
 FR=list(range(*[int(x) for x in a[0].split(':')])) if ':' in a[0] else [int(x) for x in a[0].split(',')]
-VISTA,SPP,OUT=a[1],int(a[2]),a[3]
-N=96; R=math.radians
+SPP,OUT=int(a[1]),a[2]
+N=144; R=math.radians
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
 def ob(n,me,par=None):
     o=bpy.data.objects.new(n,me); sc.collection.objects.link(o); o.parent=par; return o
@@ -70,8 +71,7 @@ def metal(n,col,ro,me=1.0,bs=60,bd=.004):
 def oxido(m):
     g=m.nz(5.5,8); f=m.nz(38,8)
     c=m.mix(m.mr(g,.38,.62),(.055,.030,.020),(.21,.075,.026)); c=m.mix(m.mr(f,.50,.72),c,(.30,.125,.045)); return m.mix(m.mr(f,.40,.28),c,(.030,.020,.016))
-FU=M('fundicion'); o=oxido(FU); q=FU.mr(FU.nz(3.4,7),.46,.66)
-FU.set('Base Color',FU.mix(q,(.060,.060,.063),o)); FU.set('Metallic',FU.mr(q,0,1,.75,0)); FU.set('Roughness',FU.mr(q,0,1,.48,.85)); FU.bump(FU.nz(48,8),.55,.012)
+FU=M('fundicion'); FU.set('Base Color',(.045,.046,.050)); FU.set('Metallic',.55); FU.set('Roughness',.46); FU.bump(FU.nz(70,3),.10,.004)
 # ---- pista: gastada (r<rs) / rectificada (r>rs) ----
 P=M('pista'); sep=P.n.nodes.new('ShaderNodeSeparateXYZ'); P.l(P.tc,sep.inputs[0]); x,y=sep.outputs[0],sep.outputs[1]
 r=P.op('SQRT',P.op('ADD',P.op('MULTIPLY',x,x),P.op('MULTIPLY',y,y)),0)
@@ -146,23 +146,14 @@ def area(loc,sx,sy,pot,col=(1,1,1),tgt=(1.02,0,0)):
 area((-2.2,4.2,4.6),0.55,4.0,190,(.95,.97,1)); area((5.6,2.2,3.4),.35,3,14,(1,.97,.93)); area((1.2,-4.6,3.2),4.5,.5,16,(.9,.95,1)); area((4.6,-2.4,-2.2),1.6,3,70,(1,.10,.08))
 fuego=bpy.data.lights.new('f','POINT'); fuego.color=(1,.42,.10); fuego.shadow_soft_size=.05; fo=ob('f',fuego,car); fo.location=(-RP*.45,RP*1.0,.07)
 # ---- animación ----
-def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
-I0,I1=12,84
-def estado(f):
-    k=(f-I0)/(I1-I0); s=max(0,min(1,k)); s=s*.9+ease(s)*.1
-    rs_=1.315-(1.315-.775)*s
-    ent=ease(f/I0) if f<I0 else 1; sal=ease((f-I1)/(N-1-I1)) if f>I1 else 0
-    corte=1 if I0<=f<=I1 else 0
-    return rs_,(1-ent)*.85+sal*.0,(1-ent)*.30+sal*.42,corte,sal
+def radio(f): return 1.045+.215*math.cos(2*math.pi*f/N)   # la piedra va y viene sobre la pista
 cam=bpy.data.cameras.new('c'); co=ob('c',cam); sc.camera=co; cam.sensor_width=36; cam.lens=70
-if VISTA=='d': sc.render.resolution_x,sc.render.resolution_y=1440,810
-else: sc.render.resolution_x,sc.render.resolution_y=760,760; cam.lens=96
+sc.render.resolution_x,sc.render.resolution_y=1200,675
 def pose(f):
-    rs_,dr,dz,corte,sal=estado(f)
-    P.n.nodes['rs'].outputs[0].default_value=rs_
-    giro.rotation_euler=(0,0,R(9*f)); rueda.rotation_euler=(0,0,R(-47*f))
-    car.location=(rs_+RP+dr+sal*.9,0,dz); fuego.energy=26*corte
-    z=10.2-.8*ease(f/(N-1)); co.location=((0 if VISTA=='d' else .93)+(.0),.0,z)
+    P.n.nodes['rs'].outputs[0].default_value=.5            # toda la pista ya pareja
+    giro.rotation_euler=(0,0,R(7.5*f)); rueda.rotation_euler=(0,0,R(-50*f))
+    car.location=(radio(f)+RP-.06,0,.004); fuego.energy=20
+    co.location=(0,0,9.9)
 sc.render.engine='CYCLES'; pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='METAL'; pr.get_devices()
 for d in pr.devices: d.use=d.type=='METAL'
 c=sc.cycles; c.device='GPU'; c.samples=SPP; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=5; c.use_adaptive_sampling=True; c.adaptive_threshold=.03
@@ -175,7 +166,7 @@ for f in range(N):   # punto de contacto en pantalla, para las chispas en vivo
     pc=car.matrix_world@Vector((-RP*.45,RP*.9,.01)); pc2=car.matrix_world@Vector((-RP*.45,RP*.9+.25,.05)); ctr=rig.matrix_world@Vector((0,0,0))
     p=world_to_camera_view(sc,co,pc); q0=world_to_camera_view(sc,co,pc2); asp=sc.render.resolution_y/sc.render.resolution_x
     dx,dy=(q0.x-p.x),-(q0.y-p.y)*asp; L=math.hypot(dx,dy)
-    datos.append([round(p.x,4),round(1-p.y,4),round(dx/L,3),round(dy/L,3),estado(f)[3]])
+    datos.append([round(p.x,4),round(1-p.y,4),round(dx/L,3),round(dy/L,3)])
 json.dump(datos,open(f'{OUT}/contacto.json','w'))
 for f in FR:
     pose(f); sc.render.filepath=f'{OUT}/{f:03d}.png'; bpy.ops.render.render(write_still=True)

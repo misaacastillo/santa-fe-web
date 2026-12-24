@@ -34,105 +34,62 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // Rectificado: el scroll elige el cuadro del disco y las chispas salen en vivo del punto donde apoya la piedra
+  // Rectificado: el video se baja recién al acercarse, y las chispas se achican solas si el equipo no llega
   var saveData = navigator.connection && navigator.connection.saveData;
   d.querySelectorAll('[data-disco]').forEach(function (sec) {
-    var cv = sec.querySelector('.disco__cv'), ch = sec.querySelector('.disco__ch'), cx = cv && cv.getContext && cv.getContext('2d'), sx = cx && ch.getContext('2d');
-    if (!sx || reduce || saveData || !('IntersectionObserver' in window)) return;
-    var small = window.matchMedia('(max-width:760px)').matches, N = small ? 48 : 96, dir = '/assets/disco/' + (small ? 'm/' : 'd/');
-    var CT = []; try { CT = JSON.parse(sec.querySelector('[data-contacto="' + (small ? 'm' : 'd') + '"]').textContent); } catch (e) {}
-    var IW = small ? 760 : 1440, IH = small ? 760 : 810, pin = sec.firstElementChild, li = sec.querySelectorAll('.disco__pasos li'), ol = sec.querySelector('.disco__pasos');
-    var fr = new Array(N), cur = 0, goal = 0, shown = -1, raf = 0, near = false, inView = false, W = 0, Hh = 0, dpr = 1, k = 1, ox = 0, oy = 0;
-    var P = [], MAX = small ? 260 : 620, heat = 0, last = 0, carry = 0;
-    sec.classList.add('is-live');
-
-    function load() { // primero cada 8 cuadros y después el resto: funciona desde el arranque
-      var q = [], seen = {}; [8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; q.push(i); } });
-      function next() {
-        if (!q.length) return; var i = q.shift(), im = new Image();
-        im.src = dir + (i < 10 ? '0' : '') + i + '.webp?v=' + sec.dataset.v;
-        im.decode().then(function () { fr[i] = im; shown = -1; run(); next(); }, next);
-      }
-      for (var n = 0; n < 6; n++) next();
-    }
+    var box = sec.querySelector('.disco__ver'), v = box.querySelector('video'), cv = box.querySelector('canvas'), cx = cv.getContext && cv.getContext('2d');
+    if (reduce || saveData || !cx || !('IntersectionObserver' in window)) return;
+    var small = window.matchMedia('(max-width:760px)').matches, C = []; try { C = JSON.parse(sec.querySelector('[data-contacto]').textContent); } catch (e) {}
+    // el video de celular es el cuadrado que va de x=490 a x=1165 del cuadro de 1200x675
+    var IW = small ? 675 : 1200, IH = 675, OFF = small ? 490 : 0, px = small ? .5 : .62, W, Hh, k, ox, oy, P = [], raf = 0, last = 0, carry = 0, seen = false, slow = 0, rate = small ? 150 : 300;
     function size() {
-      var b = cv.parentNode.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.5);
-      W = b.width; Hh = b.height; [cv, ch].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(Hh * dpr); });
-      k = Math.max(W / IW, Hh / IH); if (small) k = Math.min(W / IW, Hh / IH) * 1.12;
-      ox = (W - IW * k) * (small ? 0.5 : 0.62); oy = (Hh - IH * k) * 0.5; shown = -1;
-      cx.setTransform(dpr, 0, 0, dpr, 0, 0); sx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.imageSmoothingQuality = 'high';
+      var b = box.getBoundingClientRect(), r = Math.min(window.devicePixelRatio || 1, 1.5); W = b.width; Hh = b.height;
+      cv.width = Math.round(W * r); cv.height = Math.round(Hh * r); cx.setTransform(r, 0, 0, r, 0, 0);
+      k = Math.max(W / IW, Hh / IH); ox = (W - IW * k) * px; oy = (Hh - IH * k) * .5;
     }
-    function draw() {
-      var want = Math.round(cur), best = -1;
-      for (var o = 0; o < N && best < 0; o++) { if (fr[want - o]) best = want - o; else if (fr[want + o]) best = want + o; }
-      if (best < 0 || best === shown) return;
-      cx.fillStyle = '#0b0b0b'; cx.fillRect(0, 0, W, Hh); cx.drawImage(fr[best], ox, oy, IW * k, IH * k); shown = best;
-    }
-    function born(x, y, a, v, life, w, gen) { if (P.length < MAX) P.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: life, w: w, g: gen }); }
-    function sparks(dt) {
-      var c = CT[Math.max(0, Math.min(N - 1, Math.round(cur)))], u = IW * k / 1440 * (small ? 1.5 : 1), X = 0, Y = 0, on = c && c[4] && heat > 0.02;
-      if (c) { X = ox + c[0] * IW * k; Y = oy + c[1] * IH * k; }
-      if (on) {
-        var base = Math.atan2(c[3], c[2]) - 0.3; carry += dt * (small ? 330 : 760) * heat;
-        while (carry > 1) {
-          carry--; var f = Math.random(), sp = (Math.random() + Math.random() - 1) * 0.30, fast = 0.35 + Math.pow(Math.random(), 0.7);
-          born(X + (Math.random() - 0.5) * 26 * u, Y + (Math.random() - 0.5) * 10 * u, base + sp + (f < 0.12 ? (Math.random() - 0.5) * 1.5 : 0), fast * 980 * u, 0.28 + Math.random() * 0.62, (0.7 + Math.random() * 1.3) * Math.max(0.8, u), 0);
-        }
+    function frame(now) {
+      raf = 0; if (!seen || v.paused) { cx.clearRect(0, 0, W, Hh); P.length = 0; last = 0; return; }
+      var gap = last ? now - last : 16, dt = Math.min(.033, gap / 1000); last = now;
+      if (gap > 30 && gap < 400) { if (++slow > 25) { slow = 0; rate *= .5; } } else if (slow > 0) slow -= .5;
+      var c = C[Math.floor(v.currentTime * 24) % C.length], u = k * (small ? 1.25 : 1); cx.clearRect(0, 0, W, Hh);
+      if (c && rate > 20) {
+        var X = ox + (c[0] * 1200 - OFF) * k, Y = oy + c[1] * 675 * k, base = Math.atan2(c[3], c[2]) - .3; carry += dt * rate;
+        while (carry > 1) { carry--; var a = base + (Math.random() + Math.random() - 1) * .32, sp = (.35 + Math.pow(Math.random(), .7)) * 760 * u; P.push([X + (Math.random() - .5) * 16 * u, Y, Math.cos(a) * sp, Math.sin(a) * sp, 0, .25 + Math.random() * .5, .7 + Math.random() * 1.1]); }
+        cx.globalCompositeOperation = 'lighter'; var R = 70 * u, g = cx.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, 'rgba(255,226,170,.8)'); g.addColorStop(.2, 'rgba(255,150,50,.32)'); g.addColorStop(1, 'rgba(255,70,0,0)'); cx.fillStyle = g; cx.fillRect(X - R, Y - R, R * 2, R * 2);
       }
-      sx.clearRect(0, 0, W, Hh); sx.globalCompositeOperation = 'lighter'; sx.lineCap = 'round';
-      if (on) {
-        var fl = heat * (0.75 + Math.random() * 0.25), rad = 120 * u, gr = sx.createRadialGradient(X, Y, 0, X, Y, rad);
-        gr.addColorStop(0, 'rgba(255,236,190,' + 0.9 * fl + ')'); gr.addColorStop(0.12, 'rgba(255,170,60,' + 0.55 * fl + ')'); gr.addColorStop(0.45, 'rgba(255,90,15,' + 0.16 * fl + ')'); gr.addColorStop(1, 'rgba(255,60,0,0)');
-        sx.fillStyle = gr; sx.fillRect(X - rad, Y - rad, rad * 2, rad * 2);
-      }
-      for (var i = P.length - 1; i >= 0; i--) {
-        var p = P[i]; p.t += dt; if (p.t > p.life || p.y > Hh + 40 || p.x < -40) { P[i] = P[P.length - 1]; P.pop(); continue; }
-        var dr = Math.exp(-1.5 * dt); p.vx *= dr; p.vy = p.vy * dr + 1150 * u * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-        if (!p.g && p.t > p.life * 0.6 && Math.random() < dt * 1.6) { var a = Math.atan2(p.vy, p.vx), v = Math.hypot(p.vx, p.vy); for (var n = 0; n < 5; n++) born(p.x, p.y, a + (Math.random() - 0.5) * 2.4, v * (0.25 + Math.random() * 0.45), 0.12 + Math.random() * 0.2, p.w * 0.6, 1); p.t = p.life; continue; }
-        var q = p.t / p.life, qc = p.g ? q + 0.35 : q, al = q < 0.7 ? 1 : (1 - q) / 0.3, tail = 0.030 - 0.012 * q;
-        var gC = qc < 0.25 ? '255,244,214' : qc < 0.5 ? '255,205,110' : qc < 0.75 ? '255,146,44' : '240,84,22';
-        sx.strokeStyle = 'rgba(' + gC + ',' + (al * 0.95).toFixed(2) + ')'; sx.lineWidth = p.w * (1 - q * 0.45);
-        sx.beginPath(); sx.moveTo(p.x, p.y); sx.lineTo(p.x - p.vx * tail, p.y - p.vy * tail); sx.stroke();
-      }
+      // cuatro tandas por color: cuatro trazos por cuadro en vez de uno por chispa
+      var B = [[], [], [], []], COL = ['#fff4d6', '#ffcd6e', '#ff922c', '#a83a10'], dr = Math.exp(-1.5 * dt);
+      for (var i = P.length - 1; i >= 0; i--) { var p = P[i]; p[4] += dt; if (p[4] > p[5]) { P[i] = P[P.length - 1]; P.pop(); continue; } p[2] *= dr; p[3] = p[3] * dr + 900 * u * dt; p[0] += p[2] * dt; p[1] += p[3] * dt; B[Math.min(3, p[4] / p[5] * 4 | 0)].push(p); }
+      B.forEach(function (L, n) { if (!L.length) return; cx.strokeStyle = COL[n]; cx.lineWidth = Math.max(1, (1.7 - n * .25) * Math.max(.8, u)); cx.beginPath(); L.forEach(function (p) { cx.moveTo(p[0], p[1]); cx.lineTo(p[0] - p[2] * .024, p[1] - p[3] * .024); }); cx.stroke(); });
+      raf = requestAnimationFrame(frame);
     }
-    function step(now) {
-      raf = 0; var dt = Math.min(0.033, last ? (now - last) / 1000 : 0.016); last = now;
-      var df = goal - cur, mv = Math.abs(df) < 0.04 ? df : df * (1 - Math.exp(-11 * dt)); cur += mv; draw();
-      var push = Math.min(1, Math.abs(mv) / dt / (small ? 7 : 14)); heat = push > heat ? heat + (push - heat) * Math.min(1, dt * 14) : heat * Math.exp(-2.2 * dt);
-      if (heat < 0.02) heat = 0;
-      sparks(dt);
-      if (inView && (cur !== goal || heat || P.length)) raf = requestAnimationFrame(step); else last = 0;
-    }
-    function run() { if (!raf && inView) raf = requestAnimationFrame(step); }
-    function measure() {
-      if (!near) return;
-      var r = sec.getBoundingClientRect(), off = top ? top.offsetHeight : 0, p = Math.max(0, Math.min(1, (off - r.top) / (r.height - pin.offsetHeight)));
-      goal = Math.min(1, p / 0.94) * (N - 1); ol.style.setProperty('--p', Math.min(1, p / 0.94).toFixed(3));
-      var a = p < 0.14 ? 0 : p < 0.82 ? 1 : 2; li.forEach(function (x, i) { x.classList.toggle('on', i === a); });
-      run();
-    }
-    size();
-    // Los cuadros se bajan recién cuando la persona empieza a bajar: no compiten con la portada ni gastan datos de más
-    var close = false, moved = window.scrollY > 0;
-    function begin() { if (close && moved && !near) { near = true; load(); measure(); } }
-    new IntersectionObserver(function (es) { close = es[0].isIntersecting; begin(); }, { rootMargin: '1400px 0px' }).observe(sec);
-    window.addEventListener('scroll', function () { moved = true; begin(); }, { passive: true, once: true });
-    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) { measure(); run(); } }).observe(sec);
-    window.addEventListener('scroll', measure, { passive: true });
-    window.addEventListener('resize', function () { var b = cv.parentNode.getBoundingClientRect(); if (Math.abs(b.width - W) > 1 || Math.abs(b.height - Hh) > 1) { size(); measure(); draw(); } });
+    function run() { if (!raf && seen) raf = requestAnimationFrame(frame); }
+    v.addEventListener('playing', function () { box.classList.add('is-play'); run(); });
+    new IntersectionObserver(function (es) {
+      seen = es[es.length - 1].isIntersecting;
+      if (!seen) { if (v.src) v.pause(); return; }
+      if (!v.src) { v.muted = true; v.src = small ? v.dataset.srcM : v.dataset.srcD; }
+      size(); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    }, { rootMargin: '200px 0px' }).observe(box);
+    window.addEventListener('resize', function () { if (seen) size(); });
   });
 
-  // Carrusel de portada: pasa solo, se pausa con el mouse, el foco o el botón
+  // Carrusel de portada: pasa solo cada 5 segundos y se pausa con el botón
   d.querySelectorAll('[data-carousel]').forEach(function (hero) {
     var slides = hero.querySelectorAll('.slide'), dots = hero.querySelectorAll('.dot'), pb = hero.querySelector('[data-pause]');
-    var n = slides.length, cur = 0, timer = 0, DUR = 6500, paused = reduce, hold = false, mob = window.matchMedia('(max-width:760px)');
+    var n = slides.length, cur = 0, timer = 0, DUR = 5000, paused = reduce, hold = false, mob = window.matchMedia('(max-width:760px)');
     hero.style.setProperty('--dur', DUR + 'ms');
+    var warm = 0;
+    function load(v) {
+      if (!v || reduce || (navigator.connection && navigator.connection.saveData)) return;
+      var src = mob.matches ? v.dataset.srcM : v.dataset.srcD;
+      if (v.getAttribute('src') !== src) { if (mob.matches) v.poster = v.dataset.posterM; v.preload = 'auto'; v.src = src; }
+    }
     function vid(s, on) {
       var v = s.querySelector('video'); if (!v) return;
       if (on) {
-        var src = mob.matches ? v.dataset.srcM : v.dataset.srcD;
-        if (v.getAttribute('src') !== src) { v.poster = mob.matches ? v.dataset.posterM : v.poster; v.src = src; }
-        if (!reduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        load(v);
+        if (v.src) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
       } else if (v.src) v.pause();
     }
     function go(i, user) {
@@ -143,7 +100,8 @@
         vid(s, on);
       });
       dots.forEach(function (dt, k) { dt.classList.remove('is-on'); dt.removeAttribute('aria-current'); void dt.offsetWidth; if (k === i) { dt.classList.add('is-on'); dt.setAttribute('aria-current', 'true'); } });
-      cur = i; schedule();
+      cur = i; hero.classList.toggle('on-diag', slides[i].classList.contains('slide--diag')); schedule();
+      clearTimeout(warm); warm = setTimeout(function () { load(slides[(i + 1) % n].querySelector('video')); }, 1500); // el próximo video ya queda listo
     }
     function schedule() { clearTimeout(timer); if (!paused && !hold) timer = setTimeout(function () { go(cur + 1); }, DUR); }
     function setHold(h) { hold = h; hero.classList.toggle('is-paused', paused || hold); schedule(); }
@@ -152,8 +110,9 @@
     pv && pv.addEventListener('click', function () { go(cur - 1, true); });
     nx && nx.addEventListener('click', function () { go(cur + 1, true); });
     if (pb) pb.addEventListener('click', function () { paused = !paused; pb.setAttribute('aria-label', paused ? 'Reanudar el carrusel' : 'Pausar el carrusel'); hero.classList.toggle('is-paused', paused || hold); schedule(); });
-    if (window.matchMedia('(pointer:fine)').matches) { hero.addEventListener('mouseenter', function () { setHold(true); }); hero.addEventListener('mouseleave', function () { setHold(false); }); }
-    hero.addEventListener('focusin', function () { setHold(true); }); hero.addEventListener('focusout', function () { setHold(false); });
+    // Pasa siempre solo; se frena únicamente sobre el botón de WhatsApp (para no cambiarlo justo al tocarlo) o al navegar con teclado
+    hero.querySelectorAll('.slide .btn').forEach(function (a) { a.addEventListener('mouseenter', function () { setHold(true); }); a.addEventListener('mouseleave', function () { setHold(false); }); });
+    hero.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) setHold(true); }); hero.addEventListener('focusout', function () { setHold(false); });
     // deslizar con el dedo
     var x0 = null;
     hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });

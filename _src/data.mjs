@@ -19,7 +19,7 @@ export const site = {
     { days: 'Lunes a viernes', open: '08:00', close: '17:00', schema: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] },
     { days: 'Sábados', open: '08:00', close: '12:00', schema: ['Saturday'] },
   ],
-  pagos: 'Efectivo, transferencia, Mercado Pago y tarjetas Visa y American Express',
+  pagos: 'Efectivo, transferencia, Mercado Pago y tarjetas Visa y Mastercard',
   zonas: ['Quilmes', 'Quilmes Oeste', 'Bernal', 'San Francisco Solano', 'Ezpeleta', 'Berazategui', 'Florencio Varela', 'Avellaneda'],
 };
 
@@ -30,12 +30,13 @@ export const site = {
 //   nota:    opcional, letra chica (CFT, condiciones, stock)
 //   hasta:   opcional, 'AAAA-MM-DD'. Muestra la fecha y la promo no sale más al regenerar la web después de ese día
 //   fotos:   mix, cuotas, embragues, frenos, suspension-y-tren-delantero o motor-y-mantenimiento
+//   diagonal: en vez de fotos: 'pasillo' (foto del local) o 'taller' (video de la rectificadora) en corte diagonal
 //   boton:   opcional; si falta dice "Consultar por WhatsApp"
 //   mensaje: lo que le llega escrito al mostrador
 export const promos = [
-  { key: 'quilmes', fotos: 'mix', titulo: 'Repuestos|en *Quilmes*', texto: 'Frenos, embragues, suspensión y service para tu auto. Decinos qué auto tenés y te pasamos precio y stock.' },
+  { key: 'quilmes', diagonal: 'pasillo', titulo: 'Repuestos|en *Quilmes*', texto: 'Frenos, embragues, suspensión y service para tu auto. Decinos qué auto tenés y te pasamos precio y stock.' },
   { key: 'cuotas', fotos: 'cuotas', titulo: '3&nbsp;cuotas|*CFT 0 %* con tarjeta', texto: 'En repuestos y reparaciones. Consultá las tarjetas y la vigencia.', nota: 'CFT 0 % · TNA 0 % · TEA 0 %.', mensaje: 'Quiero consultar por las 3 cuotas.' },
-  { key: 'taller', fotos: 'embragues', titulo: 'Repará|y pagá *la mitad*', texto: 'Traé tu embrague, tu volante o tus discos a nuestro taller: reparados cuestan hasta la mitad que uno nuevo.', mensaje: 'Quiero consultar por una reparación en el taller.' },
+  { key: 'taller', diagonal: 'taller', titulo: 'Repará|y pagá *la mitad*', texto: 'Traé tu embrague, tu volante o tus discos a nuestro taller: reparados cuestan hasta la mitad que uno nuevo.', mensaje: 'Quiero consultar por una reparación en el taller.' },
   { key: 'envios', fotos: 'suspension-y-tren-delantero', titulo: 'Envíos|a todo el *país*', texto: 'Retirás en el local de Quilmes o te lo mandamos. Talleres con cuenta corriente.', mensaje: 'Quiero consultar por un envío.' },
 ];
 
@@ -263,16 +264,14 @@ export const modelos = [
 
 // Otros modelos que se atienden sin página propia (se listan como texto en /repuestos/).
 export const otrosModelos = [
-  'Peugeot 306, 307, 308, 408 y Partner', 'Citroën C3, C4, Berlingo', 'Volkswagen Fox, Suran, Voyage, Saveiro, Polo, Amarok',
-  'Fiat Uno, Duna, Strada, Fiorino, Cronos, Argo', 'Chevrolet Onix, Prisma, Agile, Celta, Meriva, S10', 'Renault 9, 12, 19, Logan, Sandero, Duster',
-  'Ford Focus, EcoSport, Escort, Ranger', 'Toyota Corolla, Etios, Hilux', 'Nissan, Honda, Suzuki y otros',
+  'Peugeot 408', 'Volkswagen Polo y Tiguan', 'Fiat Duna y Strada', 'Chevrolet Meriva, Cobalt y S10', 'Ford Escort', 'Honda Fit', 'Nissan, Suzuki, Volvo y otros',
 ];
 
 export const faqGeneral = [
   ['¿Cómo pido un presupuesto?', 'Por WhatsApp al 11 3170-6892. Decinos marca, modelo, año y motor del auto y qué repuesto buscás. Si podés, mandá una foto del repuesto viejo. Te respondemos con precio y stock.'],
   ['¿Hacen envíos?', 'Sí, enviamos a todo el país. En Quilmes y alrededores también podés pasar a retirar por el local.'],
   ['¿Trabajan con talleres?', 'Sí. Atendemos talleres mecánicos de la zona, muchos con cuenta corriente. Escribinos y lo charlamos.'],
-  ['¿Cómo puedo pagar?', 'Efectivo, transferencia, Mercado Pago y tarjetas Visa y American Express.'],
+  ['¿Cómo puedo pagar?', 'Efectivo, transferencia, Mercado Pago y tarjetas Visa y Mastercard.'],
   ['¿Tienen repuestos reparados?', 'Sí, además de repuestos nuevos trabajamos repuestos reparados. Por ejemplo, reparamos discos de embrague.'],
   ['¿Y si no tienen el repuesto?', 'Te avisamos por WhatsApp si lo podemos conseguir y en cuánto tiempo, así no perdés el viaje.'],
   ['¿Cuál es el horario?', 'Lunes a viernes de 8 a 17 y sábados de 8 a 12, en Av. Rodolfo López 680, Quilmes.'],
