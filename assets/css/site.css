@@ -146,13 +146,9 @@ h3.dsp{font-size:clamp(24px,2.4vw,34px)}
 .barra li{flex:none}
 .barra img{height:30px;width:auto;filter:brightness(0) invert(1)}
 .barra img.alto{height:42px}
-.barra img[src*=frasle]{height:42px}
 .barra img.cr{filter:none}
 .barra .mp{display:inline-flex;white-space:nowrap;align-items:center;gap:10px}
 .barra .mp img{height:34px}
-.barra img[src*=litton]{height:24px}
-.barra img[src*=fremax]{height:24px}
-.barra img[src*=skf]{height:26px}
 
 /* Rubros */
 .rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
@@ -381,7 +377,7 @@ h3.dsp{font-size:clamp(24px,2.4vw,34px)}
 @media (max-width:1180px){
   .top__nav{gap:24px}
   .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mgrid{grid-template-columns:repeat(3,1fr)}
+  .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .foot__grid{grid-template-columns:repeat(3,1fr)}
   .foot__brand{grid-column:1/-1}
 }
@@ -572,3 +568,38 @@ h3.dsp{font-size:clamp(24px,2.4vw,34px)}
   .mcard b{font-size:17px;overflow-wrap:normal}
 }
 @media (max-width:380px){.mcard b{font-size:16px}}
+
+/* ---------- Marcas: mismo tamaño y pasando de a poco, siempre dentro del rectángulo ---------- */
+.barra--pasa{display:flex;justify-content:flex-start;gap:0;padding:0;overflow:hidden;min-height:104px}
+.barra--pasa ul{display:flex;flex:none;align-items:center;min-width:100%;justify-content:space-around;animation:pasa 38s linear infinite}
+.barra--pasa li{flex:none;padding:0 clamp(24px,2.6vw,38px)}
+.barra--pasa img{height:var(--a);width:calc(var(--a) * var(--p))}
+@keyframes pasa{to{transform:translateX(-100%)}}
+.barra--pasa:hover ul{animation-play-state:paused}
+.barra img.nx{height:40px}
+.disco__links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:26px}
+.disco__links a{font-size:15px;font-weight:700;color:#fff;border-bottom:2px solid var(--red);padding-bottom:3px}
+.disco__links a:hover{color:#ff8a86}
+.saber p a{color:var(--ink);font-weight:700;border-bottom:2px solid var(--red)}
+.item__pic{background:none}
+.photo-card img{background:none;object-fit:contain}
+@media (max-width:760px){
+  .barra--pasa{display:flex;padding:0;min-height:84px}
+  .barra--pasa img{height:calc(var(--a) * .82);width:calc(var(--a) * .82 * var(--p))}
+  .barra--pasa ul{animation-duration:26s}
+}
+@media (prefers-reduced-motion:reduce){
+  .barra--pasa ul{animation:none;flex-wrap:wrap;flex:1;gap:18px 0;padding:22px 0}
+  .barra--pasa ul[aria-hidden]{display:none}
+}
+.photo-card--foto img{object-fit:cover}
+.saltos{display:flex;flex-wrap:wrap;gap:8px 20px}
+.saltos a{display:inline-flex;align-items:center;min-height:32px;font-weight:700;font-size:15px;border-bottom:2px solid var(--red)}
+.mbrand{scroll-margin-top:96px}
+.cred{display:grid;gap:12px;font-size:16px}
+.cred a{border-bottom:1px solid currentColor}
+.wear__foto img[src*="/c-"]{object-fit:contain;clip-path:none}
+@media (max-width:640px){.cat__title{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}.cat__title a{white-space:nowrap}}
+@media (min-width:641px) and (max-width:1100px){.mcard{padding-right:44px}.mcard span{right:14px}}
+@media (max-width:640px){.cat__title h2.cat__h:not(.tt){font-size:min(34px,8.2vw)}}
+@media (max-width:430px){.mcard[href="/motor-y-mantenimiento/"]{padding-right:8px}.mcard[href="/motor-y-mantenimiento/"] b{font-size:min(16px,3.6vw)}}
