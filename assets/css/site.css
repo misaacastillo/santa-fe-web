@@ -604,3 +604,13 @@ h3.dsp{font-size:clamp(24px,2.4vw,34px)}
 @media (min-width:641px) and (max-width:1100px){.mcard{padding-right:44px}.mcard span{right:14px}}
 @media (max-width:640px){.cat__title h2.cat__h:not(.tt){font-size:min(34px,8.2vw)}}
 @media (max-width:430px){.mcard[href="/motor-y-mantenimiento/"]{padding-right:8px}.mcard[href="/motor-y-mantenimiento/"] b{font-size:min(16px,3.6vw)}}
+
+/* Páginas por marca de auto */
+.saber h3{font-size:clamp(20px,1.7vw,24px);font-weight:800;line-height:1.25;margin-bottom:12px}
+.saber p+p{margin-top:8px}
+.saber p b{color:var(--ink)}
+.mlist h3 a{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.mlist h3 a svg{flex:none;width:20px;height:20px;color:var(--red);transition:transform .25s var(--ease)}
+.mlist h3 a:hover{color:#c92323}
+.mlist h3 a:hover svg{transform:translateX(4px)}
+.mbrand h3 a{border-bottom:3px solid var(--red)}

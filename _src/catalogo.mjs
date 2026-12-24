@@ -37,7 +37,7 @@ export const rubrosNuevos = [
   {
     slug: 'encendido-y-luces', nombre: 'Encendido y luces', extra: true,
     titulo: 'Bujías, cables y lámparas en Quilmes', h1: 'Encendido|y luces en *Quilmes*', pedido: 'Presupuesto|de *encendido*', chips: ['Bujías', 'Cables de bujías'],
-    seoTitle: 'Bujías, cables y lámparas para autos en Quilmes | Repuestos Santa Fe',
+    seoTitle: 'Encendido, bobinas y lámparas para autos en Quilmes | Repuestos Santa Fe',
     desc: 'Bujías NGK y Bosch, cables de bujías, bobinas y lámparas halógenas y LED para tu auto en Quilmes. Decinos el modelo y te pasamos precio por WhatsApp.',
     bajada: 'Bujías, cables, bobinas y lámparas. Decinos qué auto es y te decimos qué medida lleva, así no comprás dos veces.',
     marcas: ['NGK', 'Bosch', 'Denso', 'Hella'],
@@ -310,6 +310,32 @@ export const paginas = [
       ['El eje trasero de Peugeot y Citroën', 'En 205, 206, 306, Partner y Berlingo, los brazos de atrás giran sobre rulemanes. Cuando se gastan, las ruedas se inclinan hacia adentro. A tiempo se arregla con el juego; tarde, hay que cambiar el eje.'],
     ],
     faq: [['¿Se cambian de a dos?', 'No es obligatorio. Pero si los dos tienen los mismos kilómetros, el otro viene atrás.'], ['¿Se puede andar con un ruleman que zumba?', 'Lo mínimo para llegar al taller. Si se traba o se desarma, podés perder la rueda.'], ['¿Tienen rulemanes para otros usos?', 'Pasanos el número y te decimos si lo tenemos o lo conseguimos.']],
+  },
+  {
+    slug: 'filtros', nombre: 'Filtros', rubro: 'motor-y-mantenimiento', pide: 'Filtros',
+    h1: 'Filtros|para el *service*', seoTitle: 'Filtros de aceite, aire, nafta y habitáculo en Quilmes | Repuestos Santa Fe',
+    desc: 'Filtros de aceite, aire, combustible y habitáculo para tu auto en Quilmes. Mann, Mahle y otras marcas. Pedí el juego completo por WhatsApp.',
+    lead: 'De aceite, aire, combustible y habitáculo. Decinos el auto y te armamos el juego completo con el aceite que lleva.',
+    bloques: [
+      ['Filtro de aceite', 'Se cambia en cada cambio de aceite. Poner aceite nuevo con el filtro viejo es ensuciarlo de entrada.'],
+      ['Filtro de aire', 'Con el filtro sucio, el motor respira mal y gasta más. Si andás en calles de tierra, revisalo antes de lo que dice el manual.'],
+      ['Filtro de combustible', 'Si está tapado, el auto tironea o pierde fuerza en subida. En los diésel es todavía más importante, porque cuida los inyectores.'],
+      ['Filtro de habitáculo', 'Limpia el aire que entra a la cabina. Si el aire sale con poca fuerza o con olor a humedad, empezá por acá.'],
+    ],
+    faq: [['¿Venden el kit con el aceite?', 'Sí. Pasanos modelo, año y motor y te cotizamos aceite y filtros juntos.'], ['¿Cómo sé qué filtro lleva mi auto?', 'El código suele estar impreso en el filtro viejo. Si no lo tenés, alcanza con el modelo, el año y el motor.'], ['¿Cada cuánto se cambian?', 'El de aceite, con cada cambio de aceite. Los demás dependen del auto y del uso: lo indica el manual.']],
+  },
+  {
+    slug: 'bujias', nombre: 'Bujías', rubro: 'encendido-y-luces', pide: 'Bujías',
+    h1: 'Bujías|para tu *auto*', seoTitle: 'Bujías para autos en Quilmes: NGK y Bosch, también GNC | Repuestos Santa Fe',
+    desc: 'Bujías comunes, de platino e iridio y para GNC en Quilmes. NGK, Bosch y Denso, más cables y bobinas. Pedí precio por WhatsApp con tu modelo.',
+    lead: 'Comunes, de platino, de iridio y para GNC. Decinos el motor y te damos la que corresponde, no una parecida.',
+    bloques: [
+      ['Cómo te das cuenta', 'Le cuesta arrancar en frío, tironea al acelerar, regula mal o gasta más. También puede ser un cable o una bobina: por eso conviene revisar todo junto.'],
+      ['Se cambian todas', 'Trabajan a la par. Una nueva con tres gastadas no arregla el problema y te hace volver.'],
+      ['Con GNC, antes', 'El gas exige más a la chispa. Si tenés equipo, avisanos: hay bujías pensadas para eso y conviene revisarlas más seguido.'],
+      ['No todas son iguales', 'Cambian el largo de rosca, el grado térmico y la luz. Una que entra pero no corresponde puede dañar el motor.'],
+    ],
+    faq: [['¿Cada cuánto se cambian?', 'Las comunes, cerca de los 20.000 a 30.000 km. Las de platino o iridio duran bastante más. Lo que manda es el manual.'], ['¿Conviene cambiar los cables también?', 'Si están resecos, cortados o el auto falla con humedad, sí. Muchos motores modernos no llevan cables, sino bobinas.'], ['¿Qué datos necesitan?', 'Modelo, año, motor y si tiene GNC. Si tenés la bujía vieja, mandanos la foto del código.']],
   },
 ];
 

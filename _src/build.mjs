@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { site, rubros as rubrosBase, modelos as modelosBase, otrosModelos, faqGeneral, guias, marcasRepuestos, promos } from './data.mjs';
 import { masItems, rubrosNuevos, modelosNuevos, paginas, pedidosModelo } from './catalogo.mjs';
 import { modelosMas } from './modelos-mas.mjs';
+import { marcasAuto } from './marcas.mjs';
 
 // `rubros` son los 4 de las tarjetas de la portada; `todos` suma los que viven en el catálogo.
 const rubros = rubrosBase.map((r) => ({ ...r, items: [...r.items.filter((i) => i.n !== 'Herramientas'), ...(masItems[r.slug] || [])] }));
@@ -13,11 +14,11 @@ const modelos = [...modelosBase, ...modelosNuevos, ...modelosMas];
 const POPULARES = ['peugeot-206', 'volkswagen-gol', 'chevrolet-corsa-classic', 'fiat-palio-siena', 'peugeot-207', 'fiat-cronos-argo-mobi', 'renault-clio-kangoo', 'ford-fiesta-ka', 'volkswagen-fox-suran', 'chevrolet-onix-prisma', 'peugeot-208', 'peugeot-partner-citroen-berlingo'].map((x) => modelos.find((m) => m.slug === x));
 const min = (r) => r.nombre.toLowerCase().replace('vtv', 'VTV');
 // Repuestos con página propia: el nombre del catálogo enlaza ahí
-const PAGINA_DE = { 'Pastillas de freno': 'pastillas-de-freno', 'Kit de embrague': 'kit-de-embrague', 'Discos de embrague': 'reparacion-de-embragues', 'Volantes de motor': 'rectificacion-de-discos-y-volantes', 'Embragues de camión': 'embragues-de-camion', 'Rectificado de campanas y cintas': 'rectificacion-de-discos-y-volantes', Amortiguadores: 'amortiguadores', 'Kits de distribución': 'kit-de-distribucion', 'Rulemanes de rueda': 'rulemanes' };
+const PAGINA_DE = { 'Pastillas de freno': 'pastillas-de-freno', 'Kit de embrague': 'kit-de-embrague', 'Discos de embrague': 'reparacion-de-embragues', 'Volantes de motor': 'rectificacion-de-discos-y-volantes', 'Embragues de camión': 'embragues-de-camion', 'Rectificado de campanas y cintas': 'rectificacion-de-discos-y-volantes', Amortiguadores: 'amortiguadores', Filtros: 'filtros', 'Bujías': 'bujias', 'Bujías y cables': 'bujias', 'Kits de distribución': 'kit-de-distribucion', 'Rulemanes de rueda': 'rulemanes' };
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TODAY = '2026-12-24';
-const V = '20261224i';
+const V = '20261224j';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (text) => `https://wa.me/${site.wa}?text=${encodeURIComponent(text)}`;
 const waMsg = (busco, auto) => `Hola Repuestos Santa Fe, les escribo desde la web.\nBusco: ${busco || '(repuesto)'}\nAuto: ${auto || '(marca, modelo, año y motor)'}\n¿Tienen stock y qué precio tiene?`;
@@ -41,7 +42,7 @@ const store = {
   areaServed: [...site.zonas.map((z) => ({ '@type': 'City', name: z })), { '@type': 'Country', name: 'Argentina' }],
   sameAs: [site.instagram, site.facebook],
   founder: { '@type': 'Person', name: 'Antonio Eleodoro Castillo' },
-  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Repuestos para autos', itemListElement: todos.map((r) => ({ '@type': 'OfferCatalog', name: r.nombre, url: `${site.url}/${r.slug}/`, itemListElement: r.items.map((i) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: i.n } })) })) },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Repuestos para autos', itemListElement: todos.map((r) => ({ '@type': 'OfferCatalog', name: r.nombre, url: `${site.url}/${r.slug}/`, description: r.items.map((i) => i.n).join(', ') })) },
 };
 const crumbsLd = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site.url}${url}` })) });
 const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
@@ -77,6 +78,8 @@ const PIC = {
   'reparacion-de-embragues': ['embrague-manos-736', 736, 495, 'corte', 'Embrague en la mano, listo para revisar'],
   'rectificacion-de-discos-y-volantes': ['diag-taller', 720, 800, 'corte', 'Volante de motor en la rectificadora del taller'],
   'kit-de-distribucion': ['c-kit-distribucion-900', 900, 900, 'suelta', 'Correa de distribución con su tensor'],
+  filtros: ['c-filtros-900', 900, 900, 'suelta', 'Filtros de aceite, aire y combustible'],
+  bujias: ['c-bujias-y-cables-900', 900, 900, 'suelta', 'Cables y bujía de encendido'],
   rulemanes: ['c-ruleman-900', 900, 900, 'suelta', 'Ruleman de bolillas'],
 };
 const BAN = { 'fluidos-y-lubricantes': 'motor-y-mantenimiento', 'pastillas-de-freno': 'pastillas', 'kit-de-embrague': 'embragues', 'embragues-de-camion': 'embragues', amortiguadores: 'amortiguadores' };
@@ -225,7 +228,7 @@ ${barra(BARRA_PAGOS, 'Medios de pago')}
 <div class="foot__brand"><img src="/assets/img/logo-rojo-negro.webp" width="884" height="158" alt="Repuestos Santa Fe" loading="lazy"><p>Casa de repuestos para autos en Quilmes desde hace más de 50 años. ${site.lema}.</p><div class="social"><a href="${site.instagram}" rel="noopener" target="_blank">Instagram</a><a href="${site.facebook}" rel="noopener" target="_blank">Facebook</a><a href="${site.maps}" rel="noopener" target="_blank">Google Maps</a></div></div>
 <div><h2>Repuestos</h2><ul>${todos.map((r) => `<li><a href="/${r.slug}/">${r.nombre === 'Suspensión' ? 'Suspensión y tren delantero' : r.nombre === 'Mantenimiento' ? 'Motor y mantenimiento' : r.nombre}</a></li>`).join('')}<li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 <div><h2>Lo más buscado</h2><ul>${paginas.map((p) => `<li><a href="/${p.slug}/">${p.nombre}</a></li>`).join('')}</ul></div>
-<div><h2>Por modelo</h2><ul>${POPULARES.slice(0, 7).map((m) => `<li><a href="/repuestos/${m.slug}/">${m.marca} ${m.modelo}</a></li>`).join('')}<li><a href="/repuestos/">Todos los modelos</a></li></ul></div>
+<div><h2>Por marca</h2><ul>${marcasAuto.map((b) => `<li><a href="/repuestos/${b.slug}/">Repuestos ${b.marca}</a></li>`).join('')}<li><a href="/repuestos/">Todos los modelos</a></li></ul></div>
 <div><h2>Guías</h2><ul>${guias.map((g) => `<li><a href="/guias/${g.slug}/">${g.titulo}</a></li>`).join('')}</ul></div>
 <div><h2>Contacto</h2><address>${site.street}<br>${site.city}, ${site.region}<br><a href="tel:${site.phoneIntl}" data-place="footer">${site.phoneDisplay}</a><br><a href="mailto:${site.email}">${site.email}</a><br>Lun a vie 8 a 17 · Sáb 8 a 12</address></div>
 </div>
@@ -358,7 +361,7 @@ ${H('h2', 'Repará|y pagá *la mitad*', { id: 'rep-t' })}
 // ---------- Inicio ----------
 function home() {
   const html = head({
-    title: 'Repuestos Santa Fe | Repuestos para autos en Quilmes: frenos, embragues y suspensión',
+    title: 'Repuestos Santa Fe: casa de repuestos en Quilmes | Frenos y embragues',
     desc: 'Casa de repuestos para autos en Quilmes con más de 50 años. Frenos, embragues, suspensión y service. 3 cuotas CFT 0 % y taller de reparación. Pedí presupuesto por WhatsApp. Envíos a todo el país.',
     path: '/',
     graph: [faqLd(faqGeneral)],
@@ -501,7 +504,8 @@ function modeloPage(m) {
   const nombre = `${m.marca} ${m.modelo}`;
   const corto = esc(m.slug === 'renault-9-12-19' ? 'Renault 9' : m.modelo.split(/ y | e |, /)[0]);
   const fem = m.fem || FEM.includes(m.slug);
-  const crumbs = [['Inicio', '/'], ['Repuestos por modelo', '/repuestos/'], [nombre, path]];
+  const mk = marcasAuto.find((b) => b.marca === m.marca.split(' y ')[0]);
+  const crumbs = [['Inicio', '/'], ['Repuestos por modelo', '/repuestos/'], ...(mk ? [[mk.marca, `/repuestos/${mk.slug}/`]] : []), [mk ? m.modelo : nombre, path]];
   const faq = [
     [`¿Tienen pastillas de freno y embrague para ${nombre}?`, `Sí, y también suspensión, distribución, encendido y service. Escribinos por WhatsApp con el año y el motor y te confirmamos precio y stock.`],
     ['¿Qué datos necesitan para cotizar?', m.dato],
@@ -563,7 +567,7 @@ ${pageHero({ h1: 'Repuestos|por *modelo*', lead: 'Elegí tu auto y mirá lo que 
 <section class="section" aria-labelledby="lista-t">
 <div class="wrap">
 <div class="sec-head">${H('h2', 'Modelos|elegí tu *auto*', { id: 'lista-t' })}<nav class="saltos" aria-label="Ir a una marca">${marcasModelos.map((x) => `<a href="#${ancla(x)}">${x}</a>`).join('')}</nav></div>
-${marcasModelos.map((x) => `<div class="mbrand" id="${ancla(x)}"><h3 class="dsp">${x}</h3><ul class="mgrid">${modelos.filter((m) => m.marca.split(' y ')[0] === x).map(modelCard).join('')}</ul></div>`).join('\n')}
+${marcasModelos.map((x) => `<div class="mbrand" id="${ancla(x)}"><h3 class="dsp">${(() => { const b = marcasAuto.find((y) => y.marca === x); return b ? `<a href="/repuestos/${b.slug}/">${x}</a>` : x; })()}</h3><ul class="mgrid">${modelos.filter((m) => m.marca.split(' y ')[0] === x).map(modelCard).join('')}</ul></div>`).join('\n')}
 </div>
 </section>
 <section class="section section--alt" aria-labelledby="mas-t">
@@ -582,6 +586,49 @@ ${ticket()}
 </main>
 ` + footer();
   out('repuestos/index.html', html);
+}
+
+// ---------- Página por marca de auto ----------
+function marcaPage(b) {
+  const path = `/repuestos/${b.slug}/`;
+  const suyos = [...modelos.filter((m) => m.marca.split(' y ')[0] === b.marca), ...(b.extra || []).map((x) => modelos.find((m) => m.slug === x))];
+  const otros = (otrosModelos.find(([x]) => x === b.marca) || [, []])[1];
+  const crumbs = [['Inicio', '/'], ['Repuestos por modelo', '/repuestos/'], [b.marca, path]];
+  const faq = [...b.faq, [`¿Son concesionario oficial ${b.marca}?`, `No. Somos una casa de repuestos independiente de Quilmes, con más de 50 años. Trabajamos marcas de repuesto como ${['Frasle', 'LuK', 'Valeo', 'SKF', 'Sachs'].join(', ')}, según la pieza.`]];
+  const lista = { '@type': 'ItemList', name: `Repuestos ${b.marca} por modelo`, itemListElement: suyos.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `${m.marca} ${m.modelo}`, url: `${site.url}/repuestos/${m.slug}/` })) };
+  const html = head({ title: `${b.seo} | Repuestos Santa Fe`, desc: `Repuestos ${b.marca} en Quilmes para ${b.cortos}. Frenos, embrague, suspensión y service. Pedí precio por WhatsApp.`, path, graph: [crumbsLd(crumbs), faqLd(faq), lista] }) + header('mod') + `
+<main>
+${pageHero({ h1: `Repuestos|*${b.marca}* en Quilmes`, lead: b.lead, ban: 'mix', crumbs, waText: waMsg('', b.marca) })}
+<section class="section" aria-labelledby="mm-t">
+<div class="wrap">
+<div class="sec-head">${H('h2', `Elegí|tu *${b.marca}*`, { id: 'mm-t' })}<p class="lead" data-in style="--i:1">Entrá a tu modelo para ver lo que más se le gasta y pedirlo directo.</p></div>
+<div class="saber mlist">${suyos.map((m, i) => `<div data-in style="--i:${i % 2}"><h3><a href="/repuestos/${m.slug}/">${m.marca === b.marca ? b.marca + ' ' : ''}${m.modelo}${ARROW}</a></h3><p>${m.motores}.</p><p><b>Lo que más se gasta:</b> ${m.tipico.map(([t]) => t.replace(/^[A-ZÁÉÍÓÚ](?=[a-záéíóú])/, (c) => c.toLowerCase())).join(', ')}.</p></div>`).join('')}</div>
+</div>
+</section>
+<section class="section section--alt" aria-labelledby="ant-t">
+<div class="wrap">
+<div class="sec-head">${H('h2', 'Antes|de *pedir*', { id: 'ant-t' })}</div>
+<div class="saber">${b.bloques.map(([t, d], i) => `<div data-in style="--i:${i % 2}"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+</div>
+</section>
+${ticket({ marca: b.marca, title: `Presupuesto|para tu *${b.marca}*` })}
+${otros.length ? `<section class="section" aria-labelledby="otr-t">
+<div class="wrap split">
+${H('h2', 'También|*atendemos*', { id: 'otr-t' })}
+<ul class="brands" data-in>${otros.map((x) => `<li>${x}</li>`).join('')}</ul>
+</div>
+</section>` : ''}
+<section class="section section--alt" aria-labelledby="mrub-t">
+<div class="wrap">
+<div class="sec-head">${H('h2', 'Repuestos|por *rubro*', { id: 'mrub-t' })}</div>
+<ul class="rgrid">${rubros.map(rubroCard).join('')}</ul>
+</div>
+</section>
+${localStrip()}
+${faqBlock(faq)}
+</main>
+` + footer();
+  out(`repuestos/${b.slug}/index.html`, html);
 }
 
 // ---------- Repuestos y servicios con página propia ----------
@@ -634,11 +681,11 @@ ${ticket()}
 function guiaPage(g) {
   const path = `/guias/${g.slug}/`;
   const crumbs = [['Inicio', '/'], ['Guías', '/guias/'], [g.titulo, path]];
-  const r = rubros.find((x) => x.slug === g.rubro);
+  const r = todos.find((x) => x.slug === g.rubro);
   const art = { '@type': 'Article', headline: g.titulo, description: g.desc, datePublished: g.fecha, dateModified: TODAY, inLanguage: 'es-AR', image: `${site.url}/assets/img/${g.foto}.webp`, author: { '@type': 'Organization', name: site.name, url: `${site.url}/` }, publisher: { '@id': STORE_ID }, mainEntityOfPage: `${site.url}${path}` };
   const html = head({ title: g.seoTitle, desc: g.desc, path, type: 'article', graph: [crumbsLd(crumbs), art] }) + header('guias') + `
 <main>
-${pageHero({ h1: g.h1, lead: g.intro, ban: g.rubro, crumbs, waText: waMsg('', ''), secondary: `<a class="lnk" href="/${r.slug}/">Ver ${r.nombre.toLowerCase()}</a>` })}
+${pageHero({ h1: g.h1, lead: g.intro, ban: g.rubro, crumbs, waText: waMsg('', ''), secondary: `<a class="lnk" href="/${r.slug}/">Ver ${min(r)}</a>` })}
 <section class="section" aria-label="Guía">
 <div class="wrap">
 <article class="article">
@@ -665,7 +712,7 @@ const guideCard = (x, i) => `<li data-in style="--i:${i % 3}"><a href="/guias/${
 function guiasHub() {
   const path = '/guias/';
   const crumbs = [['Inicio', '/'], ['Guías', path]];
-  const html = head({ title: 'Guías para cuidar tu auto: frenos, embrague y aceite | Repuestos Santa Fe', desc: 'Consejos simples del mostrador de Repuestos Santa Fe: cuándo cambiar pastillas, cómo cuidar el embrague y qué aceite usar.', path, graph: [crumbsLd(crumbs)] }) + header('guias') + `
+  const html = head({ title: 'Guías para cuidar tu auto: frenos, VTV y aceite | Repuestos Santa Fe', desc: 'Consejos simples del mostrador de Repuestos Santa Fe: cuándo cambiar pastillas, cómo cuidar el embrague y qué aceite usar.', path, graph: [crumbsLd(crumbs)] }) + header('guias') + `
 <main>
 ${pageHero({ h1: 'Guías|para cuidar tu *auto*', lead: 'Lo que explicamos todos los días en el mostrador, por escrito: señales de desgaste, hábitos que rompen piezas y cómo elegir bien.', ban: 'b-frenos', crumbs, waText: waMsg('', '') })}
 <section class="section" aria-labelledby="g-t">
@@ -720,6 +767,7 @@ todos.forEach(rubroPage);
 paginas.forEach(repuestoPage);
 catalogoPage();
 modelosHub();
+marcasAuto.forEach(marcaPage);
 modelos.forEach(modeloPage);
 guiasHub();
 guias.forEach(guiaPage);

@@ -10,7 +10,7 @@ export const site = {
   street: 'Av. Rodolfo López 680',
   city: 'Quilmes',
   region: 'Buenos Aires',
-  postal: 'B1877',
+  postal: 'B1878',
   geo: { lat: -34.72364, lng: -58.27017 },
   maps: 'https://www.google.com/maps/search/?api=1&query=Repuestos+Santa+Fe+Av.+Rodolfo+L%C3%B3pez+680+Quilmes',
   instagram: 'https://www.instagram.com/repuestos_santa_fe/',
@@ -295,10 +295,30 @@ export const faqGeneral = [
 
 export const guias = [
   {
+    // Datos leídos en vtv.gba.gob.ar el 24/12/2026 (plazos, preguntas frecuentes, chequeo técnico, plantas). Revisar si cambian.
+    slug: 'que-revisar-antes-de-la-vtv',
+    titulo: 'Qué revisar en el auto antes de la VTV',
+    h1: 'Qué revisar|antes de la *VTV*',
+    seoTitle: 'VTV en Quilmes: qué revisar en el auto antes de ir | Repuestos Santa Fe',
+    desc: 'Frenos, luces, suspensión y dirección: qué mirar antes de la VTV, cuándo te toca según la patente y dónde están las plantas de Quilmes.',
+    fecha: '2026-12-24', rubro: 'accesorios-y-vtv', foto: 'guia-vtv-1100',
+    intro: 'La mayoría de las cosas por las que un auto no pasa la VTV se ven o se escuchan antes. Con media hora de revisión te ahorrás volver.',
+    partes: [
+      ['Fijate cuándo te toca', 'En la Provincia de Buenos Aires, un auto particular la hace por primera vez a los dos años de patentado y después todos los años. El mes depende del último número de la patente: 1 noviembre, 2 febrero, 3 marzo, 4 abril, 5 mayo, 6 junio, 7 julio, 8 agosto, 9 septiembre y 0 octubre.'],
+      ['Probá todas las luces', 'Posición, bajas, altas, giros, balizas, freno, marcha atrás y patente. Pedile a alguien que mire mientras pisás el freno. Una lámpara quemada es de lo más barato de arreglar.'],
+      ['Escuchá y sentí los frenos', 'Si chilla, vibra o el auto se va para un lado, revisá pastillas, discos y campanas antes de sacar el turno. Probá también que el freno de mano sostenga.'],
+      ['Buscá ruidos en suspensión y dirección', 'Golpes en los pozos, volante con juego o cubiertas gastadas de un solo lado apuntan a amortiguadores, bujes, rótulas o extremos.'],
+      ['Mirá las cubiertas y el parabrisas', 'Revisá el dibujo, la presión y que no haya cortes. Los vidrios polarizados también se observan, y en el parabrisas son motivo de rechazo.'],
+      ['Llevá los papeles y el turno', 'Hace falta turno previo. Llevá DNI, cédula y licencia vigente. En Quilmes hay plantas en Bernal (Av. Dardo Rocha 849) y en Solano (Av. 844 N° 1951).'],
+      ['Si no pasa, tenés 60 días', 'Arreglás lo que te marcaron y volvés a la misma planta dentro de los 60 días, sin pagar de nuevo. Traenos el papel con las observaciones y te decimos qué repuesto necesitás.'],
+    ],
+    cierre: 'Nosotros vendemos los repuestos, no hacemos la VTV. Los turnos, la tarifa y los requisitos al día están en <a href="https://vtv.gba.gob.ar/" rel="noopener" target="_blank">vtv.gba.gob.ar</a>, de donde tomamos estos datos en diciembre de 2026.',
+  },
+  {
     slug: 'senales-cambiar-pastillas-de-freno',
-    titulo: 'Cinco señales de que tenés que cambiar las pastillas',
-    h1: 'Cinco señales|de que tenés que cambiar las *pastillas*',
-    seoTitle: '5 señales de que tenés que cambiar las pastillas de freno | Repuestos Santa Fe',
+    titulo: 'Cómo saber si las pastillas de freno están gastadas',
+    h1: 'Cómo saber|si las *pastillas* están gastadas',
+    seoTitle: 'Cómo saber si las pastillas de freno están gastadas: 5 señales | Repuestos Santa Fe',
     desc: 'Chillido, vibración, pedal blando: cómo darte cuenta de que las pastillas de freno están gastadas y cada cuánto revisarlas.',
     fecha: '2024-12-13', rubro: 'frenos', foto: 'pastillas-litton-1100',
     intro: 'Las pastillas de freno son de esas piezas que nadie mira hasta que es tarde. Dejarlas pasar no solo es peligroso: termina rompiendo también los discos y las mordazas, y la cuenta sale mucho más cara.',
