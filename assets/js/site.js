@@ -189,6 +189,11 @@
 
   // Videos: se cargan y reproducen solo cuando aparecen en pantalla
   var vids = d.querySelectorAll('video[data-src]');
+  // En celular, el botón verde aparece cuando el botón de WhatsApp del carrusel sale de pantalla
+  var carr = document.querySelector('.hero__slides');
+  if (carr && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { document.documentElement.classList.toggle('en-carrusel', es[es.length - 1].isIntersecting); }, { rootMargin: '-180px 0px 0px 0px' }).observe(carr);
+  }
   if ('IntersectionObserver' in window) {
     var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } } else if (v.src) v.pause(); }); }, { rootMargin: '200px' });
     vids.forEach(function (v) { vo.observe(v); });
