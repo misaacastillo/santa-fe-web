@@ -19,7 +19,7 @@ const PAGINA_DE = { 'Pastillas de freno': 'pastillas-de-freno', 'Kit de embrague
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TODAY = '2026-12-24';
-const V = '20261226b';
+const V = '20261226h';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (text) => `https://wa.me/${site.wa}?text=${encodeURIComponent(text)}`;
 const waMsg = (busco, auto) => `Hola Repuestos Santa Fe, les escribo desde la web.\nBusco: ${busco || '(repuesto)'}\nAuto: ${auto || '(marca, modelo, año y motor)'}\n¿Tienen stock y qué precio tiene?`;
@@ -112,10 +112,13 @@ const barraMarcas = () => `<div class="barra barra--pasa" data-in><ul aria-label
 // Logos de autos chinos, todos en blanco sobre la barra negra
 const LOGOS_CH = [['m-byd.svg', 400, 100, 'BYD'], ['m-baic.svg', 1000, 196, 'BAIC'], ['m-chery.svg', 500, 192, 'Chery'], ['m-mg.webp', 220, 219, 'MG'], ['m-geely.svg', 151, 25, 'Geely'], ['m-haval.svg', 1889, 231, 'Haval'], ['m-jetour.webp', 520, 50, 'Jetour'], ['m-gwm.svg', 500, 92, 'GWM'], ['m-forthing.webp', 620, 36, 'Forthing'], ['m-lynk.webp', 420, 59, 'Lynk & Co']];
 // Fijas: se ven todas juntas, en las filas que hagan falta
-const barraChinos = (cls = '') => `<ul class="barra barra--ch${cls}" aria-label="Marcas de autos chinos que trabajamos a pedido" data-in>${LOGOS_CH.map((l) => logo([...l, 1], true)).join('')}</ul>`;
+// En el banner van solo las marcas con ópticas de la lista de Misael; la página de autos chinos muestra todas
+const CH_BANNER = ['BYD', 'BAIC', 'Chery', 'Geely', 'Jetour', 'GWM', 'Lynk & Co'].map((n) => LOGOS_CH.find((l) => l[3] === n));
+const barraChinos = (cls = '', marcas = LOGOS_CH) => `<ul class="barra barra--ch${cls}" aria-label="Marcas de autos chinos que trabajamos a pedido" data-in>${marcas.map((l) => logo([...l, 1], true)).join('')}</ul>`;
 const BARRA_PAGOS = ['<img src="/assets/img/pago-visa.svg" width="120" height="39" alt="Visa" loading="lazy">', '<img class="alto cr" src="/assets/img/pago-mastercard.svg" width="80" height="60" alt="Mastercard" loading="lazy">', '<span class="mp"><img class="cr" src="/assets/img/pago-mercadopago.svg" width="120" height="84" alt="" loading="lazy">Mercado Pago</span>', '<img class="cr nx" src="/assets/img/pago-naranjax.svg" width="200" height="60" alt="Naranja X" loading="lazy">'];
-// En el carrusel va solo el logo de Mercado Pago, sin el nombre
-const BARRA_PAGOS_LOGOS = BARRA_PAGOS.map((x) => x.replace('alt="" loading="lazy">Mercado Pago', 'alt="Mercado Pago" loading="lazy">'));
+// En el carrusel, Mercado Pago va solo con el logo. En celular los logos van sueltos y en negro (los pinta el CSS); Mastercard tiene su versión para que se distingan los dos círculos.
+const BARRA_PAGOS_LOGOS = BARRA_PAGOS.map((x) => x.replace('alt="" loading="lazy">Mercado Pago', 'alt="Mercado Pago" loading="lazy">')
+  .replace(/<img[^>]*pago-mastercard\.svg[^>]*>/, (img) => `<picture><source media="(max-width:760px)" srcset="/assets/img/pago-mastercard-negro.svg">${img}</picture>`));
 
 function head({ title, desc, path, image = '/assets/img/og.jpg', graph = [], preloadHero = null, type = 'website' }) {
   const url = `${site.url}${path}`;
@@ -323,7 +326,7 @@ ${s.precio ? `<p class="slide__precio dsp">${s.precio}</p>` : ''}
 <p class="slide__d">${s.texto}${s.nota || s.hasta ? `<small>${[s.nota, s.hasta ? `Válido hasta el ${fecha(s.hasta)}.` : ''].filter(Boolean).join(' ')}</small>` : ''}</p>
 <a class="btn btn--lg" href="${wa(waMsg('', '').replace('Busco: (repuesto)', s.mensaje ? `Consulta: ${s.mensaje}` : 'Busco: (repuesto)'))}" data-place="slide-${s.key}" target="_blank" rel="noopener"${i ? ' tabindex="-1"' : ''}>${ICON_WA} ${s.boton || 'Consultar por WhatsApp'}</a>
 </div>
-${s.diagonal ? diagonal(s.diagonal, i === 0) : s.logos || s.pagos ? `<div class="slide__pic">${escena(ESCENA[s.fotos] || ESCENA.mix, { eager: i === 0 })}${s.logos ? barraChinos() : barra(BARRA_PAGOS_LOGOS, 'Medios de pago', 'barra--pagos')}</div>` : escena(ESCENA[s.fotos] || ESCENA.mix, { eager: i === 0 })}
+${s.diagonal ? diagonal(s.diagonal, i === 0) : s.logos || s.pagos ? `<div class="slide__pic">${escena(ESCENA[s.fotos] || ESCENA.mix, { eager: i === 0 })}${s.logos ? barraChinos('', CH_BANNER) : barra(BARRA_PAGOS_LOGOS, 'Medios de pago', 'barra--pagos')}</div>` : escena(ESCENA[s.fotos] || ESCENA.mix, { eager: i === 0 })}
 </div>
 </article>`).join('\n')}
 </div>
